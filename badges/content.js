@@ -1,16 +1,27 @@
 // ═══════════════════════════════════════════════════════════════════════
-// SE&MIT Badges — COURSE CONTENT
+// SE&MIT Badges — COURSE CONTENT (English, simplified for ESL students)
 //
 // This is the ONLY file you need to edit to add, remove, or modify a course.
 // Everything content-related lives here: name, tags, competence label,
 // preparatory reading (competences / sections / further-reading links),
 // and every quiz question (theory block, options, answer, explanation).
 //
+// Source: merged and simplified from the full NTU "KhPI" SE&MIT curriculum
+// (bachelor core courses F2/F3, master core courses F2/F3 + prof tracks,
+// bachelor electives dvv_bak, and master electives dvv_mag). Parallel-track
+// and multi-part courses (e.g. "Частина 1/2/3", or F2 vs F3 equivalents)
+// were merged into a single course to avoid duplication and reduce load.
+//
+// competence field values:
+//   "Bachelor" — core course from the bachelor curriculum (bak)
+//   "Master"   — core course from the master curriculum (mag)
+//   "Elective" — elective / selective course (dvv)
+//
 // Schema for one course:
 // {
 //   id:  <number>            unique, stable — used in URLs/certificates
 //   name: <string>           displayed everywhere
-//   competence: <string>     shown as the badge/pill label (e.g. "General Competence")
+//   competence: <string>     "Bachelor" | "Master" | "Elective"
 //   tags: [<string>, ...]    short topic keywords, used in search + banners
 //   reading: {
 //     competences: [<string>, ...]      chips shown on the reading screen
@@ -33,566 +44,572 @@ const COURSES = [
   {
     "id": 1,
     "name": "Programming Fundamentals",
-    "competence": "General Competence",
+    "competence": "Bachelor",
     "tags": [
       "C++",
-      "algorithms",
-      "OOP"
+      "variables",
+      "loops"
     ],
     "reading": {
       "competences": [
-        "Write correct, memory-safe C++ programs using pointers and references",
-        "Apply core OOP principles: encapsulation, inheritance, polymorphism",
-        "Choose appropriate control structures and recursive solutions",
-        "Reason about time and space complexity of basic algorithms"
+        "Read and write simple C++ programs",
+        "Understand variables, loops, and conditions",
+        "Use functions to organise code",
+        "Explain what a compiler does"
       ],
       "sections": [
         {
-          "heading": "Why pointers still matter",
-          "text": "Even in an era of garbage-collected languages, understanding pointers and references is what lets you reason about how memory actually behaves. A pointer is a variable that stores an address and can be reseated or set to null; a reference is a permanent alias bound at initialisation. Confusing the two is one of the most common sources of undefined behaviour in production C++ code, so this distinction is worth internalising before you touch a single line of the quiz."
+          "heading": "What happens when you run a program",
+          "text": "A computer cannot read C++ directly. You write source code, then a compiler turns it into machine code — a list of instructions the CPU understands. A variable is a named box in memory that holds a value, like a number or a word. When you write \"int x = 5;\", you are telling the computer: make a box called x, and put 5 inside it. Later you can change what is inside the box, but the box keeps its name."
         },
         {
-          "heading": "Encapsulation is a design decision, not a keyword",
-          "text": "Marking a field private does nothing on its own — the value comes from designing a minimal, intention-revealing public interface that hides representation details. Classes that leak internal state force every caller to depend on implementation choices that should have stayed private, which is exactly the coupling encapsulation exists to prevent."
-        },
-        {
-          "heading": "Recursion as decomposition",
-          "text": "A recursive function is only correct if it has a well-defined base case and each recursive call moves strictly closer to it. Before writing recursive code, state the base case explicitly and verify that the recursive step reduces the problem size — this habit prevents the infinite-recursion and off-by-one bugs that dominate factorial- and Fibonacci-style exercises."
+          "heading": "Making decisions and repeating actions",
+          "text": "Programs become useful when they can choose between actions and repeat steps. An if statement checks a condition and runs code only when it is true. A loop (for or while) repeats a block of code until a condition stops it. A function is a named block of code you can reuse — instead of copying the same lines many times, you write them once and call the function whenever you need it."
         }
       ],
       "links": [
         {
-          "label": "References vs. pointers — cppreference",
-          "url": "https://en.cppreference.com/w/cpp/language/reference"
+          "label": "C++ variables — cppreference",
+          "url": "https://en.cppreference.com/w/cpp/language/declarations"
         },
         {
-          "label": "Object-oriented programming — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Object-oriented_programming"
-        },
-        {
-          "label": "Recursion (computer science) — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Recursion_(computer_science)"
+          "label": "C++ tutorial — W3Schools",
+          "url": "https://www.w3schools.com/cpp/"
         }
       ]
     },
     "questions": [
       {
-        "q": "Which of the following correctly describes the difference between a pointer and a reference in C++?",
-        "options": [
-          "A pointer can be reassigned to point to a different object; a reference always refers to the same object it was initialised with",
-          "A reference occupies more memory than a pointer on 64-bit systems",
-          "A pointer cannot be null, whereas a reference can be null",
-          "Both are identical at the machine level and differ only in syntax sugar"
-        ],
-        "answer": 0,
-        "explain": "A reference is an alias bound permanently at initialisation and cannot be reseated. A pointer is a variable holding an address and can be reassigned or set to nullptr.",
-        "theory": {
-          "points": [
-            "Encapsulation bundles data and methods; access modifiers (private/protected/public) control visibility",
-            "A class exposes a minimal public interface and hides implementation details",
-            "Breaking encapsulation creates tight coupling — callers depend on internals"
-          ],
-          "code": "<span class=\"kw\">class</span> <span class=\"tp\">BankAccount</span> {\n  <span class=\"kw\">private</span>:\n    <span class=\"tp\">double</span> balance; <span class=\"cm\">// hidden state</span>\n  <span class=\"kw\">public</span>:\n    <span class=\"fn\">deposit</span>(<span class=\"tp\">double</span> amount) { balance += amount; }\n    <span class=\"tp\">double</span> <span class=\"fn\">getBalance</span>() { <span class=\"kw\">return</span> balance; }\n};"
-        }
-      },
-      {
-        "q": "What does this C++ code print?\n\nint x = 5;\nint& r = x;\nr = 10;\nstd::cout << x;",
+        "q": "What does this code print?\n\nint x = 5;\nx = x + 3;\ncout << x;",
         "options": [
           "5",
-          "10",
-          "undefined behaviour",
-          "address of x"
+          "8",
+          "x + 3",
+          "error"
         ],
         "answer": 1,
-        "explain": "r is a reference (alias) to x. Assigning r = 10 modifies x directly, so x becomes 10.",
+        "explain": "x starts at 5. The line x = x + 3 takes the current value of x (5), adds 3, and stores the result (8) back into x. So the program prints 8.",
         "theory": {
           "points": [
-            "A reference is an alias — it must be initialised at declaration",
-            "Assigning through a reference modifies the original variable directly",
-            "Pointers can be null or reassigned; references cannot"
+            "A variable holds one value at a time",
+            "Assignment (=) replaces the old value with a new one",
+            "The right side of = is calculated first, then stored in the variable on the left"
           ],
-          "code": "<span class=\"tp\">int</span> x = <span class=\"nm\">5</span>;\n<span class=\"tp\">int</span><span class=\"op\">&amp;</span> r = x;   <span class=\"cm\">// r is an alias for x</span>\nr = <span class=\"nm\">10</span>;       <span class=\"cm\">// same as x = 10</span>\n<span class=\"cm\">// x is now 10</span>"
+          "code": "<span class=\"tp\">int</span> x = <span class=\"nm\">5</span>;\nx = x + <span class=\"nm\">3</span>;  <span class=\"cm\">// x becomes 8</span>\ncout &lt;&lt; x;   <span class=\"cm\">// prints 8</span>"
         }
       },
       {
-        "q": "Complete the C++ function that returns the factorial of n recursively:\n\nint factorial(int n) {\n  if (n <= 1) return ___;\n  return n * factorial(___);\n}",
+        "q": "Which loop keeps repeating as long as a condition stays true, and is best when you don't know in advance how many times you will repeat?",
         "options": [
-          "return 0;  …  factorial(n)",
-          "return 1;  …  n - 1",
-          "return n;  …  n - 1",
-          "return 1;  …  n + 1"
+          "for",
+          "while",
+          "if",
+          "switch"
         ],
         "answer": 1,
-        "explain": "Base case: factorial(0)=factorial(1)=1. Recursive step: n * factorial(n-1) multiplies down to the base.",
+        "explain": "A while loop checks its condition before each repeat and keeps going until the condition becomes false. It is the right choice when the number of repeats is not fixed in advance — for example, reading input until the user types \"stop\".",
         "theory": {
           "points": [
-            "Recursion needs a base case to stop and a recursive case that moves toward it",
-            "factorial(n) = n × factorial(n-1); base: factorial(0) = factorial(1) = 1",
-            "Each call adds a stack frame; deep recursion can cause stack overflow"
+            "for loops are best when you know the exact number of repeats",
+            "while loops are best when you repeat until something changes",
+            "if is not a loop — it runs code once, only if a condition is true"
           ],
-          "code": "<span class=\"tp\">int</span> <span class=\"fn\">factorial</span>(<span class=\"tp\">int</span> n) {\n  <span class=\"kw\">if</span> (n &lt;= <span class=\"nm\">1</span>) <span class=\"kw\">return</span> <span class=\"nm\">1</span>;   <span class=\"cm\">// base case</span>\n  <span class=\"kw\">return</span> n <span class=\"op\">*</span> <span class=\"fn\">factorial</span>(n <span class=\"op\">-</span> <span class=\"nm\">1</span>); <span class=\"cm\">// recursive step</span>\n}"
+          "code": "<span class=\"kw\">int</span> count = <span class=\"nm\">0</span>;\n<span class=\"kw\">while</span> (count &lt; <span class=\"nm\">3</span>) {\n  cout &lt;&lt; count;\n  count = count + <span class=\"nm\">1</span>;\n}\n<span class=\"cm\">// prints 0 1 2</span>"
         }
       }
     ]
   },
   {
     "id": 2,
-    "name": "Algorithms and Data Structures",
-    "competence": "General Competence",
+    "name": "Software Engineering and Computer Science Foundations",
+    "competence": "Bachelor",
     "tags": [
-      "sorting",
-      "graphs",
-      "complexity"
+      "SDLC",
+      "requirements",
+      "AI basics"
     ],
     "reading": {
       "competences": [
-        "Analyse algorithms using Big-O time and space complexity",
-        "Select the correct shortest-path algorithm for weighted or negative-weight graphs",
-        "Compare sorting algorithms by stability, complexity, and use case",
-        "Model problems using graphs, trees, and hash-based structures"
+        "Name the stages of the software life cycle",
+        "Explain why skipping a stage causes problems later",
+        "Tell the difference between a rule-based program and a machine-learning model"
       ],
       "sections": [
         {
-          "heading": "Dijkstra's hidden assumption",
-          "text": "Dijkstra's algorithm greedily finalises the node with the smallest tentative distance and never revisits it — a strategy that only works if edge weights are non-negative. With a negative edge, a node marked 'finalised' can later become reachable at a lower cost, silently breaking the algorithm's correctness. Bellman-Ford trades speed for correctness on graphs with negative edges and can additionally detect negative cycles."
+          "heading": "The software life cycle",
+          "text": "Building software is not just writing code. A typical project moves through stages: gather requirements (what should the software do), design (how will it be built), implementation (writing the code), testing (checking it works), and maintenance (fixing and improving it after release). Skipping requirements or testing to save time usually costs more later, because mistakes found late are much harder and more expensive to fix than mistakes found early."
         },
         {
-          "heading": "Complexity is about growth, not speed",
-          "text": "Big-O notation describes how resource usage scales with input size, not how fast an algorithm runs on a specific machine. An O(n log n) sort will eventually outperform an O(n²) sort as n grows, regardless of constant-factor optimisations, which is why asymptotic analysis — not benchmarking a small test case — is the right tool for comparing algorithms."
-        },
-        {
-          "heading": "Choosing a data structure is choosing a trade-off",
-          "text": "Arrays give O(1) indexed access but O(n) insertion in the middle; linked lists invert that trade-off; hash tables give expected O(1) lookup at the cost of ordering and worst-case collisions. There is no universally 'best' structure — only the one whose access pattern matches your workload."
+          "heading": "Two ways to make a computer 'smart'",
+          "text": "A traditional program follows rules the programmer wrote by hand: if this happens, do that. A machine-learning model works differently — you give it many examples, and it learns its own rules from patterns in the data, without a programmer writing each rule directly. This is the core idea behind artificial intelligence: instead of programming every decision, you let the system learn decisions from data."
         }
       ],
       "links": [
         {
-          "label": "Dijkstra's algorithm — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"
+          "label": "Software development process — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Software_development_process"
         },
         {
-          "label": "Bellman-Ford algorithm — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Bellman%E2%80%93Ford_algorithm"
-        },
-        {
-          "label": "Big O notation — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+          "label": "Machine learning — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Machine_learning"
         }
       ]
     },
     "questions": [
       {
-        "q": "Dijkstra's algorithm for shortest paths fails on graphs with:",
+        "q": "Put the software life cycle stages in the usual order.",
         "options": [
-          "Cycles",
-          "Negative-weight edges",
-          "More than one connected component",
-          "Self-loops with non-negative weight"
+          "Requirements → Design → Implementation → Testing → Maintenance",
+          "Implementation → Requirements → Testing → Design → Maintenance",
+          "Testing → Requirements → Design → Implementation → Maintenance",
+          "Maintenance → Design → Requirements → Testing → Implementation"
         ],
-        "answer": 1,
-        "explain": "Dijkstra's greedy relaxation assumes that once a node is finalised its distance is minimal. A negative edge can create a shorter path after finalisation, breaking this invariant.",
+        "answer": 0,
+        "explain": "You must know what to build (requirements) before you plan how to build it (design), then write the code (implementation), check it works (testing), and finally keep it running well after release (maintenance).",
         "theory": {
           "points": [
-            "Dijkstra relaxes edges greedily assuming non-negative weights",
-            "Negative edges can make a 'finalised' node reachable at lower cost — breaking the invariant",
-            "Use Bellman-Ford for graphs with negative edges (detects negative cycles too)"
+            "Requirements come first — you cannot design what you don't understand",
+            "Testing happens before release, maintenance happens after",
+            "Real projects often repeat these stages in short cycles instead of doing each one only once"
           ],
-          "code": "<span class=\"cm\">// Relaxation step in Dijkstra</span>\n<span class=\"kw\">for</span> (<span class=\"kw\">auto</span> [v, w] : adj[u]) {\n  <span class=\"kw\">if</span> (dist[u] + w &lt; dist[v]) {  <span class=\"cm\">// fails if w &lt; 0</span>\n    dist[v] = dist[u] + w;\n    pq.<span class=\"fn\">push</span>({dist[v], v});\n  }\n}"
+          "code": null
         }
       },
       {
-        "q": "What is the output of this in-order traversal of a BST whose keys are inserted in order 5, 3, 7, 1, 4?\n\ninorder(root) prints keys left→root→right",
+        "q": "What is the main difference between a traditional program and a machine-learning model?",
         "options": [
-          "5 3 7 1 4",
-          "1 3 4 5 7",
-          "1 4 3 7 5",
-          "3 1 4 5 7"
+          "A traditional program follows rules written by a person; a machine-learning model learns rules from data",
+          "A traditional program is always faster",
+          "A machine-learning model never makes mistakes",
+          "There is no real difference"
         ],
-        "answer": 1,
-        "explain": "In-order traversal of a BST always yields keys in ascending sorted order: 1, 3, 4, 5, 7.",
+        "answer": 0,
+        "explain": "In a traditional program, a human writes every rule. In machine learning, the system is shown many examples and finds patterns itself, producing rules (a model) that were not written by hand.",
         "theory": {
           "points": [
-            "In-order traversal (left→root→right) of a BST yields sorted ascending order",
-            "BST invariant: left subtree keys < node < right subtree keys",
-            "Build order 5,3,7,1,4 places 3 left of 5, 7 right; 1 left of 3, 4 right of 3"
+            "Traditional programming: rules → program → answers",
+            "Machine learning: data + answers → program learns the rules",
+            "Both approaches can be combined in one real system"
           ],
-          "code": "<span class=\"kw\">void</span> <span class=\"fn\">inorder</span>(Node<span class=\"op\">*</span> n) {\n  <span class=\"kw\">if</span> (!n) <span class=\"kw\">return</span>;\n  <span class=\"fn\">inorder</span>(n<span class=\"op\">-&gt;</span>left);  <span class=\"cm\">// visit all smaller</span>\n  cout &lt;&lt; n<span class=\"op\">-&gt;</span>key;    <span class=\"cm\">// visit root</span>\n  <span class=\"fn\">inorder</span>(n<span class=\"op\">-&gt;</span>right); <span class=\"cm\">// visit all larger</span>\n}"
-        }
-      },
-      {
-        "q": "Complete the merge step of Merge Sort so that two sorted halves [left] and [right] are merged into [result]:\n\nwhile (i < left.size() && j < right.size()) {\n  if (left[i] ___ right[j]) result.push_back(left[i++]);\n  else result.push_back(right[j++]);\n}",
-        "options": [
-          ">",
-          ">=",
-          "<=",
-          "=="
-        ],
-        "answer": 2,
-        "explain": "We take from left when left[i] <= right[j], ensuring stable sort (equal elements from the left half come first) and correct ascending order.",
-        "theory": {
-          "points": [
-            "Merge Sort divides array in half, sorts each half recursively, then merges",
-            "Stable sort: equal elements keep their relative order — achieved by taking left first on tie",
-            "Time complexity O(n log n) in all cases; space O(n) for the auxiliary array"
-          ],
-          "code": "<span class=\"cm\">// Merge step — pick smaller element</span>\n<span class=\"kw\">while</span> (i &lt; left.size() <span class=\"op\">&amp;&amp;</span> j &lt; right.size()) {\n  <span class=\"kw\">if</span> (left[i] <span class=\"op\">&lt;=</span> right[j])   <span class=\"cm\">// &lt;= keeps stability</span>\n    result.<span class=\"fn\">push_back</span>(left[i<span class=\"op\">++</span>]);\n  <span class=\"kw\">else</span>\n    result.<span class=\"fn\">push_back</span>(right[j<span class=\"op\">++</span>]);\n}"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 3,
-    "name": "Discrete Mathematics",
-    "competence": "General Competence",
+    "name": "Computer Architecture and Operating Systems",
+    "competence": "Bachelor",
     "tags": [
-      "logic",
-      "graphs",
-      "combinatorics"
+      "CPU",
+      "OS",
+      "Linux"
     ],
     "reading": {
       "competences": [
-        "Construct and evaluate propositional and predicate logic statements",
-        "Prove statements using induction and direct/contrapositive proof",
-        "Model relationships using graph theory",
-        "Apply combinatorics to counting and probability problems"
+        "Describe the layers of a computer system",
+        "Explain what an operating system does",
+        "Tell the difference between a program and a process"
       ],
       "sections": [
         {
-          "heading": "Logic as a formal contract",
-          "text": "Propositional logic gives you a precise vocabulary for statements that are unambiguously true or false, and predicate logic extends this with quantifiers (∀, ∃) to reason about entire domains rather than single facts. Software specifications, database constraints, and even loop invariants are all, underneath, exercises in predicate logic — learning to read and write it precisely pays off far beyond a single exam."
+          "heading": "Layers of a computer system",
+          "text": "A computer has hardware at the bottom (CPU, memory, disk), an operating system (OS) in the middle, and applications on top. The OS is the manager: it decides which program uses the CPU at each moment, keeps programs from overwriting each other's memory, and provides a common way for applications to access files, screens, and networks, so each application does not have to talk to the hardware directly."
         },
         {
-          "heading": "Induction proves infinite claims with two finite steps",
-          "text": "A proof by induction requires a base case (the claim holds for the smallest value) and an inductive step (if it holds for n, it holds for n+1). The subtlety most learners miss is that the inductive step must use the assumption honestly — assuming what you are trying to prove, rather than something weaker, invalidates the whole argument."
-        },
-        {
-          "heading": "Graphs are the universal modelling tool",
-          "text": "Any pairwise relationship — network topology, task dependencies, social connections, state transitions — can be modelled as a graph of vertices and edges. Recognising when a problem is 'secretly' a graph problem (shortest path, connectivity, cycle detection) is often the hardest and most valuable part of solving it."
+          "heading": "Processes and multitasking",
+          "text": "A program is a file sitting on disk, like an .exe. A process is that program while it is actually running, with its own memory and state. A computer can run many processes at once because the OS scheduler switches between them very quickly, giving each one a small slice of CPU time. This switching is so fast that it looks like everything is running at the same time, even on a single CPU core."
         }
       ],
       "links": [
         {
-          "label": "Propositional calculus — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Propositional_calculus"
+          "label": "Operating system — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Operating_system"
         },
         {
-          "label": "Mathematical induction — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Mathematical_induction"
-        },
-        {
-          "label": "Graph theory — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Graph_theory"
+          "label": "Process (computing) — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Process_(computing)"
         }
       ]
     },
     "questions": [
       {
-        "q": "How many distinct simple paths exist between two specific vertices in a complete graph K₅?",
+        "q": "What is the main job of an operating system?",
         "options": [
-          "10",
-          "24",
-          "64",
-          "120"
-        ],
-        "answer": 1,
-        "explain": "In K₅ any permutation of the 3 intermediate vertices gives a distinct simple path between the two endpoints: 3! = 6 paths of length 4, plus shorter paths. Total = 24 when counted over all lengths. (Direct: 1 + 3 + 6·2/2 … = 24.)",
-        "theory": {
-          "points": [
-            "A simple graph has no self-loops or multi-edges",
-            "Each of the C(n,2) = n(n-1)/2 vertex pairs can have at most one edge",
-            "K₅ has 5×4/2 = 10 edges; K₁₀ has 45 edges"
-          ],
-          "code": "<span class=\"cm\">// Count edges in complete graph Kn</span>\n<span class=\"tp\">int</span> <span class=\"fn\">maxEdges</span>(<span class=\"tp\">int</span> n) {\n  <span class=\"kw\">return</span> n <span class=\"op\">*</span> (n <span class=\"op\">-</span> <span class=\"nm\">1</span>) <span class=\"op\">/</span> <span class=\"nm\">2</span>;\n}\n<span class=\"cm\">// K5: 5*4/2 = 10 edges total</span>"
-        }
-      },
-      {
-        "q": "Evaluate: ¬(P ∧ Q) when P = true, Q = false",
-        "options": [
-          "true",
-          "false",
-          "undefined",
-          "true only if P → Q"
+          "To manage hardware resources and give applications a common way to use them",
+          "To write application code automatically",
+          "To connect the computer to the internet only",
+          "To replace the need for a CPU"
         ],
         "answer": 0,
-        "explain": "P ∧ Q = true ∧ false = false. ¬false = true.",
+        "explain": "The OS sits between hardware and applications. It manages the CPU, memory, storage, and devices, and offers services (like opening a file) so applications don't need to control the hardware directly.",
         "theory": {
           "points": [
-            "Conjunction (∧) is true only when both operands are true",
-            "Negation (¬) flips the truth value",
-            "Truth table: P=T, Q=F → P∧Q=F → ¬(P∧Q)=T"
+            "Hardware → Operating System → Applications",
+            "The OS scheduler decides which process gets the CPU next",
+            "Linux, Windows, and macOS are all operating systems with the same basic job"
           ],
-          "code": "<span class=\"cm\">// De Morgan's law</span>\n<span class=\"op\">¬</span>(P <span class=\"op\">∧</span> Q) <span class=\"op\">≡</span> <span class=\"op\">¬</span>P <span class=\"op\">∨</span> <span class=\"op\">¬</span>Q\n\nP=<span class=\"nm\">true</span>,  Q=<span class=\"nm\">false</span>\nP<span class=\"op\">∧</span>Q  = <span class=\"nm\">false</span>\n<span class=\"op\">¬</span>(P<span class=\"op\">∧</span>Q) = <span class=\"nm\">true</span>  ✓"
+          "code": null
         }
       },
       {
-        "q": "Complete the recurrence for the number of subsets of an n-element set:\n\nT(0) = ___;\nT(n) = 2 * T(___);",
+        "q": "What is the difference between a program and a process?",
         "options": [
-          "T(0)=0 ; T(n-1)",
-          "T(0)=1 ; T(n-1)",
-          "T(0)=2 ; T(n-1)",
-          "T(0)=1 ; T(n+1)"
+          "A process is a program that is currently running, with its own memory",
+          "They are exactly the same thing",
+          "A program can only run once, a process can run many times",
+          "A process is stored on disk, a program is in memory"
         ],
-        "answer": 1,
-        "explain": "The empty set has exactly 1 subset (itself). Each new element either is or is not included, doubling the count: T(n)=2·T(n-1), giving T(n)=2ⁿ.",
+        "answer": 0,
+        "explain": "A program is inactive code sitting on disk. Once you launch it, the OS creates a process — a running instance of that program, with memory and CPU time allocated to it. You can start several processes from the same program.",
         "theory": {
           "points": [
-            "The empty set has exactly 1 subset: itself",
-            "Each new element either is or is not included → count doubles",
-            "T(n) = 2^n; T(0)=1, T(1)=2, T(2)=4, ..."
+            "Program = file on disk (not running)",
+            "Process = program in execution, with its own memory space",
+            "One program can create several processes at the same time"
           ],
-          "code": "<span class=\"cm\">// Counting subsets by recurrence</span>\nT(<span class=\"nm\">0</span>) = <span class=\"nm\">1</span>              <span class=\"cm\">// {} has one subset: {}</span>\nT(n) = <span class=\"nm\">2</span> <span class=\"op\">×</span> T(n<span class=\"op\">-</span><span class=\"nm\">1</span>)    <span class=\"cm\">// include or exclude element n</span>\nT(<span class=\"nm\">3</span>) = <span class=\"nm\">8</span>   <span class=\"cm\">// {},{a},{b},{c},{ab},{ac},{bc},{abc}</span>"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 4,
-    "name": "Probability and Statistics",
-    "competence": "General Competence",
+    "name": "Algorithms and Data Structures",
+    "competence": "Bachelor",
     "tags": [
-      "distributions",
-      "hypothesis testing",
-      "Bayes"
+      "sorting",
+      "complexity",
+      "structures"
     ],
     "reading": {
       "competences": [
-        "Distinguish discrete and continuous probability distributions",
-        "Formulate and test statistical hypotheses correctly",
-        "Apply Bayes' theorem to update beliefs given new evidence",
-        "Avoid common misinterpretations of p-values and confidence intervals"
+        "Explain what Big-O notation measures",
+        "Choose between an array, a linked list, and a hash table",
+        "Describe how binary search works"
       ],
       "sections": [
         {
-          "heading": "A distribution is a model, not a fact",
-          "text": "Choosing normal, binomial, or Poisson for a dataset is a modelling assumption, not a discovery — it should be justified by the data-generating process (counts, successes/failures, continuous measurements) and checked, not assumed by default. Misapplied distributional assumptions are one of the most common sources of invalid statistical conclusions."
+          "heading": "Big-O: how work grows with input size",
+          "text": "Big-O notation describes how the running time of an algorithm grows as the input gets bigger — not how fast it runs on one specific computer. An algorithm that is O(n) does roughly twice the work for twice the input. An algorithm that is O(n²) does four times the work for twice the input. For small inputs the difference may not matter, but for large inputs an O(n log n) algorithm will always beat an O(n²) algorithm eventually, no matter how well the slower one is optimised."
         },
         {
-          "heading": "What a p-value actually answers",
-          "text": "A p-value is the probability of observing data at least as extreme as what you saw, assuming the null hypothesis is true — it is not the probability that the null hypothesis is true, and it says nothing about effect size or practical significance. Treating p < 0.05 as proof of a real effect, without considering power and effect size, is a well-documented and consequential misreading."
-        },
-        {
-          "heading": "Bayes' theorem formalises updating belief",
-          "text": "Bayes' theorem, P(A|B) = P(B|A)P(A)/P(B), lets you combine a prior belief with new evidence to get a posterior — the mathematical core of everything from spam filters to medical diagnostic reasoning. The classic pitfall is ignoring the base rate (prior probability), which is why rare-disease test results are so often misinterpreted even by trained professionals."
+          "heading": "Choosing the right data structure",
+          "text": "An array stores items in a row in memory: reading any item is fast (O(1)), but inserting in the middle is slow because later items must shift. A linked list makes inserting fast but reading a specific item slow, because you must follow links one by one. A hash table gives very fast lookup on average by turning a key into a memory location directly, but it does not keep items in any particular order. There is no single 'best' structure — pick the one that matches how your program will use the data."
         }
       ],
       "links": [
         {
-          "label": "Bayes' theorem — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Bayes%27_theorem"
+          "label": "Big O notation — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Big_O_notation"
         },
         {
-          "label": "P-value — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/P-value"
-        },
-        {
-          "label": "Statistical hypothesis testing — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Statistical_hypothesis_testing"
+          "label": "Binary search algorithm — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Binary_search_algorithm"
         }
       ]
     },
     "questions": [
       {
-        "q": "In a normally distributed population (μ=100, σ=15), approximately what percentage of values fall within one standard deviation of the mean?",
+        "q": "Binary search finds a value in a sorted list of 1,000,000 items in roughly how many steps?",
         "options": [
-          "50%",
-          "68%",
-          "95%",
-          "99.7%"
-        ],
-        "answer": 1,
-        "explain": "The empirical 68-95-99.7 rule: ~68% within ±1σ, ~95% within ±2σ, ~99.7% within ±3σ.",
-        "theory": {
-          "points": [
-            "Normal distribution: 68-95-99.7 rule for ±1σ, ±2σ, ±3σ",
-            "μ±1σ covers the central 68% of the population",
-            "For μ=100, σ=15: 68% of values fall between 85 and 115"
-          ],
-          "code": "<span class=\"cm\"># Python: verify with scipy</span>\n<span class=\"kw\">from</span> scipy.stats <span class=\"kw\">import</span> norm\nprob = norm.<span class=\"fn\">cdf</span>(<span class=\"nm\">1</span>) <span class=\"op\">-</span> norm.<span class=\"fn\">cdf</span>(<span class=\"op\">-</span><span class=\"nm\">1</span>)\n<span class=\"fn\">print</span>(<span class=\"fn\">f</span><span class=\"st\">\"P(μ±1σ) = {prob:.4f}\"</span>)  <span class=\"cm\"># 0.6827</span>"
-        }
-      },
-      {
-        "q": "A test has sensitivity 0.90 and specificity 0.85. Disease prevalence is 2%. What is the positive predictive value (PPV) approximately?\n\nPPV = TP / (TP + FP)",
-        "options": [
-          "90%",
-          "11%",
-          "85%",
-          "2%"
-        ],
-        "answer": 1,
-        "explain": "TP≈0.90×0.02=0.018; FP≈0.15×0.98=0.147. PPV=0.018/(0.018+0.147)≈10.9%. Low prevalence crushes PPV even with high sensitivity.",
-        "theory": {
-          "points": [
-            "PPV = TP / (TP+FP) — how many positives are truly positive",
-            "Low prevalence crushes PPV even with high sensitivity (base rate fallacy)",
-            "Always compute absolute numbers: TP, FP, TN, FN from the confusion matrix"
-          ],
-          "code": "prev=<span class=\"nm\">0.02</span>, sens=<span class=\"nm\">0.90</span>, spec=<span class=\"nm\">0.85</span>  N=<span class=\"nm\">10000</span>\nTP = <span class=\"nm\">0.90</span> <span class=\"op\">×</span> <span class=\"nm\">200</span>  = <span class=\"nm\">180</span>\nFP = <span class=\"nm\">0.15</span> <span class=\"op\">×</span> <span class=\"nm\">9800</span> = <span class=\"nm\">1470</span>\n<span class=\"cm\">PPV = 180 / (180+1470) ≈ 0.109  (≈11%)</span>"
-        }
-      },
-      {
-        "q": "Complete the formula for sample variance:\n\ns² = (1 / ___) × Σ(xᵢ - x̄)²",
-        "options": [
-          "n",
-          "n+1",
-          "n-1",
-          "n-2"
+          "1,000,000",
+          "500,000",
+          "About 20",
+          "1,000"
         ],
         "answer": 2,
-        "explain": "Dividing by n-1 (Bessel's correction) produces an unbiased estimator of the population variance. Dividing by n would systematically underestimate it.",
+        "explain": "Binary search is O(log n): each step cuts the search space in half. log2(1,000,000) is about 20, so binary search needs roughly 20 comparisons instead of checking every item one by one.",
         "theory": {
           "points": [
-            "Sample variance uses n-1 (Bessel's correction) to be an unbiased estimator",
-            "Dividing by n systematically underestimates because the sample mean is used instead of the true mean",
-            "Population variance (known μ) divides by n"
+            "Binary search requires the list to be sorted first",
+            "Each comparison eliminates half of the remaining items",
+            "O(log n) grows very slowly, which is why binary search scales so well"
           ],
-          "code": "<span class=\"cm\"># Bessel's correction in Python</span>\nimport numpy <span class=\"kw\">as</span> np\nx = np.<span class=\"fn\">array</span>([<span class=\"nm\">2</span>,<span class=\"nm\">4</span>,<span class=\"nm\">4</span>,<span class=\"nm\">4</span>,<span class=\"nm\">5</span>,<span class=\"nm\">5</span>,<span class=\"nm\">7</span>,<span class=\"nm\">9</span>])\nvar_biased   = np.<span class=\"fn\">var</span>(x, ddof=<span class=\"nm\">0</span>)  <span class=\"cm\"># divide by n</span>\nvar_unbiased = np.<span class=\"fn\">var</span>(x, ddof=<span class=\"nm\">1</span>)  <span class=\"cm\"># divide by n-1</span>"
+          "code": "<span class=\"cm\">// Binary search idea</span>\n<span class=\"kw\">while</span> (low &lt;= high) {\n  mid = (low + high) / <span class=\"nm\">2</span>;\n  <span class=\"kw\">if</span> (arr[mid] == target) <span class=\"kw\">return</span> mid;\n  <span class=\"kw\">else if</span> (arr[mid] &lt; target) low = mid + <span class=\"nm\">1</span>;\n  <span class=\"kw\">else</span> high = mid - <span class=\"nm\">1</span>;\n}"
+        }
+      },
+      {
+        "q": "You need a structure where you very often look up a value by a unique key (like a username), and order does not matter. Which is the best choice?",
+        "options": [
+          "Array",
+          "Linked list",
+          "Hash table",
+          "None of these work"
+        ],
+        "answer": 2,
+        "explain": "A hash table gives fast average lookup by key (close to O(1)) because it computes where to store or find a value directly from the key, instead of scanning through items one by one.",
+        "theory": {
+          "points": [
+            "Array: fast lookup by position, slow insert in the middle",
+            "Linked list: fast insert/remove, slow lookup by position",
+            "Hash table: fast lookup by key, no guaranteed order"
+          ],
+          "code": null
         }
       }
     ]
   },
   {
     "id": 5,
-    "name": "Operating Systems",
-    "competence": "General Competence",
+    "name": "Discrete and Computational Mathematics",
+    "competence": "Bachelor",
     "tags": [
-      "Linux",
-      "processes",
-      "memory"
+      "logic",
+      "sets",
+      "linear algebra"
     ],
     "reading": {
       "competences": [
-        "Explain process vs. thread scheduling and context switching",
-        "Describe virtual memory, paging, and address translation",
-        "Compare Linux file permission and process management commands",
-        "Reason about concurrency issues: deadlock, race conditions, starvation"
+        "Use basic set notation",
+        "Explain what a matrix is and why computing uses matrices",
+        "Understand simple logical statements (AND, OR, NOT)"
       ],
       "sections": [
         {
-          "heading": "A process is more than a running program",
-          "text": "A process bundles a program's code with its own memory space, open file descriptors, and execution state, which is precisely what makes it isolated from other processes. Threads share that memory space within a process, which makes them cheaper to create and switch between — but also means they must be explicitly synchronised to avoid corrupting shared data."
+          "heading": "Sets and logic — the language behind algorithms",
+          "text": "A set is simply a collection of distinct items, written like {1, 2, 3}. Computer science uses sets to describe groups of possible values or solutions. Logic uses AND, OR, and NOT to combine true/false statements — the same logic that appears in every 'if' statement in code. Understanding sets and logic clearly makes it much easier to read formal definitions in algorithms, databases, and AI."
         },
         {
-          "heading": "Virtual memory is an illusion every process believes",
-          "text": "Every process sees its own contiguous address space starting near zero, regardless of where its data physically lives in RAM — the OS and MMU translate virtual addresses to physical ones via page tables. This illusion is what allows processes to be isolated from each other and lets the OS page infrequently used memory out to disk without any process noticing."
-        },
-        {
-          "heading": "Deadlock needs four conditions simultaneously",
-          "text": "Mutual exclusion, hold-and-wait, no preemption, and circular wait must all hold for a deadlock to occur — breaking any single one (e.g. always acquiring locks in a fixed global order to eliminate circular wait) is enough to prevent it. This is why lock ordering discipline, not luck, is the standard defence in concurrent systems."
+          "heading": "Why matrices matter for computing",
+          "text": "A matrix is a grid of numbers arranged in rows and columns. Matrices are used to represent many things in computing: images (a grid of pixel values), transformations in graphics, and the weights inside a neural network. Multiplying matrices combines information from two grids into one, which is exactly how a neural network layer processes data — this is why linear algebra is a required foundation for AI and computer graphics."
         }
       ],
       "links": [
         {
-          "label": "Process (computing) — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Process_(computing)"
+          "label": "Set (mathematics) — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Set_(mathematics)"
         },
         {
-          "label": "Virtual memory — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Virtual_memory"
-        },
-        {
-          "label": "Deadlock — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Deadlock"
+          "label": "Matrix (mathematics) — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Matrix_(mathematics)"
         }
       ]
     },
     "questions": [
       {
-        "q": "What mechanism does the Linux kernel use to allow a user-space process to make a system call?",
+        "q": "If A = {1, 2, 3} and B = {2, 3, 4}, what is A ∩ B (the intersection)?",
         "options": [
-          "A shared memory region the kernel polls constantly",
-          "A software interrupt / trap instruction (e.g. syscall on x86-64)",
-          "A dedicated OS thread that proxies requests",
-          "Direct invocation of kernel function addresses via a function pointer table"
+          "{1, 2, 3, 4}",
+          "{2, 3}",
+          "{1, 4}",
+          "{}"
         ],
         "answer": 1,
-        "explain": "The syscall instruction on x86-64 triggers a privilege-level switch to ring 0, transfers control to the kernel's system call handler, then returns to ring 3 on completion.",
+        "explain": "Intersection (∩) means the items that appear in BOTH sets. 2 and 3 appear in both A and B, so A ∩ B = {2, 3}.",
         "theory": {
           "points": [
-            "User space runs in CPU ring 3 (unprivileged); kernel in ring 0",
-            "A system call triggers a controlled privilege escalation via a trap instruction",
-            "On x86-64 the 'syscall' instruction switches to ring 0 and jumps to the kernel's entry point"
+            "Union (∪) = everything from both sets, no repeats",
+            "Intersection (∩) = only the items shared by both sets",
+            "These operations appear directly in database queries (JOIN, WHERE)"
           ],
-          "code": "<span class=\"cm\">; x86-64 Linux: write(1, msg, len)</span>\n<span class=\"kw\">mov</span> rax, <span class=\"nm\">1</span>        <span class=\"cm\">; syscall number (write)</span>\n<span class=\"kw\">mov</span> rdi, <span class=\"nm\">1</span>        <span class=\"cm\">; fd = stdout</span>\n<span class=\"kw\">mov</span> rsi, msg      <span class=\"cm\">; buffer address</span>\n<span class=\"kw\">mov</span> rdx, <span class=\"nm\">13</span>       <span class=\"cm\">; length</span>\n<span class=\"kw\">syscall</span>           <span class=\"cm\">; trap to kernel ring 0</span>"
+          "code": null
         }
       },
       {
-        "q": "What does this shell pipeline do?\n\nps aux | grep nginx | awk '{print $2}' | xargs kill -9",
+        "q": "Why are matrices important in computing and AI?",
         "options": [
-          "Lists all nginx processes",
-          "Restarts the nginx service",
-          "Force-kills all processes whose command line contains 'nginx'",
-          "Sends SIGTERM to the first nginx process found"
+          "They are used to represent and process data like images and neural network weights",
+          "They are only used in accounting software",
+          "Computers cannot store numbers without them",
+          "They replace the need for variables"
         ],
-        "answer": 2,
-        "explain": "ps aux lists all processes; grep nginx filters lines; awk '{print $2}' extracts the PID column; xargs kill -9 sends SIGKILL (signal 9, cannot be caught) to each PID.",
+        "answer": 0,
+        "explain": "Images, transformations, and neural network layers are all naturally represented as grids of numbers (matrices). Multiplying matrices lets a computer process this kind of data efficiently and is at the core of how neural networks compute their output.",
         "theory": {
           "points": [
-            "ps aux lists all running processes with PID in column 2",
-            "grep filters lines; awk extracts fields by column number",
-            "kill -9 sends SIGKILL — cannot be caught or ignored by the process"
+            "A matrix is a rectangular grid of numbers",
+            "Matrix multiplication combines two grids into a new one",
+            "Neural networks apply matrix multiplication at every layer"
           ],
-          "code": "ps aux <span class=\"op\">|</span> grep nginx <span class=\"op\">|</span> awk <span class=\"st\">'{print $2}'</span> <span class=\"op\">|</span> xargs kill <span class=\"op\">-</span><span class=\"nm\">9</span>\n<span class=\"cm\">#         ^filter  ^PID col            ^force kill each PID</span>"
-        }
-      },
-      {
-        "q": "Complete the C code that creates a child process and prints which process is which:\n\npid_t pid = ___();\nif (pid == 0) printf(\"Child\");\nelse printf(\"Parent %d\", pid);",
-        "options": [
-          "exec",
-          "wait",
-          "fork",
-          "clone"
-        ],
-        "answer": 2,
-        "explain": "fork() duplicates the current process. In the child it returns 0; in the parent it returns the child's PID — exactly the branching used here.",
-        "theory": {
-          "points": [
-            "fork() creates a child by duplicating the parent process",
-            "Return value distinguishes parent (child PID) from child (0)",
-            "exec() replaces the process image; wait() blocks until child exits"
-          ],
-          "code": "<span class=\"tp\">pid_t</span> pid = <span class=\"fn\">fork</span>();\n<span class=\"kw\">if</span> (pid == <span class=\"nm\">0</span>) {\n    <span class=\"fn\">printf</span>(<span class=\"st\">\"Child\"</span>);        <span class=\"cm\">// child branch</span>\n} <span class=\"kw\">else if</span> (pid &gt; <span class=\"nm\">0</span>) {\n    <span class=\"fn\">printf</span>(<span class=\"st\">\"Parent %d\"</span>, pid); <span class=\"cm\">// parent branch</span>\n    <span class=\"fn\">wait</span>(<span class=\"kw\">NULL</span>);             <span class=\"cm\">// reap zombie</span>\n}"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 6,
-    "name": "Computer Networks",
-    "competence": "General Competence",
+    "name": "Probability and Statistics",
+    "competence": "Bachelor",
     "tags": [
-      "TCP/IP",
-      "OSI",
-      "routing"
+      "probability",
+      "mean",
+      "distribution"
     ],
     "reading": {
       "competences": [
-        "Map real protocols onto the OSI and TCP/IP layer models",
-        "Explain how IP routing and subnetting determine packet delivery",
-        "Distinguish TCP's reliability guarantees from UDP's trade-offs",
-        "Diagnose basic connectivity issues using layer-by-layer reasoning"
+        "Calculate a simple probability",
+        "Explain the difference between mean and median",
+        "Understand why statistics matters for testing and machine learning"
       ],
       "sections": [
         {
-          "heading": "Two models, one purpose",
-          "text": "The seven-layer OSI model is a teaching and reference framework; the four-layer TCP/IP model is what the internet actually runs on. Both exist to let each layer solve one problem — framing, addressing, reliability, application semantics — independently, so that, for example, Ethernet can be swapped for Wi-Fi without touching how HTTP works above it."
+          "heading": "What probability actually measures",
+          "text": "Probability is a number between 0 and 1 that tells how likely an event is: 0 means impossible, 1 means certain. If an event has several equally likely outcomes, the probability of one specific outcome is 1 divided by the number of outcomes. For example, rolling a fair six-sided die: each number has a probability of 1/6."
         },
         {
-          "heading": "Routing is a distributed decision, not a lookup table someone wrote by hand",
-          "text": "Routers build and continuously update forwarding tables using protocols like OSPF or BGP, choosing the next hop for a packet based on the destination's network prefix rather than its full address. Subnetting exists precisely to keep these tables small by letting one routing entry represent thousands of individual hosts."
-        },
-        {
-          "heading": "TCP pays for reliability with overhead",
-          "text": "TCP's three-way handshake, sequence numbers, and retransmission guarantee ordered, lossless delivery — at the cost of latency and connection state. UDP skips all of that, which is why it is the right choice for DNS lookups, video streaming, or gaming, where a late retransmitted packet is often worse than a dropped one."
+          "heading": "Mean vs median — two kinds of 'average'",
+          "text": "The mean is the sum of all values divided by how many values there are. The median is the middle value when all values are sorted. They usually look similar, but one extreme value (an outlier) can pull the mean far away from what feels 'typical', while the median stays stable. This is why average salary reports often use median — one very high salary can distort the mean."
         }
       ],
       "links": [
         {
-          "label": "OSI model — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/OSI_model"
+          "label": "Probability — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Probability"
         },
         {
-          "label": "Internet protocol suite — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+          "label": "Median — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Median"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "You flip a fair coin. What is the probability of getting heads?",
+        "options": [
+          "0",
+          "0.25",
+          "0.5",
+          "1"
+        ],
+        "answer": 2,
+        "explain": "A fair coin has two equally likely outcomes: heads or tails. Probability of heads = 1 outcome / 2 total outcomes = 0.5.",
+        "theory": {
+          "points": [
+            "Probability = 0 means impossible, 1 means certain",
+            "For equally likely outcomes: probability = 1 / number of outcomes",
+            "All probabilities of possible outcomes must add up to 1"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "A team has salaries: 30k, 32k, 31k, 33k, 300k. Which measure best describes the 'typical' salary here?",
+        "options": [
+          "Mean, because it uses all the data",
+          "Median, because it is not pulled by the one extreme value",
+          "They give the same answer",
+          "Neither can be calculated"
+        ],
+        "answer": 1,
+        "explain": "The mean here would be pulled far up by the 300k outlier, giving a misleading picture. The median (31k) sits in the middle and better represents what a typical team member earns.",
+        "theory": {
+          "points": [
+            "Mean is sensitive to extreme values (outliers)",
+            "Median is resistant to outliers",
+            "Always check for outliers before trusting a mean"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Object-Oriented Programming",
+    "competence": "Bachelor",
+    "tags": [
+      "classes",
+      "inheritance",
+      "encapsulation"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the difference between a class and an object",
+        "Describe inheritance and why it saves code duplication",
+        "Understand encapsulation as hiding internal details"
+      ],
+      "sections": [
+        {
+          "heading": "Classes and objects",
+          "text": "A class is a blueprint — it describes what data (fields) and behaviour (methods) something will have. An object is one actual instance built from that blueprint. Think of \"Car\" as a class describing that every car has a colour and a speed, and can accelerate; a specific red car in your program is an object of that class."
+        },
+        {
+          "heading": "Inheritance and encapsulation",
+          "text": "Inheritance lets a new class reuse the fields and methods of an existing class, adding or changing only what's different. For example, an \"ElectricCar\" class can inherit everything from \"Car\" and just add a battery field, instead of rewriting the whole class. Encapsulation means hiding a class's internal details (marking them private) and only exposing a clear public interface — this stops other code from depending on details that might change later."
+        }
+      ],
+      "links": [
+        {
+          "label": "Object-oriented programming — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Object-oriented_programming"
+        },
+        {
+          "label": "Inheritance (object-oriented programming) — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is the difference between a class and an object?",
+        "options": [
+          "A class is the blueprint; an object is one instance built from that blueprint",
+          "They are exactly the same",
+          "An object always contains many classes",
+          "A class can only be used once"
+        ],
+        "answer": 0,
+        "explain": "A class defines the structure (fields and methods) that objects of that type will have. You can create many objects from one class, each with its own values.",
+        "theory": {
+          "points": [
+            "class Car { ... } defines the blueprint",
+            "Car myCar; creates one object from that blueprint",
+            "You can create many objects from the same class"
+          ],
+          "code": "<span class=\"kw\">class</span> <span class=\"tp\">Car</span> {\n  <span class=\"kw\">public</span>:\n    <span class=\"tp\">string</span> colour;\n};\n<span class=\"tp\">Car</span> myCar;       <span class=\"cm\">// one object</span>\nmyCar.colour = <span class=\"st\">\"red\"</span>;"
+        }
+      },
+      {
+        "q": "Why is encapsulation useful?",
+        "options": [
+          "It hides internal details so other code cannot depend on things that might change",
+          "It makes programs run faster automatically",
+          "It removes the need for functions",
+          "It prevents a class from having more than one object"
+        ],
+        "answer": 0,
+        "explain": "By keeping fields private and exposing only a clear public interface, you can change the internal implementation later without breaking code that uses the class — as long as the public interface stays the same.",
+        "theory": {
+          "points": [
+            "private fields are hidden from outside code",
+            "public methods form the interface other code depends on",
+            "Encapsulation reduces unwanted coupling between parts of a program"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Computer Networks",
+    "competence": "Bachelor",
+    "tags": [
+      "IP",
+      "TCP/UDP",
+      "internet"
+    ],
+    "reading": {
+      "competences": [
+        "Explain what an IP address identifies",
+        "Describe the difference between TCP and UDP",
+        "Understand the basic client-server model"
+      ],
+      "sections": [
+        {
+          "heading": "How computers find each other",
+          "text": "Every device on a network has an IP address, a unique number that identifies it, similar to a postal address for a house. When your browser requests a website, it sends a message to the server's IP address, and the server sends the webpage back to your IP address. Most everyday communication follows the client-server model: the client (your device) asks for something, and the server provides it."
+        },
+        {
+          "heading": "TCP vs UDP: reliable or fast",
+          "text": "TCP checks that every piece of data arrives correctly and in order, resending anything lost — this makes it reliable but a bit slower, and it's used for things like loading web pages or sending files. UDP does not check delivery at all — it's faster but can lose data, which is fine for video calls or games where a missing frame is less important than staying fast and low-delay."
+        }
+      ],
+      "links": [
+        {
+          "label": "IP address — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/IP_address"
         },
         {
           "label": "Transmission Control Protocol — Wikipedia",
@@ -602,173 +619,49 @@ const COURSES = [
     },
     "questions": [
       {
-        "q": "Why does TCP use a three-way handshake instead of a two-way handshake?",
+        "q": "What does an IP address identify?",
         "options": [
-          "To exchange encryption keys before data transfer",
-          "To allow both sides to confirm the other's ISN (Initial Sequence Number) and receive capacity",
-          "To negotiate the MTU size before sending any segments",
-          "Because UDP already uses two-way, so TCP must differ"
+          "A specific file on disk",
+          "A device on a network",
+          "A programming language",
+          "A type of cable"
         ],
         "answer": 1,
-        "explain": "Each side picks an ISN. The three-way handshake (SYN → SYN-ACK → ACK) lets both parties acknowledge the other's ISN, establishing reliable bidirectional communication. Two messages cannot do this asymmetrically.",
+        "explain": "An IP address uniquely identifies a device (or a network interface) on a network, allowing other devices to send data to it, similar to how a postal address identifies where to deliver a letter.",
         "theory": {
           "points": [
-            "TCP three-way handshake: SYN → SYN-ACK → ACK",
-            "Each side must acknowledge the other's Initial Sequence Number (ISN)",
-            "Two messages cannot achieve bidirectional ISN acknowledgement"
+            "IPv4 addresses look like 192.168.1.1",
+            "Devices use IP addresses to find and communicate with each other",
+            "A domain name (like google.com) is translated into an IP address by DNS"
           ],
-          "code": "Client           Server\n  <span class=\"op\">--</span>SYN(x)<span class=\"op\">------&gt;</span>          <span class=\"cm\">; client ISN=x</span>\n  <span class=\"op\">&lt;--</span>SYN(y)+ACK(x+<span class=\"nm\">1</span>)<span class=\"op\">--</span>  <span class=\"cm\">; server ISN=y, acks client</span>\n  <span class=\"op\">--</span>ACK(y+<span class=\"nm\">1</span>)<span class=\"op\">------&gt;</span>       <span class=\"cm\">; client acks server</span>"
+          "code": null
         }
       },
       {
-        "q": "What is wrong with this Python socket server snippet?\n\ns = socket.socket()\ns.bind(('', 8080))\ns.listen(5)\nconn, addr = s.accept()\ndata = conn.recv(1024)\nconn.send(data)\ns.close()",
+        "q": "You are building a video call app where speed matters more than never losing a single frame. Which protocol fits better?",
         "options": [
-          "recv() should be recv_into()",
-          "The server closes the main socket before the connection is finished, and never closes conn",
-          "bind() requires an IP address, not an empty string",
-          "listen(5) is too small a backlog"
+          "TCP, because it is always better",
+          "UDP, because it favours speed over guaranteed delivery",
+          "Neither protocol can be used for video",
+          "HTTP, because it is the only network protocol"
         ],
         "answer": 1,
-        "explain": "conn (the accepted socket) is never closed, leaking a file descriptor. Also s.close() shuts the listening socket while conn may still be in use. Both should be closed explicitly, ideally with a context manager.",
+        "explain": "UDP does not wait to confirm delivery or resend lost packets, so it keeps video calls fast and low-delay, accepting that an occasional frame might be lost — a reasonable trade-off for real-time communication.",
         "theory": {
           "points": [
-            "Every socket must be explicitly closed to avoid file descriptor leaks",
-            "The accepted socket (conn) and the listening socket (s) are separate objects",
-            "Use 'with socket.socket() as s' context managers to guarantee cleanup"
+            "TCP = reliable, ordered, a bit slower (web pages, file downloads)",
+            "UDP = fast, no delivery guarantee (video calls, live games)",
+            "Choosing the right protocol depends on what matters more: reliability or speed"
           ],
-          "code": "<span class=\"cm\"># Fixed version</span>\n<span class=\"kw\">with</span> socket.<span class=\"fn\">socket</span>() <span class=\"kw\">as</span> s:\n    s.<span class=\"fn\">bind</span>((<span class=\"st\">''</span>, <span class=\"nm\">8080</span>))\n    s.<span class=\"fn\">listen</span>(<span class=\"nm\">5</span>)\n    conn, addr = s.<span class=\"fn\">accept</span>()\n    <span class=\"kw\">with</span> conn:           <span class=\"cm\"># auto-closes conn</span>\n        data = conn.<span class=\"fn\">recv</span>(<span class=\"nm\">1024</span>)\n        conn.<span class=\"fn\">send</span>(data)"
-        }
-      },
-      {
-        "q": "Complete the subnet calculation: a /26 network has ___ usable host addresses.",
-        "options": [
-          "30",
-          "62",
-          "126",
-          "254"
-        ],
-        "answer": 1,
-        "explain": "/26 leaves 6 host bits → 2⁶=64 addresses. Subtract network (0) and broadcast (63) = 62 usable hosts.",
-        "theory": {
-          "points": [
-            "/26 means 6 bits for hosts: 2^6 = 64 addresses",
-            "Subtract network address (.0) and broadcast (.63) = 62 usable",
-            "Common subnets: /24→254, /25→126, /26→62, /27→30, /28→14"
-          ],
-          "code": "<span class=\"cm\"># Python subnet math</span>\nimport ipaddress\nnet = ipaddress.<span class=\"fn\">ip_network</span>(<span class=\"st\">'192.168.1.0/26'</span>)\n<span class=\"fn\">print</span>(net.<span class=\"fn\">num_addresses</span>)  <span class=\"cm\"># 64</span>\n<span class=\"fn\">print</span>(<span class=\"fn\">sum</span>(<span class=\"nm\">1</span> <span class=\"kw\">for</span> _ <span class=\"kw\">in</span> net.<span class=\"fn\">hosts</span>()))  <span class=\"cm\"># 62</span>"
+          "code": null
         }
       }
     ]
   },
   {
-    "id": 7,
-    "name": "Databases and SQL",
-    "competence": "General Competence",
-    "tags": [
-      "SQL",
-      "relational",
-      "normalisation"
-    ],
-    "reading": {
-      "competences": [
-        "Write correct SQL joins, aggregations, and subqueries",
-        "Apply normal forms to eliminate redundancy and anomalies",
-        "Design primary/foreign key relationships that enforce integrity",
-        "Reason about indexes and query performance trade-offs"
-      ],
-      "sections": [
-        {
-          "heading": "Normalisation solves a specific problem, not every problem",
-          "text": "Each normal form (1NF, 2NF, 3NF, BCNF) removes a specific class of update, insertion, or deletion anomaly caused by redundant data — for instance, 3NF removes transitive dependencies so that changing one fact doesn't require updating it in multiple rows. Over-normalising a reporting-heavy schema, however, can hurt read performance, which is why deliberate denormalisation is common in analytical systems."
-        },
-        {
-          "heading": "A JOIN is a statement about relationships, not just syntax",
-          "text": "An INNER JOIN keeps only rows with matches on both sides; a LEFT JOIN preserves every row from the left table regardless of a match, filling unmatched columns with NULL. Picking the wrong join type silently drops or duplicates rows — a bug category that is invisible until someone notices the totals don't add up."
-        },
-        {
-          "heading": "An index is a trade-off, not a free performance boost",
-          "text": "An index speeds up SELECT queries that filter or sort on the indexed column by avoiding a full table scan, but every INSERT, UPDATE, or DELETE must also maintain that index, slowing writes. Indexing every column 'just in case' is a common anti-pattern that degrades write-heavy workloads for a benefit few queries actually use."
-        }
-      ],
-      "links": [
-        {
-          "label": "Database normalization — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Database_normalization"
-        },
-        {
-          "label": "SQL joins — MDN / W3Schools reference",
-          "url": "https://www.w3schools.com/sql/sql_join.asp"
-        },
-        {
-          "label": "Database index — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Database_index"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "q": "Which isolation level prevents dirty reads and non-repeatable reads but still allows phantom reads?",
-        "options": [
-          "Read Uncommitted",
-          "Read Committed",
-          "Repeatable Read",
-          "Serializable"
-        ],
-        "answer": 2,
-        "explain": "Repeatable Read ensures that rows read once cannot be changed by another transaction before the current one ends, eliminating non-repeatable reads. However, new rows matching the WHERE clause can still appear (phantoms).",
-        "theory": {
-          "points": [
-            "Isolation levels trade consistency for concurrency",
-            "Repeatable Read locks rows read in a transaction — no non-repeatable reads",
-            "Phantom reads: new rows matching a WHERE can appear between two identical SELECTs"
-          ],
-          "code": "<span class=\"cm\">-- Set isolation level in MySQL</span>\n<span class=\"kw\">SET</span> SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;\n<span class=\"kw\">START</span> TRANSACTION;\n<span class=\"kw\">SELECT</span> <span class=\"op\">*</span> <span class=\"kw\">FROM</span> orders <span class=\"kw\">WHERE</span> total &gt; <span class=\"nm\">100</span>; <span class=\"cm\">-- snapshot taken</span>\n<span class=\"cm\">-- rows cannot change until COMMIT/ROLLBACK</span>\n<span class=\"kw\">COMMIT</span>;"
-        }
-      },
-      {
-        "q": "What does this SQL query return?\n\nSELECT dept, AVG(salary)\nFROM employees\nGROUP BY dept\nHAVING AVG(salary) > 50000;",
-        "options": [
-          "All employees earning above 50000",
-          "Departments where the average salary exceeds 50000, with that average",
-          "The single department with the highest average salary",
-          "Employees in departments whose total salary exceeds 50000"
-        ],
-        "answer": 1,
-        "explain": "GROUP BY aggregates rows per department; HAVING filters groups (not rows) after aggregation — only departments with AVG(salary)>50000 appear in the result.",
-        "theory": {
-          "points": [
-            "GROUP BY aggregates rows into groups by a column value",
-            "AVG(), SUM(), COUNT() operate on each group independently",
-            "HAVING filters groups (post-aggregation); WHERE filters rows (pre-aggregation)"
-          ],
-          "code": "<span class=\"kw\">SELECT</span> dept, <span class=\"fn\">AVG</span>(salary)  <span class=\"cm\">-- one row per dept</span>\n<span class=\"kw\">FROM</span>   employees\n<span class=\"kw\">GROUP  BY</span> dept\n<span class=\"kw\">HAVING</span> <span class=\"fn\">AVG</span>(salary) &gt; <span class=\"nm\">50000</span>;  <span class=\"cm\">-- filter groups</span>"
-        }
-      },
-      {
-        "q": "Complete this query to find employees who have no manager (manager_id is NULL):\n\nSELECT name FROM employees\nWHERE manager_id ___ NULL;",
-        "options": [
-          "= ",
-          "!= ",
-          "IS ",
-          "EQUALS "
-        ],
-        "answer": 2,
-        "explain": "NULL comparisons with = or != always return UNKNOWN in SQL. The correct predicate is IS NULL (or IS NOT NULL) to test for the absence of a value.",
-        "theory": {
-          "points": [
-            "NULL is not a value — it represents the absence of a value",
-            "= NULL always returns UNKNOWN (not TRUE/FALSE) in SQL",
-            "Use IS NULL or IS NOT NULL to test for missing values"
-          ],
-          "code": "<span class=\"cm\">-- Wrong (always returns no rows):</span>\n<span class=\"kw\">WHERE</span> manager_id = <span class=\"kw\">NULL</span>   <span class=\"cm\">-- UNKNOWN, never TRUE</span>\n\n<span class=\"cm\">-- Correct:</span>\n<span class=\"kw\">WHERE</span> manager_id <span class=\"kw\">IS NULL</span>  <span class=\"cm\">-- proper NULL check</span>"
-        }
-      }
-    ]
-  },
-  {
-    "id": 8,
-    "name": "Web Development",
-    "competence": "General Competence",
+    "id": 9,
+    "name": "Web Development Basics",
+    "competence": "Bachelor",
     "tags": [
       "HTML",
       "CSS",
@@ -776,339 +669,172 @@ const COURSES = [
     ],
     "reading": {
       "competences": [
-        "Structure semantic, accessible HTML documents",
-        "Apply the CSS box model, specificity, and layout systems (Flexbox/Grid)",
-        "Manipulate the DOM and handle events with vanilla JavaScript",
-        "Understand asynchronous JavaScript: callbacks, promises, async/await"
+        "Explain the roles of HTML, CSS, and JavaScript",
+        "Understand the difference between client-side and server-side code",
+        "Read simple HTML structure"
       ],
       "sections": [
         {
-          "heading": "Semantic HTML is infrastructure, not decoration",
-          "text": "Using <nav>, <article>, or <button> instead of generic <div>s gives screen readers, search engines, and browsers structural information they can act on — keyboard navigation, accessibility trees, and SEO all depend on it. A visually identical page built entirely from <div>s is functionally worse, even though it renders the same."
+          "heading": "Three languages, three jobs",
+          "text": "A webpage is normally built from three technologies with three separate jobs: HTML defines the structure and content (headings, paragraphs, buttons), CSS controls how it looks (colours, layout, fonts), and JavaScript makes it interactive (responding to clicks, updating content without reloading the page). Keeping these jobs separate makes websites easier to build and maintain."
         },
         {
-          "heading": "The box model determines every layout bug",
-          "text": "Every element is a box made of content, padding, border, and margin, and 'box-sizing: border-box' versus the default 'content-box' changes whether padding and border are included in the declared width — the single most common source of 'why is this 2px off' layout bugs. Flexbox and Grid then let you control how these boxes distribute space along one or two axes respectively."
-        },
-        {
-          "heading": "Async JavaScript executes on an event loop, not a thread pool",
-          "text": "JavaScript is single-threaded; promises and async/await don't create parallelism, they let you register what happens *after* an operation completes without blocking the one thread you have. Understanding that 'await' pauses only the current async function — not the whole runtime — is what prevents the classic bug of assuming code after a fetch() call has already finished."
+          "heading": "Client-side vs server-side",
+          "text": "Client-side code (usually JavaScript) runs in the visitor's browser — it can change what's on screen instantly. Server-side code runs on a remote server before the page is even sent to you — it often handles things like checking a password or reading data from a database. A modern website usually uses both: server-side code prepares and secures data, client-side code makes the page feel responsive."
         }
       ],
       "links": [
         {
-          "label": "HTML: A good basis for accessibility — MDN",
-          "url": "https://developer.mozilla.org/en-US/docs/Learn/Accessibility/HTML"
+          "label": "HTML — MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
         },
         {
-          "label": "The box model — MDN",
-          "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/The_box_model"
-        },
-        {
-          "label": "Asynchronous JavaScript — MDN",
-          "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous"
+          "label": "Client-server model — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Client%E2%80%93server_model"
         }
       ]
     },
     "questions": [
       {
-        "q": "What is the correct HTTP status code to indicate that a resource has been permanently moved to a new URL?",
+        "q": "Which language is responsible for the structure and content of a webpage (headings, paragraphs, buttons)?",
         "options": [
-          "301",
-          "302",
-          "304",
-          "307"
-        ],
-        "answer": 0,
-        "explain": "301 Moved Permanently tells clients and search engines to update their links. 302 is temporary; 304 Not Modified is for caching; 307 is a temporary redirect that preserves the HTTP method.",
-        "theory": {
-          "points": [
-            "HTTP 3xx codes are redirects; 2xx success; 4xx client error; 5xx server error",
-            "301 Moved Permanently — browsers and search engines update cached URLs",
-            "302 Found — temporary redirect; browser keeps the old URL in its bookmarks"
-          ],
-          "code": "<span class=\"cm\"># HTTP status codes cheat sheet</span>\n<span class=\"nm\">200</span> OK           → success\n<span class=\"nm\">301</span> Moved Perm.  → update your link\n<span class=\"nm\">302</span> Found         → temporary, keep old URL\n<span class=\"nm\">304</span> Not Modified  → use cached version\n<span class=\"nm\">404</span> Not Found     → resource missing\n<span class=\"nm\">500</span> Server Error  → backend problem"
-        }
-      },
-      {
-        "q": "What does this JavaScript code output?\n\nconst arr = [1, 2, 3];\nconst result = arr.reduce((acc, val) => acc + val, 10);\nconsole.log(result);",
-        "options": [
-          "6",
-          "16",
-          "10",
-          "NaN"
+          "CSS",
+          "HTML",
+          "JavaScript",
+          "SQL"
         ],
         "answer": 1,
-        "explain": "reduce starts with accumulator=10, then 10+1=11, 11+2=13, 13+3=16. The initial value (10) is the second argument to reduce().",
+        "explain": "HTML (HyperText Markup Language) defines the structure and content of a page. CSS controls appearance, and JavaScript adds interactive behaviour.",
         "theory": {
           "points": [
-            "reduce(callback, initialValue) folds the array into a single value",
-            "Accumulator starts at the initial value (10 here), not at arr[0]",
-            "Each iteration: acc = callback(acc, currentValue)"
+            "HTML = structure and content",
+            "CSS = visual style",
+            "JavaScript = interactive behaviour"
           ],
-          "code": "<span class=\"kw\">const</span> arr = [<span class=\"nm\">1</span>, <span class=\"nm\">2</span>, <span class=\"nm\">3</span>];\n<span class=\"cm\">// acc=10 → 10+1=11 → 11+2=13 → 13+3=16</span>\n<span class=\"kw\">const</span> result = arr.<span class=\"fn\">reduce</span>((acc, val) <span class=\"op\">=&gt;</span> acc <span class=\"op\">+</span> val, <span class=\"nm\">10</span>);\nconsole.<span class=\"fn\">log</span>(result); <span class=\"cm\">// 16</span>"
+          "code": "&lt;h1&gt;Welcome&lt;/h1&gt;\n&lt;p&gt;This is a paragraph.&lt;/p&gt;\n&lt;button&gt;Click me&lt;/button&gt;"
         }
       },
       {
-        "q": "Complete the async fetch that parses JSON and logs the title property:\n\nasync function load() {\n  const res = await fetch('/api/data');\n  const data = await res.___();\n  console.log(data.title);\n}",
+        "q": "A website checks a user's password against a database before letting them log in. Where should this check happen?",
         "options": [
-          "text()",
-          "parse()",
-          "json()",
-          "body()"
-        ],
-        "answer": 2,
-        "explain": "Response.json() reads the body stream to completion and parses it as JSON, returning a Promise. Response.text() returns raw text; parse() is JSON.parse(), a synchronous static method.",
-        "theory": {
-          "points": [
-            "fetch() returns a Promise resolving to a Response object",
-            "Response.json() reads the body stream and parses JSON — returns a Promise",
-            "Forgetting await before res.json() gives you a Promise, not the data"
-          ],
-          "code": "<span class=\"kw\">async function</span> <span class=\"fn\">load</span>() {\n  <span class=\"kw\">const</span> res  = <span class=\"kw\">await</span> <span class=\"fn\">fetch</span>(<span class=\"st\">'/api/data'</span>);\n  <span class=\"kw\">const</span> data = <span class=\"kw\">await</span> res.<span class=\"fn\">json</span>();  <span class=\"cm\">// parse body</span>\n  console.<span class=\"fn\">log</span>(data.title);\n}"
-        }
-      }
-    ]
-  },
-  {
-    "id": 9,
-    "name": "Object-Oriented Programming",
-    "competence": "General Competence",
-    "tags": [
-      "C#",
-      ".NET",
-      "SOLID",
-      "patterns"
-    ],
-    "reading": {
-      "competences": [
-        "Apply all five SOLID principles to class and interface design",
-        "Use C#/.NET idioms correctly: properties, LINQ, interfaces",
-        "Recognise and fix Liskov Substitution Principle violations",
-        "Select the right design pattern for a structural or behavioural problem"
-      ],
-      "sections": [
-        {
-          "heading": "SOLID is five separate arguments about coupling",
-          "text": "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion each attack a different way that classes can become tightly coupled and hard to change safely. They are heuristics, not laws — the value is in the reasoning they force ('why does this class have two reasons to change?'), not in mechanically applying all five everywhere."
-        },
-        {
-          "heading": "Liskov Substitution is about behavioural contracts, not just types",
-          "text": "A subclass must be usable anywhere its base class is expected without surprising callers — the canonical failure is a Square that extends Rectangle but breaks setWidth()'s implicit contract that height stays independent. Type-checking alone can't catch this; it requires reasoning about pre- and post-conditions that the base class promises."
-        },
-        {
-          "heading": "LINQ is functional composition wearing a C# accent",
-          "text": "Where(), Select(), and OrderBy() mirror filter/map/sort from functional programming, and — crucially — LINQ queries use deferred execution, meaning the query doesn't run until you actually iterate it (foreach, ToList()). Forgetting this leads to a well-known class of bugs where a query re-executes against changed data each time it's enumerated."
-        }
-      ],
-      "links": [
-        {
-          "label": "SOLID — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/SOLID"
-        },
-        {
-          "label": "Liskov substitution principle — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Liskov_substitution_principle"
-        },
-        {
-          "label": "Language Integrated Query (LINQ) — Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "q": "The Liskov Substitution Principle (LSP) is violated when:",
-        "options": [
-          "A derived class overrides a method and calls base()",
-          "A subclass throws an exception in a method the base class guarantees will always succeed",
-          "An interface has more than five methods",
-          "A class depends on a concrete type instead of an interface"
+          "Only client-side, in the browser",
+          "Server-side, so the check cannot be bypassed by the user",
+          "It doesn't matter where",
+          "In CSS"
         ],
         "answer": 1,
-        "explain": "LSP requires that objects of a subclass can replace their base class without altering correctness. Throwing where the base guarantees success breaks the contract callers rely on.",
+        "explain": "Server-side checks are trusted because the server controls the database and logic. Client-side (browser) checks can be bypassed by anyone who edits the page's JavaScript, so sensitive checks like passwords must happen on the server.",
         "theory": {
           "points": [
-            "LSP: subclass objects must be substitutable for their base class without breaking callers",
-            "Throwing where the base guarantees success violates the contract",
-            "Classic violation: Square extends Rectangle but breaks setWidth() postcondition"
+            "Client-side code runs in the browser and can be seen/modified by the user",
+            "Server-side code runs on a machine the user does not control",
+            "Security-sensitive logic belongs on the server"
           ],
-          "code": "<span class=\"kw\">class</span> <span class=\"tp\">Base</span> {\n  <span class=\"kw\">virtual void</span> <span class=\"fn\">save</span>() { <span class=\"cm\">/* always succeeds */</span> }\n};\n<span class=\"kw\">class</span> <span class=\"tp\">Derived</span> : <span class=\"kw\">public</span> <span class=\"tp\">Base</span> {\n  <span class=\"kw\">void</span> <span class=\"fn\">save</span>() <span class=\"kw\">override</span> {\n    <span class=\"kw\">throw</span> <span class=\"fn\">NotSupported</span>();  <span class=\"cm\">// LSP VIOLATION</span>\n  }\n};"
-        }
-      },
-      {
-        "q": "What design pattern does this C# snippet implement?\n\nprivate static Lazy<Config> _instance =\n  new Lazy<Config>(() => new Config());\npublic static Config Instance => _instance.Value;",
-        "options": [
-          "Factory Method",
-          "Prototype",
-          "Singleton",
-          "Flyweight"
-        ],
-        "answer": 2,
-        "explain": "Lazy<T> ensures the Config object is created exactly once on first access (thread-safe by default). The static Instance property exposes it — the classic thread-safe Singleton pattern.",
-        "theory": {
-          "points": [
-            "Singleton ensures exactly one instance exists and provides a global access point",
-            "Lazy<T> in C# creates the instance on first access — thread-safe by default",
-            "Alternative: static readonly field initialised at class load time"
-          ],
-          "code": "<span class=\"cm\">// Thread-safe Singleton with Lazy&lt;T&gt;</span>\n<span class=\"kw\">private static</span> <span class=\"tp\">Lazy</span>&lt;<span class=\"tp\">Config</span>&gt; _inst =\n    <span class=\"kw\">new</span> <span class=\"tp\">Lazy</span>&lt;<span class=\"tp\">Config</span>&gt;(() <span class=\"op\">=&gt;</span> <span class=\"kw\">new</span> <span class=\"fn\">Config</span>());\n<span class=\"kw\">public static</span> <span class=\"tp\">Config</span> Instance <span class=\"op\">=&gt;</span> _inst.Value;"
-        }
-      },
-      {
-        "q": "Complete the C# LINQ query that selects names of active users sorted alphabetically:\n\nvar names = users\n  .Where(u => u.IsActive)\n  .___(u => u.Name)\n  .OrderBy(n => n);",
-        "options": [
-          "Select",
-          "Filter",
-          "Map",
-          "Project"
-        ],
-        "answer": 0,
-        "explain": "Select() is the LINQ projection operator, equivalent to map() in other languages. It transforms each element: here extracting u.Name from each User object.",
-        "theory": {
-          "points": [
-            "LINQ Select() projects each element — equivalent to map() in functional languages",
-            "Where() filters (like filter()); OrderBy() sorts; GroupBy() groups",
-            "Deferred execution: the query runs only when iterated (foreach, ToList, etc.)"
-          ],
-          "code": "<span class=\"kw\">var</span> names = users\n    .<span class=\"fn\">Where</span>(u <span class=\"op\">=&gt;</span> u.IsActive)      <span class=\"cm\">// filter</span>\n    .<span class=\"fn\">Select</span>(u <span class=\"op\">=&gt;</span> u.Name)        <span class=\"cm\">// project</span>\n    .<span class=\"fn\">OrderBy</span>(n <span class=\"op\">=&gt;</span> n)           <span class=\"cm\">// sort A-Z</span>\n    .<span class=\"fn\">ToList</span>();                  <span class=\"cm\">// execute</span>"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 10,
-    "name": "Software Architecture and Design",
-    "competence": "General Competence",
+    "name": "Databases and Data Storage",
+    "competence": "Bachelor",
     "tags": [
-      "UML",
-      "ArchiMate",
-      "design patterns"
+      "SQL",
+      "tables",
+      "keys"
     ],
     "reading": {
       "competences": [
-        "Read and produce standard UML diagrams (class, sequence, component)",
-        "Model enterprise architecture layers using ArchiMate notation",
-        "Apply GoF design patterns to recurring structural problems",
-        "Evaluate architectural trade-offs: coupling, cohesion, scalability"
+        "Explain what a relational database table is",
+        "Understand what a primary key does",
+        "Read a simple SQL SELECT statement"
       ],
       "sections": [
         {
-          "heading": "UML diagrams answer different questions",
-          "text": "A class diagram describes static structure — what exists and how it relates; a sequence diagram describes dynamic behaviour — the order in which objects exchange messages over time. Picking the wrong diagram type for the question you're trying to answer (e.g. using a class diagram to explain a runtime workflow) is a common source of confusing documentation."
+          "heading": "Tables, rows, and keys",
+          "text": "A relational database stores data in tables, similar to spreadsheets: each row is one record (like one student), and each column is one piece of information about that record (like name or grade). A primary key is a column (or set of columns) that uniquely identifies each row — no two rows can share the same primary key, so it always points to exactly one record."
         },
         {
-          "heading": "ArchiMate separates business, application, and technology layers on purpose",
-          "text": "By modelling business processes, application components, and technology infrastructure as distinct but connected layers, ArchiMate lets architects trace how a strategic business goal is actually realised down to specific servers and services — and, just as importantly, trace the impact of a technology change back up to the business capabilities it affects."
-        },
-        {
-          "heading": "A pattern is a name for a trade-off, not a solution to copy blindly",
-          "text": "The Gang of Four patterns (Strategy, Observer, Factory, Decorator, and others) codify recurring solutions to recurring structural problems, but each comes with a cost — usually extra indirection. Applying a pattern where the problem it solves doesn't actually exist is over-engineering, not good design."
+          "heading": "Asking questions with SQL",
+          "text": "SQL (Structured Query Language) is how you ask a database questions. SELECT chooses which columns you want, FROM says which table, and WHERE filters which rows to include. For example, SELECT name FROM students WHERE grade > 90 asks for the names of every student whose grade is above 90 — the database does the filtering, you don't have to check each row yourself."
         }
       ],
       "links": [
         {
-          "label": "Unified Modeling Language — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Unified_Modeling_Language"
+          "label": "Relational database — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Relational_database"
         },
         {
-          "label": "ArchiMate — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/ArchiMate"
-        },
-        {
-          "label": "Design Patterns (Gang of Four) — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Design_Patterns"
+          "label": "SQL — W3Schools",
+          "url": "https://www.w3schools.com/sql/"
         }
       ]
     },
     "questions": [
       {
-        "q": "In the Hexagonal Architecture (Ports & Adapters), what is the purpose of a 'port'?",
+        "q": "What is a primary key used for?",
         "options": [
-          "A network port used for microservice communication",
-          "An interface that defines how the application core communicates with the outside world",
-          "A concrete implementation of a database adapter",
-          "A deployment descriptor for containerised services"
+          "To uniquely identify each row in a table",
+          "To make the table look nicer",
+          "To store passwords only",
+          "To delete duplicate columns"
+        ],
+        "answer": 0,
+        "explain": "A primary key guarantees that every row can be uniquely identified — no two rows have the same primary key value. This is essential for connecting tables together and for reliably updating or deleting a specific record.",
+        "theory": {
+          "points": [
+            "Each table usually has one primary key column, like student_id",
+            "Primary keys cannot repeat and cannot be empty",
+            "Other tables can reference a primary key as a 'foreign key'"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "What does this query return?\n\nSELECT name FROM students WHERE grade > 90;",
+        "options": [
+          "All columns for every student",
+          "The names of students whose grade is above 90",
+          "The number of students in the table",
+          "It deletes students with grade below 90"
         ],
         "answer": 1,
-        "explain": "A port is a technology-agnostic interface on the boundary of the application core. Adapters implement ports for specific technologies (HTTP, SQL, etc.), keeping the core free of infrastructure concerns.",
+        "explain": "SELECT name picks only the name column, FROM students picks the table, and WHERE grade > 90 filters to only rows where the grade column is above 90. Nothing here modifies or deletes data — SELECT only reads.",
         "theory": {
           "points": [
-            "Hexagonal Architecture (Ports & Adapters) isolates the domain core from infrastructure",
-            "Ports = technology-agnostic interfaces on the domain boundary",
-            "Adapters = concrete implementations (HTTP controller, SQL repository, CLI)"
+            "SELECT chooses which columns to return",
+            "FROM chooses which table",
+            "WHERE filters which rows are included"
           ],
-          "code": "<span class=\"cm\">// Port (interface in domain core)</span>\n<span class=\"kw\">interface</span> <span class=\"tp\">IUserRepository</span> {\n    <span class=\"tp\">User</span> <span class=\"fn\">FindById</span>(<span class=\"tp\">int</span> id);\n}\n<span class=\"cm\">// Adapter (infrastructure detail)</span>\n<span class=\"kw\">class</span> <span class=\"tp\">SqlUserRepository</span> : <span class=\"tp\">IUserRepository</span> {\n    <span class=\"kw\">public</span> <span class=\"tp\">User</span> <span class=\"fn\">FindById</span>(<span class=\"tp\">int</span> id) { <span class=\"cm\">/* SQL ... */</span> }\n}"
-        }
-      },
-      {
-        "q": "What UML relationship does this code express?\n\nclass Engine { };\nclass Car {\n  Engine engine;  // member variable\n};",
-        "options": [
-          "Dependency",
-          "Realisation",
-          "Aggregation",
-          "Composition"
-        ],
-        "answer": 3,
-        "explain": "Engine is stored as a value member inside Car — it is created and destroyed with Car. This whole-part relationship with ownership is Composition (filled diamond in UML), not Aggregation (hollow diamond, independent lifetimes).",
-        "theory": {
-          "points": [
-            "Composition: the part cannot exist independently of the whole (filled diamond ◆)",
-            "Aggregation: the part can exist independently (hollow diamond ◇)",
-            "Member variable by value = composition; by pointer/reference = aggregation"
-          ],
-          "code": "<span class=\"kw\">class</span> <span class=\"tp\">Engine</span> {};          <span class=\"cm\">// part</span>\n<span class=\"kw\">class</span> <span class=\"tp\">Car</span> {\n    <span class=\"tp\">Engine</span> engine;         <span class=\"cm\">// COMPOSITION: Engine lives and dies with Car</span>\n};\n<span class=\"kw\">class</span> <span class=\"tp\">Team</span> {\n    <span class=\"tp\">Player</span><span class=\"op\">*</span> players[<span class=\"nm\">11</span>]; <span class=\"cm\">// AGGREGATION: Players exist independently</span>\n};"
-        }
-      },
-      {
-        "q": "Complete the Observer pattern so the subject notifies all subscribers:\n\nvoid Subject::notify() {\n  for (auto& obs : _observers)\n    obs->___(_state);\n}",
-        "options": [
-          "subscribe(",
-          "register(",
-          "update(",
-          "attach("
-        ],
-        "answer": 2,
-        "explain": "The Observer interface exposes update() (sometimes onNotify()). The subject calls it on every registered observer, passing the new state. subscribe/attach/register are methods used to add observers, not to notify them.",
-        "theory": {
-          "points": [
-            "Observer (Pub/Sub): subject maintains a list of observers and notifies all on state change",
-            "Observers implement a common interface (usually update())",
-            "Decouples the subject from concrete observers — open/closed principle"
-          ],
-          "code": "<span class=\"kw\">struct</span> <span class=\"tp\">Observer</span> { <span class=\"kw\">virtual void</span> <span class=\"fn\">update</span>(<span class=\"tp\">int</span> s) = <span class=\"nm\">0</span>; };\n<span class=\"kw\">class</span> <span class=\"tp\">Subject</span> {\n    vector&lt;<span class=\"tp\">Observer</span><span class=\"op\">*</span>&gt; _obs;\n    <span class=\"tp\">int</span> _state;\n    <span class=\"kw\">void</span> <span class=\"fn\">notify</span>() {\n        <span class=\"kw\">for</span> (<span class=\"kw\">auto</span><span class=\"op\">&amp;</span> o : _obs)\n            o<span class=\"op\">-&gt;</span><span class=\"fn\">update</span>(_state); <span class=\"cm\">// ← fill this</span>\n    }\n};"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 11,
-    "name": "Requirements Engineering",
-    "competence": "General Competence",
+    "name": "Requirements Engineering and Business Analysis",
+    "competence": "Bachelor",
     "tags": [
-      "BABoK",
-      "Jira",
-      "user stories"
+      "requirements",
+      "stakeholders",
+      "use cases"
     ],
     "reading": {
       "competences": [
-        "Elicit and write testable functional and non-functional requirements",
-        "Structure user stories with clear acceptance criteria",
-        "Apply BABoK techniques for requirements analysis and validation",
-        "Manage requirements traceability using tools like Jira"
+        "Distinguish functional from non-functional requirements",
+        "Name techniques for gathering requirements from stakeholders",
+        "Understand why unclear requirements cause project failures"
       ],
       "sections": [
         {
-          "heading": "An untestable requirement is not a requirement",
-          "text": "'The system should be fast' gives a tester nothing to check against; '95th-percentile response time under 200ms at 500 concurrent users' does. Every non-functional requirement needs a measurable threshold, or it will be interpreted differently by every stakeholder who reads it — and satisfied by none of them consistently."
+          "heading": "Functional vs non-functional requirements",
+          "text": "A functional requirement describes what the system must do — for example, 'the system must let a user reset their password'. A non-functional requirement describes how well the system must do it — for example, 'the password reset email must arrive within 30 seconds' or 'the system must support 10,000 users at once'. Both types matter: a system that does the right things too slowly is still a failure."
         },
         {
-          "heading": "A user story is a placeholder for a conversation",
-          "text": "The 'As a [role], I want [goal], so that [benefit]' format deliberately leaves out implementation detail — its job is to trigger a conversation with acceptance criteria, not to be a complete specification on its own. Teams that treat the one-liner as the whole requirement end up building the literal words instead of the underlying need."
-        },
-        {
-          "heading": "Traceability protects against silent scope drift",
-          "text": "Linking each requirement to its source (stakeholder, business goal) and its downstream artefacts (design, test case) lets you answer 'why does this exist' and 'what breaks if I remove it' at any point in the project. Without traceability, requirements accumulate that nobody can justify — and nobody feels safe deleting."
+          "heading": "Getting requirements right",
+          "text": "Requirements usually come from interviews, workshops, and observing how people currently do their work. Different stakeholders often want different, even conflicting things — a manager wants detailed reports, an operator wants fewer clicks. A business analyst's job is to uncover these needs, resolve conflicts, and write requirements clearly enough that developers and clients understand them the same way, before any code is written."
         }
       ],
       "links": [
@@ -1117,629 +843,383 @@ const COURSES = [
           "url": "https://en.wikipedia.org/wiki/Requirements_engineering"
         },
         {
-          "label": "User story — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/User_story"
-        },
-        {
-          "label": "A Guide to the Business Analysis Body of Knowledge — IIBA",
-          "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/"
+          "label": "Business analysis — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Business_analysis"
         }
       ]
     },
     "questions": [
       {
-        "q": "Which technique is most effective at surfacing hidden assumptions early in requirements elicitation?",
+        "q": "\"The system must respond to a search within 2 seconds.\" What kind of requirement is this?",
         "options": [
-          "Sending stakeholders a written questionnaire",
-          "Prototyping and walking stakeholders through the UI",
-          "Reading the existing system documentation",
-          "Holding a formal sign-off meeting"
+          "Functional",
+          "Non-functional",
+          "Not a requirement at all",
+          "A design decision only"
         ],
         "answer": 1,
-        "explain": "Prototypes make abstract requirements concrete. Stakeholders can react to something tangible, revealing assumptions and contradictions that written questions miss.",
+        "explain": "This describes a quality of the system (speed), not a feature it must perform. Statements about performance, security, or reliability are non-functional requirements.",
         "theory": {
           "points": [
-            "Prototyping externalises implicit assumptions — stakeholders react to something concrete",
-            "Paper prototypes catch UI logic errors before any code is written",
-            "Iterative prototyping + feedback = requirements convergence"
+            "Functional: what the system does (e.g. 'user can search products')",
+            "Non-functional: how well it does it (e.g. speed, security, capacity)",
+            "Both must be written down clearly, or they get forgotten"
           ],
-          "code": "<span class=\"cm\">// Elicitation technique effectiveness (approximate)</span>\nPrototyping     → uncovers 60-80% of hidden assumptions\nQuestionnaires  → uncovers 20-40%\nDocumentation   → misses dynamic/contextual needs\nObservation     → best for tacit knowledge"
+          "code": null
         }
       },
       {
-        "q": "A product owner writes: 'The system shall be fast.' Why is this requirement problematic?\n\nPick the most precise reason.",
+        "q": "Two stakeholders describe the same feature very differently, and neither is talking to the other. What should a business analyst do first?",
         "options": [
-          "It is written in the wrong template format",
-          "It is not atomic — it mixes two concerns",
-          "It is non-verifiable: no measurable criterion distinguishes fast from slow",
-          "It belongs in the system design document, not the requirements"
+          "Pick whichever description seems easier to code",
+          "Bring both stakeholders together to clarify and resolve the conflict",
+          "Ignore both descriptions and guess",
+          "Cancel the project"
         ],
-        "answer": 2,
-        "explain": "A requirement must be testable. 'Fast' has no metric — a tester cannot determine pass/fail. It should specify a measurable threshold, e.g. '95th-percentile response time < 200 ms under 500 concurrent users'.",
+        "answer": 1,
+        "explain": "Conflicting requirements are common and normal. The analyst's job is to surface the conflict early — before development starts — by talking to both stakeholders together and finding an agreed, written-down requirement.",
         "theory": {
           "points": [
-            "A verifiable requirement has a measurable acceptance criterion",
-            "Non-functional requirements must specify metric, threshold, and measurement context",
-            "SMART: Specific, Measurable, Achievable, Relevant, Time-bound"
+            "Conflicting stakeholder needs are common, not exceptional",
+            "Resolving conflicts before coding is far cheaper than after",
+            "Written, agreed requirements prevent misunderstandings later"
           ],
-          "code": "<span class=\"cm\">// Bad vs Good requirement</span>\n<span class=\"op\">✗</span> <span class=\"st\">\"The system shall be fast\"</span>\n<span class=\"op\">✓</span> <span class=\"st\">\"95th-percentile API response &lt; 200ms</span>\n   <span class=\"st\">under 500 concurrent users on 4-core server\"</span>\n<span class=\"cm\">//  ^metric    ^threshold  ^conditions</span>"
-        }
-      },
-      {
-        "q": "Complete the acceptance criterion for a login story in Gherkin:\n\nScenario: Failed login\n  Given a registered user\n  When they enter a wrong password\n  ___ they see 'Invalid credentials'",
-        "options": [
-          "Given",
-          "When",
-          "Then",
-          "And"
-        ],
-        "answer": 2,
-        "explain": "Gherkin structure: Given (context) → When (action) → Then (expected outcome). The observable result of the action is always introduced by Then.",
-        "theory": {
-          "points": [
-            "Gherkin: Given (context) → When (action) → Then (observable outcome)",
-            "'And' extends the previous step type; 'But' is a negative And",
-            "Scenarios are machine-parseable by Cucumber/SpecFlow"
-          ],
-          "code": "<span class=\"st\">Scenario:</span> Failed login\n  <span class=\"kw\">Given</span> a registered user with email <span class=\"st\">\"user@example.com\"</span>\n  <span class=\"kw\">When</span>  they enter an incorrect password\n  <span class=\"kw\">Then</span>  they see the error <span class=\"st\">\"Invalid credentials\"</span>\n  <span class=\"kw\">And</span>   the account is not locked after 1 attempt"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 12,
-    "name": "Software Testing and Quality",
-    "competence": "General Competence",
+    "name": "Software Architecture and Design",
+    "competence": "Bachelor",
     "tags": [
-      "unit testing",
-      "TDD",
-      "ISTQB"
+      "architecture",
+      "UML",
+      "patterns"
     ],
     "reading": {
       "competences": [
-        "Apply the Red-Green-Refactor TDD cycle correctly",
-        "Write isolated unit tests that avoid the Assertion Roulette anti-pattern",
-        "Interpret mutation testing scores versus code coverage",
-        "Distinguish ISTQB test levels and their respective goals"
+        "Compare a monolithic architecture to a microservices architecture",
+        "Explain what a UML diagram represents",
+        "Understand why architecture decisions are hard to reverse"
       ],
       "sections": [
         {
-          "heading": "Red-Green-Refactor is a discipline, not a suggestion",
-          "text": "Writing a failing test *before* the implementation (Red) proves the test actually exercises new behaviour — a test that passes before any code exists is testing nothing. Only once all tests are green should you refactor, and refactoring should never change behaviour and structure in the same step, or you lose the ability to isolate what broke."
+          "heading": "Monolith vs microservices",
+          "text": "A monolithic application is built and deployed as one single unit — simple to start with, but as it grows, changes in one part risk breaking others, and the whole thing must be redeployed for any update. A microservices architecture splits the system into small, independently deployable services that communicate over the network. This adds complexity (services must talk to each other reliably) but lets teams update and scale each part separately."
         },
         {
-          "heading": "Coverage tells you what ran, not what was actually verified",
-          "text": "100% line coverage only means every line executed at least once during testing — it says nothing about whether the assertions would catch a real bug. Mutation testing addresses this gap directly: it injects small code faults ('mutants') and checks whether your suite actually fails on them, revealing coverage that exists but doesn't verify anything meaningful."
-        },
-        {
-          "heading": "One assertion failure should never hide another",
-          "text": "A test with multiple unrelated assertions stops at the first failure, silently hiding whether the later ones would have passed or failed — the 'Assertion Roulette' anti-pattern. Splitting unrelated checks into separate test cases (or using parametrised [TestCase] attributes) keeps failures independently diagnosable."
+          "heading": "UML: a shared visual language",
+          "text": "UML (Unified Modeling Language) diagrams let developers describe a system's structure and behaviour visually, before or while writing code. A class diagram shows classes, their fields, methods, and relationships. A sequence diagram shows the order in which objects send messages to each other over time. These diagrams help a team agree on a design and communicate it clearly, especially in a large project."
         }
       ],
       "links": [
         {
-          "label": "Test-driven development — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Test-driven_development"
+          "label": "Software architecture — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Software_architecture"
         },
         {
-          "label": "Mutation testing — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Mutation_testing"
-        },
-        {
-          "label": "ISTQB Certified Tester syllabi",
-          "url": "https://www.istqb.org/certifications/certified-tester-foundation-level"
+          "label": "Unified Modeling Language — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Unified_Modeling_Language"
         }
       ]
     },
     "questions": [
       {
-        "q": "Mutation testing measures:",
+        "q": "What is a key trade-off of choosing microservices over a monolith?",
         "options": [
-          "How fast the test suite runs",
-          "The percentage of lines executed by tests",
-          "How many artificially introduced code faults the test suite detects",
-          "The number of integration test failures per release"
+          "Microservices are always simpler to build",
+          "Microservices allow independent scaling and deployment, at the cost of added network complexity",
+          "Monoliths cannot be deployed at all",
+          "There is no trade-off"
         ],
-        "answer": 2,
-        "explain": "A mutation tool injects small code changes (mutants). Tests that fail on a mutant kill it. A high mutation score means the suite catches subtle bugs, revealing gaps that line coverage misses.",
+        "answer": 1,
+        "explain": "Splitting a system into small services allows each team to deploy and scale their part independently, but it introduces new challenges: services must communicate reliably over a network, which is more complex than calling a function inside one program.",
         "theory": {
           "points": [
-            "Mutation testing inserts small faults (mutants) and checks if tests kill them",
-            "Mutation score = killed mutants / total mutants",
-            "Common operators: AOR (arithmetic), ROR (relational), ABS (absolute value insertion)"
+            "Monolith: one deployable unit, simpler at small scale",
+            "Microservices: many small services, more flexible but more complex to operate",
+            "The right choice depends on team size and project scale"
           ],
-          "code": "<span class=\"cm\">// Original code</span>\n<span class=\"kw\">if</span> (x &gt; <span class=\"nm\">0</span>) doSomething();\n<span class=\"cm\">// Mutants generated:</span>\n<span class=\"kw\">if</span> (x &gt;= <span class=\"nm\">0</span>) ...  <span class=\"cm\">// ROR mutation</span>\n<span class=\"kw\">if</span> (x &lt;  <span class=\"nm\">0</span>) ...  <span class=\"cm\">// ROR mutation</span>\n<span class=\"kw\">if</span> (x &gt;  <span class=\"nm\">1</span>) ...  <span class=\"cm\">// AOR mutation</span>"
+          "code": null
         }
       },
       {
-        "q": "What is wrong with this NUnit test?\n\n[Test]\npublic void Add_Returns_Sum() {\n  var calc = new Calculator();\n  Assert.AreEqual(5, calc.Add(2, 3));\n  Assert.AreEqual(0, calc.Add(-1, 1));\n  Assert.AreEqual(100, calc.Add(50, 50));\n}",
+        "q": "What does a UML class diagram mainly show?",
         "options": [
-          "AreEqual arguments are in the wrong order",
-          "The test has multiple assertions — if the first fails, the others are never evaluated, hiding information",
-          "Calculator must be mocked",
-          "NUnit does not support integer assertions"
+          "The order of messages between objects over time",
+          "Classes, their attributes and methods, and how they relate to each other",
+          "The colour scheme of a website",
+          "Server hardware specifications"
         ],
         "answer": 1,
-        "explain": "A test with multiple unrelated assertions is an anti-pattern ('Assertion Roulette'). The first failure aborts the test, hiding whether the later cases pass or fail. Each case should be its own [Test] or use [TestCase].",
+        "explain": "A class diagram is a static view of a system's structure: it shows the classes that will exist, what data and behaviour each one has, and relationships like inheritance or association between them.",
         "theory": {
           "points": [
-            "One test should verify one behaviour — follow the Arrange-Act-Assert pattern",
-            "Multiple assertions = 'Assertion Roulette' anti-pattern",
-            "Use [TestCase] or parameterised tests for multiple input/output pairs"
+            "Class diagram = structure (what classes exist and how they relate)",
+            "Sequence diagram = behaviour over time (who calls whom, and in what order)",
+            "Diagrams are agreed before coding to catch design problems early"
           ],
-          "code": "<span class=\"cm\">// Better: one assertion per test method</span>\n[<span class=\"tp\">TestCase</span>(<span class=\"nm\">2</span>, <span class=\"nm\">3</span>, <span class=\"nm\">5</span>)]\n[<span class=\"tp\">TestCase</span>(<span class=\"op\">-</span><span class=\"nm\">1</span>, <span class=\"nm\">1</span>, <span class=\"nm\">0</span>)]\n[<span class=\"tp\">TestCase</span>(<span class=\"nm\">50</span>, <span class=\"nm\">50</span>, <span class=\"nm\">100</span>)]\n<span class=\"kw\">public void</span> <span class=\"fn\">Add_Returns_Sum</span>(<span class=\"tp\">int</span> a, <span class=\"tp\">int</span> b, <span class=\"tp\">int</span> expected) {\n    Assert.<span class=\"fn\">AreEqual</span>(expected, <span class=\"kw\">new</span> <span class=\"fn\">Calculator</span>().<span class=\"fn\">Add</span>(a, b));\n}"
-        }
-      },
-      {
-        "q": "Complete the TDD cycle order:\n\n1. Write a ___ test\n2. Run it — it must ___\n3. Write the minimum code to make it ___\n4. ___",
-        "options": [
-          "passing / pass / fail / ship",
-          "failing / fail / pass / refactor",
-          "integration / compile / pass / deploy",
-          "unit / pass / compile / commit"
-        ],
-        "answer": 1,
-        "explain": "Red-Green-Refactor: write a failing test (Red), make it pass with minimal code (Green), then clean up without breaking it (Refactor). The failing-first step confirms the test actually exercises new behaviour.",
-        "theory": {
-          "points": [
-            "Red-Green-Refactor: failing test → minimal code to pass → clean up",
-            "A failing test before implementation confirms the test is actually testing something",
-            "Refactor only when all tests are green — never change behaviour and structure simultaneously"
-          ],
-          "code": "<span class=\"cm\">// TDD cycle for a simple adder</span>\n<span class=\"cm\">// 1. RED: write failing test</span>\nAssert.<span class=\"fn\">AreEqual</span>(<span class=\"nm\">5</span>, <span class=\"fn\">Add</span>(<span class=\"nm\">2</span>,<span class=\"nm\">3</span>));  <span class=\"cm\">// fails: Add doesn't exist</span>\n<span class=\"cm\">// 2. GREEN: minimal implementation</span>\n<span class=\"tp\">int</span> <span class=\"fn\">Add</span>(<span class=\"tp\">int</span> a, <span class=\"tp\">int</span> b) { <span class=\"kw\">return</span> a+b; }  <span class=\"cm\">// passes</span>\n<span class=\"cm\">// 3. REFACTOR: improve without breaking tests</span>"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 13,
-    "name": "CI/CD and DevOps",
-    "competence": "General Competence",
+    "name": "Software Testing and Quality Assurance",
+    "competence": "Bachelor",
     "tags": [
-      "Docker",
-      "GitHub Actions",
-      "pipelines"
+      "testing",
+      "unit tests",
+      "coverage"
     ],
     "reading": {
       "competences": [
-        "Design a multi-stage CI/CD pipeline with correct job dependencies",
-        "Containerise applications reproducibly using Docker",
-        "Configure GitHub Actions / GitLab CI conditional job execution",
-        "Interpret DORA metrics to evaluate delivery performance"
+        "Explain the difference between unit and integration testing",
+        "Understand what test coverage measures and its limits",
+        "Describe why testing early is cheaper than testing late"
       ],
       "sections": [
         {
-          "heading": "A pipeline stage is a gate, not just a grouping",
-          "text": "CI/CD stages run sequentially, and by default a stage only starts once every job in the previous stage has succeeded — this is what turns 'build → test → deploy' from a checklist into an actual safety mechanism. Understanding 'when: on_success' versus 'when: always' versus 'when: manual' is the difference between a pipeline that protects production and one that deploys broken builds."
+          "heading": "Unit tests vs integration tests",
+          "text": "A unit test checks one small piece of code — usually one function — in isolation, to confirm it behaves correctly for given inputs. An integration test checks that several pieces work correctly together, for example that your code correctly saves data into a real database. Unit tests are fast and pinpoint exactly where a bug is; integration tests catch problems that only appear when parts interact."
         },
         {
-          "heading": "A container image is a promise about the environment",
-          "text": "Docker packages an application with its exact dependencies, so 'it works on my machine' stops being a meaningful excuse — the same image runs identically in CI, staging, and production. The trade-off is that image layers, base image choice, and build caching now become things you actively manage rather than ignore."
-        },
-        {
-          "heading": "DORA metrics measure delivery capability, not individual effort",
-          "text": "Deployment frequency, lead time for changes, mean time to restore, and change failure rate together describe how safely and quickly a team can ship — elite performers deploy multiple times a day with lead times under an hour. These metrics matter because they correlate with organisational performance far more reliably than lines of code or story points."
+          "heading": "What test coverage does and doesn't tell you",
+          "text": "Test coverage measures what percentage of your code was executed while running the tests. High coverage means most lines were run at least once — but it does NOT mean the tests actually checked the results were correct. You can have 100% coverage with weak tests that run every line but never verify the output is right. Coverage is a useful signal, not a guarantee of quality."
         }
       ],
       "links": [
         {
-          "label": "Docker overview — Docker Docs",
-          "url": "https://docs.docker.com/get-started/docker-overview/"
+          "label": "Unit testing — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Unit_testing"
         },
         {
-          "label": "CI/CD — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/CI/CD"
-        },
-        {
-          "label": "DORA — Accelerate State of DevOps research",
-          "url": "https://dora.dev/"
+          "label": "Code coverage — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Code_coverage"
         }
       ]
     },
     "questions": [
       {
-        "q": "What is the key difference between a Docker image and a Docker container?",
+        "q": "What is the main purpose of a unit test?",
         "options": [
-          "Images run on Linux only; containers are cross-platform",
-          "An image is an immutable read-only template; a container is a running instance of an image with a writable layer",
-          "Containers are stored in a registry; images run on the host",
-          "An image includes the OS kernel; a container does not"
+          "To check one small piece of code in isolation",
+          "To test the whole system exactly as a user would",
+          "To measure how fast the server responds",
+          "To replace the need for requirements"
         ],
-        "answer": 1,
-        "explain": "Images are layered, read-only file-system snapshots. docker run adds a writable container layer on top. Multiple containers can share the same image without copying it.",
+        "answer": 0,
+        "explain": "A unit test isolates a single function or small piece of logic and checks it behaves correctly for specific inputs, independent of the rest of the system. This makes bugs easy to locate.",
         "theory": {
           "points": [
-            "An image is a read-only layered filesystem snapshot stored in a registry",
-            "A container is a running (or stopped) instance with a writable top layer",
-            "Multiple containers share the same image layers without duplication"
+            "Unit test: tests one function/module in isolation",
+            "Integration test: tests how several modules work together",
+            "A healthy project usually has many unit tests and fewer integration tests"
           ],
-          "code": "<span class=\"cm\"># Image vs Container lifecycle</span>\ndocker <span class=\"fn\">build</span> <span class=\"op\">-t</span> myapp .      <span class=\"cm\"># create image</span>\ndocker <span class=\"fn\">run</span>   myapp            <span class=\"cm\"># create+start container</span>\ndocker <span class=\"fn\">ps</span>                     <span class=\"cm\"># list running containers</span>\ndocker <span class=\"fn\">images</span>                 <span class=\"cm\"># list local images</span>"
+          "code": null
         }
       },
       {
-        "q": "What does this Dockerfile instruction do?\n\nRUN apt-get update && apt-get install -y curl \\\n  && rm -rf /var/lib/apt/lists/*",
+        "q": "A project has 100% test coverage. What can you conclude?",
         "options": [
-          "Installs curl then removes it to save space",
-          "Installs curl and cleans the apt cache in the same layer to minimise image size",
-          "Updates the base image and purges old packages",
-          "Creates a curl alias and disables apt auto-updates"
+          "The software has no bugs",
+          "Every line was executed by the tests, but the tests may still not check results correctly",
+          "The software is definitely fast",
+          "No more testing is ever needed"
         ],
         "answer": 1,
-        "explain": "Each RUN creates a new image layer. Chaining update, install, and cache cleanup in one RUN ensures the apt cache is not committed to the layer, keeping the image smaller. Cleaning in a separate RUN would save nothing.",
+        "explain": "Coverage only tells you which lines ran during testing, not whether the tests actually verified the correct output. A test can run a line without checking that its result is right, so 100% coverage does not guarantee correctness.",
         "theory": {
           "points": [
-            "Each RUN creates a new read-only layer — cleaning in a separate RUN saves nothing",
-            "Chain update+install+cleanup in one RUN to keep the layer small",
-            "Use --no-install-recommends to skip optional packages"
+            "Coverage = percentage of code executed by tests",
+            "Coverage does not measure whether outputs were checked correctly",
+            "High coverage with weak assertions can hide bugs"
           ],
-          "code": "<span class=\"cm\"># Bad: cleanup is in a separate layer (saves nothing)</span>\n<span class=\"kw\">RUN</span> apt-get update <span class=\"op\">&amp;&amp;</span> apt-get install <span class=\"op\">-y</span> curl\n<span class=\"kw\">RUN</span> rm <span class=\"op\">-rf</span> /var/lib/apt/lists/<span class=\"op\">*</span>  <span class=\"cm\"># too late!</span>\n<span class=\"cm\"># Good: one layer, stays small</span>\n<span class=\"kw\">RUN</span> apt-get update <span class=\"op\">&amp;&amp;</span> apt-get install <span class=\"op\">-y</span> curl \\\n    <span class=\"op\">&amp;&amp;</span> rm <span class=\"op\">-rf</span> /var/lib/apt/lists/<span class=\"op\">*</span>"
-        }
-      },
-      {
-        "q": "Complete the GitHub Actions step that runs tests only on pushes to main:\n\non:\n  push:\n    branches: [___]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm test",
-        "options": [
-          "'*'",
-          "main",
-          "develop",
-          "'**'"
-        ],
-        "answer": 1,
-        "explain": "branches: [main] restricts the trigger to pushes targeting the main branch. '*' would match all branches; '**' matches all branches including those with slashes.",
-        "theory": {
-          "points": [
-            "'branches: [main]' restricts the trigger to pushes to the main branch only",
-            "'*' matches all branches; '**' matches branches with slashes (feature/x)",
-            "Combine with 'paths:' to trigger only when specific files change"
-          ],
-          "code": "<span class=\"kw\">on</span>:\n  <span class=\"fn\">push</span>:\n    branches: [<span class=\"st\">main</span>]       <span class=\"cm\"># only main</span>\n  <span class=\"fn\">pull_request</span>:\n    branches: [<span class=\"st\">main</span>]       <span class=\"cm\"># PRs targeting main</span>\n<span class=\"kw\">jobs</span>:\n  <span class=\"fn\">test</span>:\n    <span class=\"fn\">runs-on</span>: ubuntu-latest"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 14,
-    "name": "Cybersecurity Fundamentals",
-    "competence": "General Competence",
+    "name": "CI/CD and Continuous Delivery",
+    "competence": "Bachelor",
     "tags": [
-      "OWASP",
-      "NIST",
-      "ethical hacking"
+      "CI",
+      "CD",
+      "pipeline"
     ],
     "reading": {
       "competences": [
-        "Recognise OWASP Top 10 vulnerability classes in real code",
-        "Apply NIST framework principles to risk assessment",
-        "Understand the ethical and legal boundaries of penetration testing",
-        "Explain common attack vectors: XSS, injection, CSRF"
+        "Explain what Continuous Integration aims to catch early",
+        "Describe the typical stages of a CI/CD pipeline",
+        "Understand the difference between continuous delivery and continuous deployment"
       ],
       "sections": [
         {
-          "heading": "The OWASP Top 10 is a list of consequences, not just bugs",
-          "text": "Each entry — injection, broken access control, cryptographic failures — represents a category where a single unvalidated assumption about user input compounds into a full compromise. Learning the list matters less than internalising the underlying pattern: never trust data that crosses a trust boundary without validating it on the side that enforces security."
+          "heading": "Why integrate continuously",
+          "text": "Continuous Integration (CI) means developers merge their code into a shared project frequently — often several times a day — and each merge automatically triggers a build and a run of automated tests. This catches conflicts and bugs early, while they are small and easy to fix, instead of discovering many problems at once when several people's work is merged after weeks of separate work."
         },
         {
-          "heading": "XSS turns your own site against your users",
-          "text": "A cross-site scripting vulnerability lets an attacker inject script that executes in another user's browser under your site's origin — stealing session cookies, redirecting logins, or silently exfiltrating data, all while appearing to come from a trusted source. Proper output encoding at the point of rendering, not just input filtering, is what actually closes this class of bug."
-        },
-        {
-          "heading": "Ethical hacking requires explicit authorisation, always",
-          "text": "The single line separating a penetration test from a criminal offence is documented, scoped, written authorisation from the system owner — intent or good outcome does not substitute for it. NIST's risk-management framework exists precisely to formalise this: identify, protect, detect, respond, recover, applied within an authorised, auditable process."
+          "heading": "A typical pipeline",
+          "text": "A CI/CD pipeline is an automated sequence of steps: build the code, run automated tests, package the application, and deploy it. Continuous Delivery means the software is always ready to be released, but a human still decides when to actually release it. Continuous Deployment goes one step further: every change that passes all checks is released to users automatically, with no manual approval step."
         }
       ],
       "links": [
         {
-          "label": "OWASP Top 10",
-          "url": "https://owasp.org/www-project-top-ten/"
+          "label": "Continuous integration — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Continuous_integration"
         },
         {
-          "label": "Cross-site scripting — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Cross-site_scripting"
-        },
-        {
-          "label": "NIST Cybersecurity Framework",
-          "url": "https://www.nist.gov/cyberframework"
+          "label": "Continuous delivery — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Continuous_delivery"
         }
       ]
     },
     "questions": [
       {
-        "q": "A Cross-Site Request Forgery (CSRF) attack exploits:",
+        "q": "What problem does Continuous Integration mainly try to prevent?",
         "options": [
-          "A missing Content-Security-Policy header that allows inline scripts",
-          "The browser's automatic inclusion of credentials (cookies) in cross-origin requests",
-          "An XSS vulnerability that injects a redirect into the login page",
-          "An unpatched server-side deserialization flaw"
+          "Large, painful merge conflicts and integration bugs discovered late",
+          "Slow internet connections",
+          "The need for version control",
+          "Users writing bad reviews"
         ],
-        "answer": 1,
-        "explain": "Browsers attach cookies to every request to an origin, including those initiated by malicious third-party pages. CSRF tricks an authenticated user's browser into making an unwanted state-changing request. CSRF tokens or SameSite cookies break the attack.",
+        "answer": 0,
+        "explain": "By merging and testing code frequently, CI catches conflicts and bugs while they are small and isolated, instead of letting weeks of separate work collide all at once.",
         "theory": {
           "points": [
-            "CSRF exploits the browser's automatic cookie attachment to any request to an origin",
-            "The attacker's page makes the authenticated user's browser fire a state-changing request",
-            "Mitigations: CSRF token (synchroniser pattern), SameSite=Strict/Lax cookie attribute"
+            "CI = merge frequently, build and test automatically",
+            "Small, frequent merges are easier to fix than huge, rare ones",
+            "CI requires a good automated test suite to be effective"
           ],
-          "code": "<span class=\"cm\">&lt;!-- Attacker's malicious page --&gt;</span>\n<span class=\"kw\">&lt;form</span> action=<span class=\"st\">\"https://bank.com/transfer\"</span> method=<span class=\"st\">\"POST\"</span><span class=\"kw\">&gt;</span>\n  <span class=\"kw\">&lt;input</span> name=<span class=\"st\">\"to\"</span> value=<span class=\"st\">\"attacker\"</span><span class=\"kw\">/&gt;</span>\n  <span class=\"kw\">&lt;input</span> name=<span class=\"st\">\"amount\"</span> value=<span class=\"st\">\"10000\"</span><span class=\"kw\">/&gt;</span>\n<span class=\"kw\">&lt;/form&gt;</span>\n<span class=\"cm\">&lt;!-- auto-submitted; browser sends session cookie --&gt;</span>"
+          "code": null
         }
       },
       {
-        "q": "What vulnerability does this Python code contain?\n\nname = request.args.get('name')\nquery = 'SELECT * FROM users WHERE name = \\'' + name + '\\''\ndb.execute(query)",
+        "q": "What is the key difference between continuous delivery and continuous deployment?",
         "options": [
-          "Command injection",
-          "Path traversal",
-          "SQL injection",
-          "XML external entity (XXE)"
-        ],
-        "answer": 2,
-        "explain": "String concatenation of user input into SQL allows an attacker to inject SQL syntax (e.g. name = ' OR '1'='1). The fix is a parameterised query: db.execute('SELECT * FROM users WHERE name = ?', (name,)).",
-        "theory": {
-          "points": [
-            "String concatenation of user input into SQL = classic injection vulnerability",
-            "Parameterised queries (prepared statements) separate code from data at the protocol level",
-            "ORM frameworks use parameterised queries by default"
-          ],
-          "code": "<span class=\"cm\"># Vulnerable</span>\nquery = <span class=\"st\">'SELECT * FROM users WHERE name = \\'</span> + name + <span class=\"st\">'\\'</span>\n<span class=\"cm\"># Attack: name = \"' OR '1'='1\"  → returns all rows</span>\n\n<span class=\"cm\"># Fixed — parameterised query</span>\ndb.<span class=\"fn\">execute</span>(<span class=\"st\">'SELECT * FROM users WHERE name = ?'</span>, (name,))"
-        }
-      },
-      {
-        "q": "Complete the OpenSSL command that generates a 2048-bit RSA private key and a self-signed certificate valid for 365 days:\n\nopenssl req -x509 -newkey rsa:___ -keyout key.pem -out cert.pem -days ___",
-        "options": [
-          "1024 / 90",
-          "2048 / 365",
-          "4096 / 30",
-          "2048 / 3650"
+          "There is no difference",
+          "Continuous delivery still needs a human decision to release; continuous deployment releases automatically",
+          "Continuous deployment does not use automated tests",
+          "Continuous delivery is only for mobile apps"
         ],
         "answer": 1,
-        "explain": "rsa:2048 produces a 2048-bit key (current minimum recommendation). -days 365 sets the validity period. The -x509 flag creates a self-signed cert instead of a CSR.",
+        "explain": "In continuous delivery, every change that passes the pipeline is release-ready, but a person chooses when to press 'release'. In continuous deployment, that last human step is removed — passing changes go live automatically.",
         "theory": {
           "points": [
-            "RSA 2048-bit is the current minimum recommended key size",
-            "Self-signed certs are useful for internal testing; production needs a trusted CA",
-            "openssl req -x509 creates a certificate (not a CSR); -newkey generates a key pair"
+            "Continuous delivery = always release-ready, human approves release",
+            "Continuous deployment = automatic release with no manual step",
+            "Both require strong automated testing to be safe"
           ],
-          "code": "<span class=\"cm\"># Generate self-signed cert (dev use)</span>\nopenssl req <span class=\"op\">-x509</span> <span class=\"op\">-newkey</span> rsa:<span class=\"nm\">2048</span> \\\n  <span class=\"op\">-keyout</span> key.pem <span class=\"op\">-out</span> cert.pem \\\n  <span class=\"op\">-days</span> <span class=\"nm\">365</span> <span class=\"op\">-nodes</span>   <span class=\"cm\"># -nodes = no passphrase</span>"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 15,
-    "name": "Project Management",
-    "competence": "General Competence",
+    "name": "Distributed and Cloud Computing",
+    "competence": "Bachelor",
     "tags": [
-      "PMBoK",
-      "Scrum",
-      "Agile"
+      "cloud",
+      "IaaS",
+      "distributed systems"
     ],
     "reading": {
       "competences": [
-        "Apply PMBoK process groups to real project phases",
-        "Run Scrum ceremonies with correct roles and artefacts",
-        "Distinguish Agile values from specific Agile frameworks",
-        "Manage scope, schedule, and risk trade-offs explicitly"
+        "Define a distributed system",
+        "Explain the difference between IaaS, PaaS, and SaaS",
+        "Understand common challenges of distributed systems"
       ],
       "sections": [
         {
-          "heading": "PMBoK's process groups aren't a rigid sequence",
-          "text": "Initiating, Planning, Executing, Monitoring & Controlling, and Closing overlap and repeat throughout a project rather than running once each in order — planning, for instance, continues throughout execution as new information emerges. Treating them as a single linear pass is a common misreading that leads to plans nobody updates."
+          "heading": "What makes a system 'distributed'",
+          "text": "A distributed system is made of several separate computers that work together and communicate over a network, but appear to the user as one system. This brings benefits — more capacity, resilience if one machine fails — but also new challenges: the network can be slow or fail, and different machines may temporarily disagree about the current state of the data."
         },
         {
-          "heading": "Scrum roles exist to separate concerns, not to create hierarchy",
-          "text": "The Product Owner owns *what* gets built and in what order; the Scrum Master owns the process and removes impediments; the Development Team owns *how* it gets built. Collapsing these roles — a common shortcut in small teams — quietly removes the checks that keep scope, process, and delivery from being controlled by the same person."
-        },
-        {
-          "heading": "Agile is a set of values; Scrum and Kanban are implementations of them",
-          "text": "The Agile Manifesto's four value statements (individuals over processes, working software over documentation, and so on) don't mandate any specific ceremony — Scrum's sprints and Kanban's continuous flow are two different, valid ways of honouring the same underlying values. Conflating 'doing Scrum' with 'being Agile' misses this distinction entirely."
+          "heading": "Cloud service models",
+          "text": "IaaS (Infrastructure as a Service) gives you raw virtual machines and storage — you manage the operating system and everything above it. PaaS (Platform as a Service) gives you a ready platform to deploy your code on, without managing servers yourself. SaaS (Software as a Service) gives you a finished application you simply use, like Gmail. As you move from IaaS to SaaS, you manage less, but you also control less."
         }
       ],
       "links": [
         {
-          "label": "Project Management Body of Knowledge — PMI",
-          "url": "https://www.pmi.org/pmbok-guide-standards"
+          "label": "Distributed computing — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Distributed_computing"
         },
         {
-          "label": "Scrum (software development) — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Scrum_(software_development)"
-        },
-        {
-          "label": "Manifesto for Agile Software Development",
-          "url": "https://agilemanifesto.org/"
+          "label": "Cloud computing — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cloud_computing"
         }
       ]
     },
     "questions": [
       {
-        "q": "In Scrum, if the Product Owner changes a Sprint Goal mid-Sprint, the Scrum Master should:",
+        "q": "Which cloud service model gives you a finished application to simply use, like an email service?",
         "options": [
-          "Accept the change and update the Sprint Backlog immediately",
-          "Escalate to the project sponsor for approval",
-          "Protect the team by explaining that Sprint Goals are fixed; changes can be added to the Product Backlog for the next Sprint",
-          "Cancel the current Sprint and start planning a new one"
+          "IaaS",
+          "PaaS",
+          "SaaS",
+          "None of these"
         ],
         "answer": 2,
-        "explain": "The Sprint Goal is a commitment for the Sprint duration. The Scrum Master's responsibility is to protect the team from external interference. Legitimate urgent changes are addressed by cancelling the Sprint only in extreme cases — not by mid-Sprint scope creep.",
+        "explain": "SaaS (Software as a Service) delivers a complete, ready-to-use application. You don't manage servers, platforms, or code — you just use the software, as with Gmail or Google Docs.",
         "theory": {
           "points": [
-            "Sprint Goals are immutable for the Sprint duration — they are a commitment",
-            "Product Owner may negotiate scope within the Sprint but not change the Goal unilaterally",
-            "If the Goal becomes obsolete the PO can cancel the Sprint (rare)"
+            "IaaS: you manage OS and up, provider manages hardware",
+            "PaaS: you manage your code, provider manages the platform",
+            "SaaS: provider manages everything, you just use the app"
           ],
-          "code": "<span class=\"cm\">Sprint Goal (commitment for this Sprint):</span>\n  <span class=\"st\">\"Users can browse and filter the product catalogue\"</span>\n\n<span class=\"cm\">Mid-Sprint change request from PO:</span>\n  → Add to Product Backlog\n  → Plan for next Sprint\n  → Do NOT inject into current Sprint"
+          "code": null
         }
       },
       {
-        "q": "A project has EV = 800, AC = 1000, PV = 900. What is the Cost Performance Index (CPI)?",
+        "q": "What is a common challenge unique to distributed systems that a single-computer program does not face?",
         "options": [
-          "0.80",
-          "0.89",
-          "1.00",
-          "1.25"
+          "Running out of variable names",
+          "Network failures and machines disagreeing on the current state of data",
+          "Needing more colours on the screen",
+          "Not being able to use loops"
         ],
-        "answer": 0,
-        "explain": "CPI = EV / AC = 800 / 1000 = 0.80. A CPI < 1 means the project is over-budget — only 80 cents of value is delivered per dollar spent. SPI = EV/PV = 800/900 ≈ 0.89 (also behind schedule).",
+        "answer": 1,
+        "explain": "Because the parts of a distributed system communicate over a network, they must deal with delays, message loss, and temporary disagreement about data — problems that simply don't exist inside one machine's memory.",
         "theory": {
           "points": [
-            "EV = Earned Value (budgeted cost of work performed)",
-            "AC = Actual Cost; PV = Planned Value",
-            "CPI < 1 → over budget; SPI < 1 → behind schedule"
+            "Distributed systems gain capacity and resilience",
+            "But must handle network delay, failure, and consistency between machines",
+            "This trade-off is central to designing large-scale systems"
           ],
-          "code": "EV = <span class=\"nm\">800</span>   PV = <span class=\"nm\">900</span>   AC = <span class=\"nm\">1000</span>\n\nCPI = EV <span class=\"op\">/</span> AC = <span class=\"nm\">800</span><span class=\"op\">/</span><span class=\"nm\">1000</span> = <span class=\"nm\">0.80</span>  <span class=\"cm\">← over-budget</span>\nSPI = EV <span class=\"op\">/</span> PV = <span class=\"nm\">800</span><span class=\"op\">/</span><span class=\"nm\">900</span>  = <span class=\"nm\">0.89</span>  <span class=\"cm\">← behind schedule</span>\nEAC = BAC <span class=\"op\">/</span> CPI            <span class=\"cm\">← estimate at completion</span>"
-        }
-      },
-      {
-        "q": "Complete the formula for the Estimate at Completion (EAC) assuming current CPI will continue:\n\nEAC = ___ / ___",
-        "options": [
-          "BAC / CPI",
-          "EV / AC",
-          "BAC - EV",
-          "PV / SPI"
-        ],
-        "answer": 0,
-        "explain": "EAC = BAC / CPI is the most common formula when past performance is expected to continue. BAC (Budget at Completion) is the total planned budget; dividing by CPI adjusts for spending efficiency.",
-        "theory": {
-          "points": [
-            "EAC = BAC / CPI assumes past efficiency continues throughout the project",
-            "Alternative: EAC = AC + ETC (if remaining work is re-estimated from scratch)",
-            "BAC = total planned budget (sum of all baseline cost estimates)"
-          ],
-          "code": "BAC = <span class=\"nm\">10000</span>   CPI = <span class=\"nm\">0.80</span>\n\nEAC = BAC <span class=\"op\">/</span> CPI\n    = <span class=\"nm\">10000</span> <span class=\"op\">/</span> <span class=\"nm\">0.80</span>\n    = <span class=\"nm\">12500</span>   <span class=\"cm\">← project will cost $12,500</span>\n\nVariance at Completion (VAC) = BAC <span class=\"op\">-</span> EAC = <span class=\"op\">-</span><span class=\"nm\">2500</span>"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 16,
-    "name": "Software Development Lifecycle",
-    "competence": "General Competence",
-    "tags": [
-      "RUP",
-      "Agile",
-      "CMMI",
-      "RAD"
-    ],
-    "reading": {
-      "competences": [
-        "Compare RUP, RAD, and Agile lifecycle models by phase structure",
-        "Map CMMI maturity levels to organisational process discipline",
-        "Choose an SDLC model appropriate to project risk and requirements volatility",
-        "Explain iterative vs. sequential development trade-offs"
-      ],
-      "sections": [
-        {
-          "heading": "No SDLC model is universally correct",
-          "text": "Waterfall-style sequential models suit projects with stable, well-understood requirements; RUP's iterative phases (Inception, Elaboration, Construction, Transition) suit projects that need architectural risk resolved early; RAD prioritises speed via prototyping when requirements are still being discovered. Picking a lifecycle model is a risk-management decision, not a matter of preference or fashion."
-        },
-        {
-          "heading": "CMMI measures process maturity, not product quality directly",
-          "text": "The five CMMI levels — from ad hoc (Initial) to continuously optimising (Optimizing) — describe how consistently and measurably an organisation performs its processes, on the theory that mature processes produce more predictable, higher-quality outcomes over time. A team can be at a low maturity level and still ship a good product once — CMMI is about repeatability, not a single success."
-        },
-        {
-          "heading": "Iteration trades big upfront commitment for early feedback",
-          "text": "Sequential models commit to a full specification before any code is written, minimising rework only if that specification turns out to be correct. Iterative models deliver working increments early specifically to surface wrong assumptions while they are still cheap to fix — the trade-off is accepting less upfront predictability in exchange for lower risk of building the wrong thing."
-        }
-      ],
-      "links": [
-        {
-          "label": "Rational Unified Process — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Rational_Unified_Process"
-        },
-        {
-          "label": "Capability Maturity Model Integration — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Capability_Maturity_Model_Integration"
-        },
-        {
-          "label": "Software development process — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Software_development_process"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "q": "The key difference between Scrum and Kanban is:",
-        "options": [
-          "Scrum uses a Kanban board; Kanban does not",
-          "Scrum has fixed-length Sprints with defined roles and events; Kanban is flow-based with no prescribed iterations",
-          "Kanban requires a Product Backlog; Scrum does not",
-          "Scrum is for software only; Kanban works for any industry"
-        ],
-        "answer": 1,
-        "explain": "Scrum imposes a time-box (Sprint), defined roles (PO, SM, Dev), and ceremonies. Kanban limits WIP and optimises continuous flow without fixed iterations or mandatory roles.",
-        "theory": {
-          "points": [
-            "Scrum: fixed Sprints (1-4 wks), defined roles (PO/SM/Dev), prescribed ceremonies",
-            "Kanban: continuous flow, WIP limits, no mandatory iterations or roles",
-            "Both use a visual board but with different constraints and cadences"
-          ],
-          "code": "<span class=\"cm\">Scrum           vs          Kanban</span>\n─────────────────────────────────────\nSprint (fixed)      Flow (continuous)\nVelocity            Throughput / cycle time\nSprint backlog      WIP limits\nRetro every Sprint  Improve continuously\nDefined roles       No mandatory roles"
-        }
-      },
-      {
-        "q": "What does this .gitlab-ci.yml stage sequence enforce?\n\nstages:\n  - build\n  - test\n  - deploy\n\ndeploy:\n  stage: deploy\n  when: on_success",
-        "options": [
-          "Deployment runs in parallel with testing",
-          "Deployment only runs if all build and test jobs succeeded",
-          "Deployment is triggered manually",
-          "The pipeline skips testing if the build fails"
-        ],
-        "answer": 1,
-        "explain": "GitLab CI runs stages sequentially; a stage starts only when the previous one passes. when: on_success (the default) means deploy executes only if all jobs in earlier stages succeeded.",
-        "theory": {
-          "points": [
-            "GitLab CI stages run sequentially; a stage starts only when all previous jobs pass",
-            "'when: on_success' (default) means run only if all upstream jobs succeeded",
-            "'when: always' runs even on failure; 'when: manual' requires human trigger"
-          ],
-          "code": "<span class=\"kw\">stages</span>: [build, test, deploy]\n\n<span class=\"fn\">deploy</span>:\n  <span class=\"kw\">stage</span>: deploy\n  <span class=\"kw\">when</span>: on_success   <span class=\"cm\"># default — only if build+test passed</span>\n  <span class=\"kw\">script</span>:\n    - <span class=\"fn\">./deploy.sh</span>"
-        }
-      },
-      {
-        "q": "Complete the DevOps metric: the time from a code commit to running in production is called ___ lead time.\n\nA common target for high-performing teams is less than ___.",
-        "options": [
-          "deployment / one month",
-          "change / one hour",
-          "build / one day",
-          "release / one week"
-        ],
-        "answer": 1,
-        "explain": "Change lead time (commit-to-production) is one of the four DORA metrics. Elite performers achieve < 1 hour; high performers < 1 day. Reducing it requires automation across the entire pipeline.",
-        "theory": {
-          "points": [
-            "DORA metrics: Deployment Frequency, Lead Time for Changes, MTTR, Change Failure Rate",
-            "Elite performers: lead time < 1 hour, deploy multiple times per day",
-            "Reducing lead time requires automation from commit to production"
-          ],
-          "code": "<span class=\"cm\">DORA Elite Performance Benchmarks (2023)</span>\nDeployment Frequency    → multiple/day\nLead Time for Changes   → &lt; 1 hour\nChange Failure Rate     → 0–5%\nMean Time to Restore    → &lt; 1 hour"
-        }
-      }
-    ]
-  },
-  {
-    "id": 17,
     "name": "Mathematical Modelling and Systems Analysis",
-    "competence": "General Competence",
+    "competence": "Bachelor",
     "tags": [
-      "AnyLogic",
-      "simulation",
-      "differential equations"
+      "modelling",
+      "systems",
+      "feedback"
     ],
     "reading": {
       "competences": [
-        "Formulate real-world processes as differential-equation models",
-        "Build discrete-event and agent-based simulations in AnyLogic",
-        "Validate a simulation model against observed system behaviour",
-        "Identify when a system requires stochastic vs. deterministic modelling"
+        "Explain what a mathematical model represents",
+        "Describe a feedback loop with a real example",
+        "Understand why models are simplifications, not exact copies"
       ],
       "sections": [
         {
-          "heading": "A model is a deliberate simplification, judged by fitness for purpose",
-          "text": "Every mathematical model discards detail — the question is never 'is this model complete' but 'does it capture the mechanism that matters for the decision at hand'. A model good enough to forecast queue lengths may be entirely wrong for forecasting cost, because it was never built to capture cost drivers in the first place."
+          "heading": "What a model is for",
+          "text": "A mathematical model is a simplified representation of a real system, built to answer specific questions without needing the real, often expensive or risky, thing. A model of traffic flow, for example, doesn't need to represent every car exactly — it needs to be accurate enough to predict how traffic will behave under different conditions, like adding a new traffic light."
         },
         {
-          "heading": "Differential equations describe rates, then you integrate to get states",
-          "text": "Most systems dynamics models start by writing down how a quantity changes (its rate of change, dx/dt) as a function of current state — population growth, cooling, epidemic spread — and only then solve or simulate to find the quantity itself over time. This 'rate-first' way of thinking is the core modelling skill the mathematics is built on top of."
-        },
-        {
-          "heading": "Validation is comparing the model to reality, not to your expectations",
-          "text": "A simulation is validated when its output matches independently observed data under known conditions — not when it produces results that feel plausible. Skipping this step and trusting a model because its logic seems sound is how systematic modelling errors go undetected until a real-world decision based on them fails."
+          "heading": "Feedback loops",
+          "text": "A feedback loop happens when a system's output affects its own future behaviour. A thermostat is a classic example: when the room gets too cold, the heater turns on (output affects the input — temperature). This kind of loop appears everywhere in systems analysis, from population growth models to software systems that adjust their own load based on current traffic."
         }
       ],
       "links": [
@@ -1748,431 +1228,466 @@ const COURSES = [
           "url": "https://en.wikipedia.org/wiki/Mathematical_model"
         },
         {
-          "label": "System dynamics — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/System_dynamics"
-        },
-        {
-          "label": "AnyLogic — modelling method documentation",
-          "url": "https://www.anylogic.com/resources/"
+          "label": "Feedback — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Feedback"
         }
       ]
     },
     "questions": [
       {
-        "q": "In system dynamics, a positive (reinforcing) feedback loop:",
+        "q": "Why do we build simplified models instead of studying the exact real system directly?",
         "options": [
-          "Always stabilises the system toward an equilibrium",
-          "Amplifies change — growth accelerates growth, or decline accelerates decline",
-          "Counteracts deviation and restores balance",
-          "Only occurs in physical systems, not in social or business models"
+          "Because simplified models are always more accurate",
+          "Because a good model is cheaper and faster to study while still answering the question we care about",
+          "Because real systems cannot be measured at all",
+          "Models are never useful"
         ],
         "answer": 1,
-        "explain": "Reinforcing loops amplify their own cause. Classic examples: compound interest, viral spread, population growth. They produce exponential behaviour. Balancing (negative) loops seek equilibrium.",
+        "explain": "A model doesn't need to capture every detail of reality — it needs to be good enough to answer the specific question being asked, which is usually far cheaper and faster than experimenting on the real system.",
         "theory": {
           "points": [
-            "Reinforcing (positive) feedback: A → B → A; amplifies change exponentially",
-            "Balancing (negative) feedback: seeks a goal, counteracts deviation",
-            "Real systems combine both; tipping points occur when reinforcing loops dominate"
+            "A model is always a simplification, chosen for a specific purpose",
+            "Too simple → inaccurate answers; too detailed → too slow or expensive to use",
+            "A good model balances accuracy with practicality"
           ],
-          "code": "<span class=\"cm\">Reinforcing loop example: viral growth</span>\nUsers → Word of mouth → New Users → Users\n\ndU<span class=\"op\">/</span>dt = k <span class=\"op\">×</span> U   <span class=\"cm\">→ exponential: U(t) = U₀·eᵏᵗ</span>\n\n<span class=\"cm\">Balancing loop example: thermostat</span>\nTemperature → Heater OFF → Temperature"
+          "code": null
         }
       },
       {
-        "q": "An SIR epidemic model uses three compartments. What does the equation dI/dt = βSI − γI mean?\n\n(S=Susceptible, I=Infected, R=Recovered, β=transmission rate, γ=recovery rate)",
+        "q": "A thermostat turns the heater on when the room is cold and off when it's warm enough. What kind of system behaviour is this?",
         "options": [
-          "Infected individuals increase at rate β and decrease by the total population",
-          "New infections (βSI) add to the infected pool; recoveries (γI) remove from it",
-          "The infection rate β equals the recovery rate γ at equilibrium",
-          "I grows logistically with carrying capacity γ/β"
+          "A one-time calculation",
+          "A feedback loop",
+          "A database query",
+          "A compiler error"
         ],
         "answer": 1,
-        "explain": "βSI is the mass-action term: each infected person contacts susceptibles at rate β. γI is proportional recovery. dI/dt > 0 when βS > γ, i.e. R₀ = βS/γ > 1 — the epidemic grows.",
+        "explain": "The thermostat's output (turning the heater on/off) directly affects its own future input (room temperature), which is the definition of a feedback loop.",
         "theory": {
           "points": [
-            "SIR model: Susceptible → Infected → Recovered",
-            "dS/dt = -βSI (susceptibles lost to infection)",
-            "R₀ = β/γ × S₀; epidemic grows when R₀ > 1"
+            "Feedback loop: output influences future input",
+            "Negative feedback pushes a system toward stability (like a thermostat)",
+            "Positive feedback amplifies change (like a snowball effect)"
           ],
-          "code": "<span class=\"cm\">SIR differential equations</span>\ndS<span class=\"op\">/</span>dt = <span class=\"op\">-</span>β<span class=\"op\">·</span>S<span class=\"op\">·</span>I\ndI<span class=\"op\">/</span>dt = β<span class=\"op\">·</span>S<span class=\"op\">·</span>I <span class=\"op\">-</span> γ<span class=\"op\">·</span>I   <span class=\"cm\">← new infections minus recoveries</span>\ndR<span class=\"op\">/</span>dt = γ<span class=\"op\">·</span>I\n\n<span class=\"cm\">R₀ = β·S₀/γ; epidemic grows if R₀ &gt; 1</span>"
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Cybersecurity Fundamentals",
+    "competence": "Bachelor",
+    "tags": [
+      "CIA triad",
+      "phishing",
+      "security"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the CIA triad (Confidentiality, Integrity, Availability)",
+        "Recognise common attack types like phishing",
+        "Understand why security is a process, not a one-time fix"
+      ],
+      "sections": [
+        {
+          "heading": "The CIA triad",
+          "text": "Security goals are usually summarised as three ideas: Confidentiality means only authorised people can see the data. Integrity means the data cannot be changed without permission or detection. Availability means the system stays accessible to legitimate users when needed. A good security decision usually protects all three; focusing on only one can leave serious gaps."
+        },
+        {
+          "heading": "Common attacks: phishing and beyond",
+          "text": "Phishing is when an attacker tricks a person into giving away sensitive information, often through a fake email or website that looks trustworthy. Unlike a technical hack, phishing exploits human trust rather than software bugs — which is why security training for people is just as important as technical protections like firewalls and encryption."
+        }
+      ],
+      "links": [
+        {
+          "label": "Information security — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Information_security"
+        },
+        {
+          "label": "Phishing — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Phishing"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What does the 'A' in the CIA triad stand for?",
+        "options": [
+          "Authentication",
+          "Availability",
+          "Anonymity",
+          "Access"
+        ],
+        "answer": 1,
+        "explain": "The CIA triad is Confidentiality, Integrity, and Availability. Availability means legitimate users can access the system and data when they need to.",
+        "theory": {
+          "points": [
+            "Confidentiality: only authorised people can see the data",
+            "Integrity: data cannot be changed without detection",
+            "Availability: the system stays usable when needed"
+          ],
+          "code": null
         }
       },
       {
-        "q": "Complete the Euler integration step for dN/dt = r·N, starting from N₀=100, r=0.1, Δt=1:\n\nN(1) = N(0) + Δt × ___",
+        "q": "An email pretending to be from your bank asks you to click a link and enter your password. What kind of attack is this?",
         "options": [
-          "r",
-          "r·N(0)",
-          "r/N(0)",
-          "N(0)/r"
+          "A software bug",
+          "Phishing",
+          "A network outage",
+          "A database backup"
         ],
         "answer": 1,
-        "explain": "Euler's method: N(t+Δt) = N(t) + Δt·f(t,N). Here f = r·N, so N(1) = 100 + 1×(0.1×100) = 110. Each step multiplies by (1+rΔt).",
+        "explain": "Phishing tricks a person into giving away sensitive information by pretending to be a trustworthy source, like a bank. It targets human trust, not a technical flaw in software.",
         "theory": {
           "points": [
-            "Euler's method: N(t+Δt) = N(t) + Δt·f(t,N) — simplest ODE integrator",
-            "Error accumulates each step; use RK4 for better accuracy",
-            "For dN/dt=rN: exact = N₀·eʳᵗ; Euler = N₀·(1+rΔt)ᵗ/Δᵗ"
+            "Phishing relies on deception, not hacking software directly",
+            "Warning signs: urgent tone, suspicious links, requests for passwords by email",
+            "User awareness training is a key defence against phishing"
           ],
-          "code": "<span class=\"cm\"># Euler integration of dN/dt = r·N</span>\nN, r, dt = <span class=\"nm\">100</span>, <span class=\"nm\">0.1</span>, <span class=\"nm\">1.0</span>\n<span class=\"kw\">for</span> _ <span class=\"kw\">in</span> <span class=\"fn\">range</span>(<span class=\"nm\">5</span>):\n    N = N + dt <span class=\"op\">*</span> r <span class=\"op\">*</span> N   <span class=\"cm\"># N(t+Δt) = N + Δt·rN</span>\n    <span class=\"fn\">print</span>(<span class=\"fn\">f</span><span class=\"st\">\"N={N:.1f}\"</span>)  <span class=\"cm\"># 110, 121, 133.1, ...</span>"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 18,
-    "name": "Decision Support Systems",
-    "competence": "General Competence",
+    "name": "Decision Theory and Operations Research",
+    "competence": "Bachelor",
     "tags": [
-      "AHP",
-      "MCDM",
-      "fuzzy",
-      "optimisation"
+      "decision-making",
+      "optimization",
+      "linear programming"
     ],
     "reading": {
       "competences": [
-        "Compute AHP pairwise-comparison priorities and consistency ratios",
-        "Apply multi-criteria decision-making (MCDM) methods to rank alternatives",
-        "Model imprecise criteria using fuzzy sets",
-        "Formulate optimisation problems with explicit objective functions and constraints"
+        "Explain a decision criterion under uncertainty (maximin)",
+        "Understand the goal of linear programming",
+        "Recognise when a problem can be framed as optimization"
       ],
       "sections": [
         {
-          "heading": "AHP turns subjective judgement into a checkable number",
-          "text": "The Analytic Hierarchy Process asks decision-makers to compare criteria pairwise on a 1–9 scale, derives priority weights from the resulting matrix, and then computes a Consistency Ratio to check whether those judgements were logically coherent. A CR at or above 0.10 means the pairwise comparisons contradict each other enough that the derived weights shouldn't be trusted without revision."
+          "heading": "Deciding when the outcome is uncertain",
+          "text": "Decision theory studies how to choose the best action when outcomes are uncertain. One common approach, maximin, picks the option whose worst possible outcome is the least bad — a cautious strategy useful when you cannot afford a very bad result. Other approaches focus on average expected outcomes instead, accepting more risk for a potentially higher average gain."
         },
         {
-          "heading": "MCDM methods disagree by design — that's informative, not a flaw",
-          "text": "AHP, TOPSIS, and ELECTRE each aggregate multiple criteria into a ranking using different mathematical assumptions about trade-offs, so it is normal — and diagnostically useful — for them to rank the same alternatives differently. Running more than one method and comparing results is a standard way to test how sensitive a decision is to methodological choice."
-        },
-        {
-          "heading": "Fuzzy logic models the vagueness that binary criteria hide",
-          "text": "Where classical logic forces a value to be either 'high' or 'not high', fuzzy sets let it belong to 'high' with degree 0.7 and 'medium' with degree 0.3 simultaneously — which matches how criteria like 'risk' or 'quality' are actually judged in practice. This is why fuzzy MCDM variants exist: they preserve the ambiguity that a hard threshold would otherwise erase."
+          "heading": "Linear programming: optimizing under limits",
+          "text": "Linear programming finds the best value of some goal (like maximum profit or minimum cost) while respecting a set of limits (constraints), such as limited materials or working hours. Many real business and engineering problems — from delivery routes to production planning — can be written as: maximise or minimise this goal, subject to these constraints, and solved systematically instead of by trial and error."
         }
       ],
       "links": [
         {
-          "label": "Analytic hierarchy process — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Analytic_hierarchy_process"
+          "label": "Decision theory — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Decision_theory"
         },
         {
-          "label": "Multiple-criteria decision analysis — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Multiple-criteria_decision_analysis"
-        },
-        {
-          "label": "Fuzzy set — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Fuzzy_set"
+          "label": "Linear programming — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Linear_programming"
         }
       ]
     },
     "questions": [
       {
-        "q": "In AHP, a Consistency Ratio (CR) above 0.10 indicates:",
+        "q": "A decision-maker chooses the option whose worst possible outcome is the least damaging. What is this strategy called?",
         "options": [
-          "The criteria weights are perfectly consistent",
-          "The pairwise comparison matrix contains contradictory judgements and should be revised",
-          "The number of criteria is too large for the model",
-          "The alternative scores are out of the 1–9 scale"
+          "Maximin",
+          "Random choice",
+          "Best-case only",
+          "Ignoring risk"
         ],
-        "answer": 1,
-        "explain": "CR = CI/RI where CI is the Consistency Index and RI is random index for that matrix size. CR > 0.10 signals that the expert's pairwise judgements are too inconsistent to trust; elicitation should be repeated.",
+        "answer": 0,
+        "explain": "Maximin means 'maximise the minimum' — you look at the worst outcome of each option and pick the option where that worst outcome is best. It's a cautious strategy for high-risk situations.",
         "theory": {
           "points": [
-            "AHP collects pairwise judgements on a 1–9 scale (1=equal, 9=extremely more important)",
-            "CR = CI / RI; CI = (λmax - n)/(n-1)",
-            "CR < 0.10 is acceptable; CR ≥ 0.10 requires revision"
+            "Maximin focuses on avoiding the worst possible outcome",
+            "It is a cautious strategy, useful when losses would be very costly",
+            "Other strategies accept more risk for a higher average expected gain"
           ],
-          "code": "<span class=\"cm\">AHP Consistency Check</span>\n<span class=\"nm\">n</span> = <span class=\"nm\">3</span> criteria\nλmax = <span class=\"nm\">3.05</span>\nCI = (λmax <span class=\"op\">-</span> n) <span class=\"op\">/</span> (n<span class=\"op\">-</span><span class=\"nm\">1</span>) = (<span class=\"nm\">3.05</span><span class=\"op\">-</span><span class=\"nm\">3</span>)<span class=\"op\">/</span><span class=\"nm\">2</span> = <span class=\"nm\">0.025</span>\nRI[<span class=\"nm\">3</span>] = <span class=\"nm\">0.58</span>\nCR = CI<span class=\"op\">/</span>RI = <span class=\"nm\">0.025</span><span class=\"op\">/</span><span class=\"nm\">0.58</span> = <span class=\"nm\">0.043</span>  <span class=\"cm\">← OK (&lt;0.10)</span>"
+          "code": null
         }
       },
       {
-        "q": "A fuzzy membership function μ(x) = max(0, min(1, (x-2)/3)) represents:\n\nWhat is μ(5)?",
+        "q": "What does linear programming try to do?",
         "options": [
-          "0",
-          "0.5",
-          "1",
-          "3"
-        ],
-        "answer": 2,
-        "explain": "μ(5) = max(0, min(1, (5-2)/3)) = max(0, min(1, 1)) = 1. This is a left-shoulder ramp: 0 for x≤2, linearly rising to 1 at x=5, then staying 1.",
-        "theory": {
-          "points": [
-            "A fuzzy membership function maps a crisp value to a degree [0,1]",
-            "Linear ramp: μ(x) = max(0, min(1, (x-a)/(b-a)))",
-            "min() clamps to ≤1; max() clamps to ≥0"
-          ],
-          "code": "<span class=\"cm\"># Ramp membership function</span>\n<span class=\"kw\">def</span> <span class=\"fn\">mu</span>(x, a=<span class=\"nm\">2</span>, b=<span class=\"nm\">5</span>):\n    <span class=\"kw\">return</span> <span class=\"fn\">max</span>(<span class=\"nm\">0</span>, <span class=\"fn\">min</span>(<span class=\"nm\">1</span>, (x<span class=\"op\">-</span>a)<span class=\"op\">/</span>(b<span class=\"op\">-</span>a)))\n\n<span class=\"fn\">print</span>(<span class=\"fn\">mu</span>(<span class=\"nm\">2</span>))  <span class=\"cm\"># 0.0 (fully out)</span>\n<span class=\"fn\">print</span>(<span class=\"fn\">mu</span>(<span class=\"nm\">3.5</span>)) <span class=\"cm\"># 0.5 (midpoint)</span>\n<span class=\"fn\">print</span>(<span class=\"fn\">mu</span>(<span class=\"nm\">5</span>))  <span class=\"cm\"># 1.0 (fully in)</span>"
-        }
-      },
-      {
-        "q": "Complete the Weighted Sum Model formula for alternative score:\n\nS = Σ( ___ × ___ )",
-        "options": [
-          "weight / performance",
-          "weight × performance rating",
-          "rank × criterion",
-          "benefit / cost"
+          "Write any computer program using only straight lines of code",
+          "Find the best value of a goal (max or min) while respecting a set of constraints",
+          "Guess an answer randomly",
+          "Draw graphs for presentations"
         ],
         "answer": 1,
-        "explain": "WSM score = Σ wⱼ·rᵢⱼ where wⱼ is the weight of criterion j and rᵢⱼ is alternative i's rating on criterion j. Weights must sum to 1; higher score indicates a better alternative.",
+        "explain": "Linear programming is an optimization method: it finds the values that make a goal (like profit or cost) as good as possible, while staying within given limits, such as available time, budget, or materials.",
         "theory": {
           "points": [
-            "WSM score = Σ wⱼ·rᵢⱼ over all criteria j",
-            "Weights must sum to 1; ratings are typically normalised to [0,1] or [1,10]",
-            "WSM assumes linear value trade-offs (no synergy between criteria)"
+            "Objective: what you want to maximise or minimise",
+            "Constraints: the limits your solution must respect",
+            "Used for scheduling, resource allocation, and production planning"
           ],
-          "code": "<span class=\"cm\">Criteria: Cost (w=0.4), Speed (w=0.35), Quality (w=0.25)</span>\nAlternative A: ratings [<span class=\"nm\">8</span>, <span class=\"nm\">6</span>, <span class=\"nm\">9</span>]\nS(A) = <span class=\"nm\">0.4</span><span class=\"op\">×</span><span class=\"nm\">8</span> + <span class=\"nm\">0.35</span><span class=\"op\">×</span><span class=\"nm\">6</span> + <span class=\"nm\">0.25</span><span class=\"op\">×</span><span class=\"nm\">9</span>\n     = <span class=\"nm\">3.2</span> + <span class=\"nm\">2.1</span> + <span class=\"nm\">2.25</span> = <span class=\"nm\">7.55</span>"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 19,
-    "name": "Artificial Intelligence",
-    "competence": "General Competence",
+    "name": "Research Seminar in Software and Intelligent Systems",
+    "competence": "Bachelor",
     "tags": [
-      "search",
-      "knowledge",
-      "expert systems",
-      "CLIPS"
+      "research",
+      "literature review",
+      "methodology"
     ],
     "reading": {
       "competences": [
-        "Compare uninformed and heuristic search strategies",
-        "Represent knowledge using rules and semantic structures",
-        "Build simple expert systems using forward/backward chaining",
-        "Explain the limits of symbolic AI versus learning-based approaches"
+        "Describe the first step of structuring a research problem",
+        "Explain the purpose of a literature review",
+        "Understand how to present findings clearly"
       ],
       "sections": [
         {
-          "heading": "Search is the substrate under 'intelligent' behaviour",
-          "text": "Many classical AI problems — pathfinding, planning, game playing — reduce to searching a state space, and the difference between uninformed search (BFS, DFS) and heuristic search (A*) is whether you have domain knowledge that estimates distance to the goal. A* is optimal only if its heuristic never overestimates the true cost — an admissible heuristic — which is a precise mathematical condition, not a vague notion of 'good guess'."
+          "heading": "Starting a research problem",
+          "text": "Good research begins with a clear, narrow question — not a vague topic. 'How does caching affect API response time under high load?' is researchable; 'is caching good?' is too broad to answer meaningfully. Defining the question precisely determines what you will measure and how you will know if you found an answer."
         },
         {
-          "heading": "Expert systems encode judgement as explicit rules",
-          "text": "A rule-based expert system (built in something like CLIPS) represents domain knowledge as IF-THEN rules and uses an inference engine to chain them — forward chaining reasons from known facts toward conclusions, backward chaining starts from a hypothesis and searches for supporting facts. The system's 'intelligence' is entirely as good as the rules a human expert encoded, which is both its strength (explainability) and its ceiling."
-        },
-        {
-          "heading": "Symbolic AI and learning-based AI answer different questions",
-          "text": "Symbolic, rule-based systems reason explicitly and can explain their conclusions but struggle with tasks that resist clean rules (vision, language ambiguity); learned models handle exactly those messy tasks well but are comparatively opaque about why they reached a conclusion. Modern AI systems increasingly combine both, using each where it has the advantage."
+          "heading": "Why review existing literature first",
+          "text": "A literature review means reading what other researchers have already published on your topic before starting your own work. It prevents you from repeating work that's already been done, helps you find methods and tools others have used successfully, and lets you clearly explain what is new about your own contribution."
         }
       ],
       "links": [
         {
-          "label": "A* search algorithm — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+          "label": "Research question — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Research_question"
         },
         {
-          "label": "Expert system — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Expert_system"
-        },
-        {
-          "label": "Symbolic artificial intelligence — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence"
+          "label": "Literature review — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Literature_review"
         }
       ]
     },
     "questions": [
       {
-        "q": "What is the key property of an admissible heuristic in A* search?",
+        "q": "Which is a better first step for starting a research project?",
         "options": [
-          "It must be consistent (monotone)",
-          "It must never overestimate the true cost to the goal",
-          "It must be computed in O(1) time",
-          "It must equal zero at the goal node"
+          "Immediately start coding a solution",
+          "Define a clear, narrow research question",
+          "Write the conclusion first",
+          "Skip reading other people's work to save time"
         ],
         "answer": 1,
-        "explain": "Admissibility (h(n) ≤ h*(n) for all n) guarantees A* finds the optimal path. Consistency is a stronger property that implies admissibility and avoids re-opening nodes; admissibility alone is sufficient for optimality.",
+        "explain": "A clear, narrow question tells you exactly what to measure and how to know if you succeeded. Without it, you risk doing a lot of work that doesn't actually answer anything specific.",
         "theory": {
           "points": [
-            "Admissible heuristic: h(n) ≤ h*(n) — never overestimates",
-            "A* with admissible heuristic is guaranteed to find the optimal path",
-            "Manhattan distance is admissible for grid problems; Euclidean is admissible too"
+            "A good research question is specific and measurable",
+            "Vague topics lead to unfocused work",
+            "The question shapes your whole method"
           ],
-          "code": "<span class=\"cm\">A* with Manhattan distance heuristic</span>\nh(n) = |n.x <span class=\"op\">-</span> goal.x| + |n.y <span class=\"op\">-</span> goal.y|\n\n<span class=\"cm\">f(n) = g(n) + h(n)</span>\n<span class=\"cm\">g(n) = cost from start to n (known)</span>\n<span class=\"cm\">h(n) = estimated cost from n to goal</span>\n<span class=\"cm\">f(n) = estimated total path cost</span>"
+          "code": null
         }
       },
       {
-        "q": "What does this CLIPS rule do?\n\n(defrule fire-alarm\n  (temperature ?t&:(> ?t 80))\n  (smoke detected)\n=>\n  (assert (alarm on)))",
+        "q": "What is the main purpose of a literature review?",
         "options": [
-          "Sets temperature to 80 and activates smoke detection",
-          "Fires whenever temperature exceeds 80 AND smoke is detected, then adds the fact (alarm on) to working memory",
-          "Retracts the temperature fact when it exceeds 80",
-          "Loops until temperature drops below 80"
+          "To copy other people's results as your own",
+          "To understand existing work, avoid repeating it, and clarify what is new about your research",
+          "To make the paper longer",
+          "It has no real purpose"
         ],
         "answer": 1,
-        "explain": "The LHS pattern matches any temperature fact where ?t>80 and a (smoke detected) fact. When both match, the RHS asserts (alarm on) into working memory, potentially activating further rules.",
+        "explain": "Reviewing existing literature shows you what has already been studied, what methods worked, and where gaps remain — helping you position your own work as a genuine, non-duplicated contribution.",
         "theory": {
           "points": [
-            "CLIPS uses a Rete algorithm for efficient pattern matching",
-            "The LHS (left-hand side) specifies facts to match; the RHS asserts/retracts facts",
-            "?t is a wildcard variable; &:(...) is a field constraint"
+            "Literature review comes before (or alongside) your own experiments",
+            "It reveals gaps your research can fill",
+            "It also builds credibility by showing awareness of prior work"
           ],
-          "code": "(defrule fire-alarm\n  <span class=\"cm\">; LHS: match conditions</span>\n  (temperature ?t<span class=\"op\">&amp;</span>:(> ?t <span class=\"nm\">80</span>))  <span class=\"cm\">; ?t bound to actual value</span>\n  (smoke detected)\n<span class=\"op\">=&gt;</span>\n  <span class=\"cm\">; RHS: actions</span>\n  (assert (alarm on)))          <span class=\"cm\">; add new fact</span>"
-        }
-      },
-      {
-        "q": "Complete the minimax value for the MAX node:\n\nfunction minimax(node, isMax):\n  if leaf: return evaluate(node)\n  if isMax:\n    return ___(minimax(child, false) for child in node.children)\n  else:\n    return ___(minimax(child, true) for child in node.children)",
-        "options": [
-          "sum / min",
-          "max / min",
-          "min / max",
-          "max / max"
-        ],
-        "answer": 1,
-        "explain": "MAX player picks the child with the highest value (max); MIN player picks the child with the lowest value (min). Together they simulate optimal play from both sides.",
-        "theory": {
-          "points": [
-            "Minimax assumes both players play optimally",
-            "MAX chooses the child with the highest value; MIN chooses the lowest",
-            "Alpha-beta pruning skips branches that cannot affect the result"
-          ],
-          "code": "<span class=\"kw\">def</span> <span class=\"fn\">minimax</span>(node, is_max):\n    <span class=\"kw\">if</span> node.is_leaf(): <span class=\"kw\">return</span> <span class=\"fn\">evaluate</span>(node)\n    values = [<span class=\"fn\">minimax</span>(c, <span class=\"kw\">not</span> is_max) <span class=\"kw\">for</span> c <span class=\"kw\">in</span> node.children]\n    <span class=\"kw\">return</span> <span class=\"fn\">max</span>(values) <span class=\"kw\">if</span> is_max <span class=\"kw\">else</span> <span class=\"fn\">min</span>(values)"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 20,
-    "name": "Machine Learning",
-    "competence": "General Competence",
+    "name": "Software Modelling and Analysis",
+    "competence": "Bachelor",
     "tags": [
-      "scikit-learn",
-      "supervised",
-      "unsupervised",
-      "neural networks"
+      "modelling",
+      "diagrams",
+      "static vs dynamic"
     ],
     "reading": {
       "competences": [
-        "Distinguish supervised, unsupervised, and reinforcement learning problems",
-        "Diagnose overfitting and underfitting using train/validation curves",
-        "Select appropriate models and metrics for classification vs. regression",
-        "Explain how a basic neural network learns via backpropagation"
+        "Distinguish static models from dynamic models",
+        "Explain what a sequence diagram captures",
+        "Understand why modelling happens before heavy coding"
       ],
       "sections": [
         {
-          "heading": "The learning paradigm determines the whole pipeline",
-          "text": "Supervised learning needs labelled data and optimises against a known target; unsupervised learning finds structure (clusters, components) without labels; reinforcement learning learns from reward signals through interaction with an environment. Picking the wrong paradigm for your data — trying to force a clustering problem into supervised classification, for instance — makes every downstream step harder for no benefit."
+          "heading": "Static models vs dynamic models",
+          "text": "A static model describes the structure of a system at rest — what parts (classes, components) exist and how they relate. A dynamic model describes behaviour over time — how those parts interact when the system runs, in what order, and under what conditions. Both views are needed: structure alone doesn't tell you if the design will actually work correctly when used."
         },
         {
-          "heading": "Overfitting is memorising noise, not learning the pattern",
-          "text": "A model that fits training data far better than validation data has learned quirks specific to that training sample rather than the general relationship you actually care about. Regularisation, more data, and simpler model architectures are three different levers for the same underlying fix: making the model generalise instead of memorise."
-        },
-        {
-          "heading": "Backpropagation is the chain rule, applied layer by layer",
-          "text": "A neural network learns by computing how much each weight contributed to the final prediction error and adjusting it proportionally — mechanically, this is just repeated application of the calculus chain rule from the output layer backward to the input. Understanding this demystifies neural networks considerably: there is no learning 'magic', just gradient descent guided by calculus."
+          "heading": "Sequence diagrams",
+          "text": "A sequence diagram shows a specific scenario as a timeline: which objects send messages to each other, in what order, and what each message does. For example, a login sequence diagram would show the user's browser sending credentials to a server, the server checking a database, and a response coming back — making the exact flow of a process visible before it's coded."
         }
       ],
       "links": [
         {
-          "label": "Supervised learning — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Supervised_learning"
+          "label": "Sequence diagram — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sequence_diagram"
         },
         {
-          "label": "Overfitting — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Overfitting"
-        },
-        {
-          "label": "Backpropagation — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Backpropagation"
+          "label": "Systems modeling — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Systems_modeling"
         }
       ]
     },
     "questions": [
       {
-        "q": "What problem does batch normalisation solve in deep neural networks?",
+        "q": "What does a sequence diagram mainly show?",
         "options": [
-          "It prevents gradient explosion by clipping weight magnitudes",
-          "It reduces internal covariate shift by normalising layer inputs, stabilising and accelerating training",
-          "It increases sparsity by zeroing small activations",
-          "It prevents overfitting by randomly dropping feature maps"
+          "The colours used in the user interface",
+          "The order in which objects exchange messages during a specific scenario",
+          "The static list of all classes in the system",
+          "The server's hardware specifications"
         ],
         "answer": 1,
-        "explain": "Internal covariate shift — changing input distributions to each layer during training — forces subsequent layers to continuously adapt. BatchNorm normalises activations per mini-batch, reducing this shift and allowing higher learning rates.",
+        "explain": "A sequence diagram is a dynamic (behavioural) view — it shows the exact sequence of messages between objects over time for one particular scenario, like logging in.",
         "theory": {
           "points": [
-            "Internal covariate shift: distribution of layer inputs changes during training",
-            "BatchNorm normalises: x̂ = (x-μ)/σ, then scales/shifts: y = γx̂+β",
-            "Allows higher learning rates, reduces sensitivity to initialisation"
+            "Sequence diagrams show behaviour, not static structure",
+            "Time flows top to bottom in the diagram",
+            "Useful for spotting logic errors before coding"
           ],
-          "code": "<span class=\"cm\"># PyTorch BatchNorm layer</span>\nimport torch.nn <span class=\"kw\">as</span> nn\nmodel = nn.<span class=\"fn\">Sequential</span>(\n    nn.<span class=\"fn\">Linear</span>(<span class=\"nm\">128</span>, <span class=\"nm\">64</span>),\n    nn.<span class=\"fn\">BatchNorm1d</span>(<span class=\"nm\">64</span>),  <span class=\"cm\"># normalise then learn γ,β</span>\n    nn.<span class=\"fn\">ReLU</span>(),\n)"
+          "code": null
         }
       },
       {
-        "q": "What does this scikit-learn pipeline do?\n\npipe = Pipeline([\n  ('scaler', StandardScaler()),\n  ('pca', PCA(n_components=10)),\n  ('clf', LogisticRegression())\n])\npipe.fit(X_train, y_train)",
+        "q": "What is the key difference between a static model and a dynamic model?",
         "options": [
-          "Scales, reduces dimensions to 10 components, then trains a logistic classifier — all fitted only on X_train",
-          "Applies PCA before scaling, losing the mean-centering guarantee",
-          "Fits the scaler on the full dataset including the test set, causing data leakage",
-          "Runs cross-validation automatically across all steps"
+          "A static model shows structure; a dynamic model shows behaviour over time",
+          "A dynamic model never involves diagrams",
+          "They are the same thing",
+          "A static model only applies to hardware"
         ],
         "answer": 0,
-        "explain": "Pipeline chains transformers and an estimator. fit() calls fit_transform() on each transformer and fit() on the final estimator, using only X_train. This prevents data leakage from the test set during preprocessing.",
+        "explain": "Static models (like class diagrams) capture what exists and how parts relate. Dynamic models (like sequence diagrams) capture how the system behaves as it runs. Good design needs both.",
         "theory": {
           "points": [
-            "sklearn Pipeline chains preprocessing steps and a final estimator",
-            "fit() is called only on training data — no data leakage",
-            "predict() automatically applies the same transforms to new data"
+            "Static: structure (classes, relationships)",
+            "Dynamic: behaviour (interactions over time)",
+            "Modelling both catches design problems before coding starts"
           ],
-          "code": "<span class=\"kw\">from</span> sklearn.pipeline <span class=\"kw\">import</span> Pipeline\npipe = <span class=\"fn\">Pipeline</span>([\n    (<span class=\"st\">'scaler'</span>, <span class=\"fn\">StandardScaler</span>()),  <span class=\"cm\"># fit on X_train only</span>\n    (<span class=\"st\">'pca'</span>,    <span class=\"fn\">PCA</span>(n_components=<span class=\"nm\">10</span>)), <span class=\"cm\"># then reduce dims</span>\n    (<span class=\"st\">'clf'</span>,    <span class=\"fn\">LogisticRegression</span>()) <span class=\"cm\"># then classify</span>\n])\npipe.<span class=\"fn\">fit</span>(X_train, y_train)   <span class=\"cm\"># single call, no leakage</span>"
-        }
-      },
-      {
-        "q": "Complete the gradient descent weight update rule:\n\nw = w - ___ × ∂L/∂w",
-        "options": [
-          "loss",
-          "epoch",
-          "learning_rate",
-          "batch_size"
-        ],
-        "answer": 2,
-        "explain": "w ← w − α · ∂L/∂w, where α (learning_rate) controls the step size. Too large → divergence; too small → slow convergence. The gradient ∂L/∂w gives the direction of steepest ascent; subtracting it descends the loss.",
-        "theory": {
-          "points": [
-            "Gradient descent: move weights opposite to the gradient of the loss",
-            "Learning rate α controls step size — too large diverges, too small converges slowly",
-            "SGD (stochastic) uses one sample; Mini-batch uses a small batch; Adam adapts α per weight"
-          ],
-          "code": "<span class=\"cm\"># Gradient descent update</span>\n<span class=\"kw\">for</span> epoch <span class=\"kw\">in</span> <span class=\"fn\">range</span>(num_epochs):\n    loss = <span class=\"fn\">compute_loss</span>(model, X, y)\n    loss.<span class=\"fn\">backward</span>()          <span class=\"cm\"># compute ∂L/∂w for all w</span>\n    <span class=\"kw\">with</span> torch.no_grad():\n        w <span class=\"op\">-=</span> lr <span class=\"op\">*</span> w.grad    <span class=\"cm\"># w = w - α·∂L/∂w</span>\n    w.grad.<span class=\"fn\">zero_</span>()          <span class=\"cm\"># clear for next iteration</span>"
+          "code": null
         }
       }
     ]
   },
   {
     "id": 21,
-    "name": "Computational Intelligence",
-    "competence": "General Competence",
+    "name": "Mathematical Methods in Software Engineering",
+    "competence": "Bachelor",
     "tags": [
-      "fuzzy logic",
-      "ANN",
-      "evolutionary computing"
+      "formal methods",
+      "graphs",
+      "specification"
     ],
     "reading": {
       "competences": [
-        "Design fuzzy inference systems with membership functions and rule bases",
-        "Explain how artificial neural networks approximate nonlinear functions",
-        "Apply evolutionary operators: selection, crossover, mutation",
-        "Compare computational intelligence methods to classical optimisation"
+        "Explain the benefit of a formal specification",
+        "Understand how graphs (nodes and edges) model software systems",
+        "Recognise when formal methods are worth the extra effort"
       ],
       "sections": [
         {
-          "heading": "Fuzzy inference reasons in degrees, then defuzzifies to a decision",
-          "text": "A fuzzy system fires multiple rules simultaneously with different membership degrees (input is '70% hot, 30% warm'), combines their outputs, and then defuzzifies — collapsing the fuzzy result back into one crisp control value. This is precisely why fuzzy controllers handle boundary conditions gracefully where hard-threshold rule systems produce abrupt, unstable switching."
+          "heading": "Why write a formal specification",
+          "text": "A formal specification describes exactly what a system should do using precise, mathematical language, instead of ambiguous natural language. This removes room for misinterpretation and even allows some properties (like 'this can never deadlock') to be checked automatically. It takes more upfront effort than a plain-English description, which is why it's usually reserved for systems where mistakes are very costly — like safety-critical software."
         },
         {
-          "heading": "Evolutionary algorithms search by surviving, not by calculating gradients",
-          "text": "A genetic algorithm maintains a population of candidate solutions, selects fitter individuals to reproduce, applies crossover and mutation to generate variation, and repeats — no derivative or gradient of the objective function is required at any step. This makes evolutionary methods useful precisely where the search space is discontinuous, noisy, or the objective function can't be differentiated."
-        },
-        {
-          "heading": "Elitism is a deliberate exception to random selection",
-          "text": "Most genetic algorithm variants copy the single fittest individual unchanged into the next generation, bypassing crossover and mutation for that one solution — this guarantees the best-found solution is never accidentally lost to random variation, at a small cost to population diversity."
+          "heading": "Graphs as a modelling tool",
+          "text": "A graph is made of nodes (points) and edges (connections between them). In software engineering, graphs model many things: a call graph shows which functions call which others, a state machine shows which states a system can be in and how it moves between them, and a BPMN process diagram shows the flow of steps in a business process. Thinking in graphs helps analyse complexity, find cycles, and spot unreachable parts of a system."
         }
       ],
       "links": [
         {
-          "label": "Fuzzy control system — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Fuzzy_control_system"
+          "label": "Formal specification — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Formal_specification"
         },
         {
-          "label": "Genetic algorithm — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Genetic_algorithm"
+          "label": "Graph (discrete mathematics) — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is the main benefit of a formal specification over a plain-English description?",
+        "options": [
+          "It is always shorter to write",
+          "It removes ambiguity and can allow automated checking of certain properties",
+          "It requires no mathematical background",
+          "It replaces the need for testing entirely"
+        ],
+        "answer": 1,
+        "explain": "Formal specifications use precise mathematical notation, which removes the ambiguity of natural language and can, in some cases, allow tools to automatically verify properties like 'this state is unreachable' or 'this process can never deadlock'.",
+        "theory": {
+          "points": [
+            "Natural language descriptions can be interpreted differently by different people",
+            "Formal specifications are precise and, in some cases, machine-checkable",
+            "They require more effort, so they're used where correctness is critical"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "In a graph model of a software system, what do the nodes and edges typically represent?",
+        "options": [
+          "Nodes are colours, edges are fonts",
+          "Nodes are elements (like states or functions), edges are the connections or transitions between them",
+          "Nodes are database tables only",
+          "Graphs cannot represent software systems"
+        ],
+        "answer": 1,
+        "explain": "In a call graph, nodes are functions and edges are calls between them. In a state machine, nodes are states and edges are transitions. This general node-and-edge structure is reused across many kinds of software models.",
+        "theory": {
+          "points": [
+            "Nodes = elements (states, functions, process steps)",
+            "Edges = relationships or transitions between elements",
+            "Graph analysis can find cycles, bottlenecks, and unreachable parts"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Artificial Intelligence and Computational Intelligence",
+    "competence": "Bachelor",
+    "tags": [
+      "AI",
+      "neural networks",
+      "fuzzy logic"
+    ],
+    "reading": {
+      "competences": [
+        "Explain what fuzzy logic is used for",
+        "Describe the basic function of a neuron in a neural network",
+        "Distinguish rule-based AI from learning-based AI"
+      ],
+      "sections": [
+        {
+          "heading": "Fuzzy logic: reasoning with 'sort of'",
+          "text": "Classic logic only allows true or false. But real life often involves 'sort of' — a room can be 'somewhat warm', not strictly hot or cold. Fuzzy logic allows a statement to be partly true, using values between 0 and 1 instead of just 0 or 1. This makes it useful for systems like air conditioners or washing machines that must make smooth decisions instead of abrupt on/off switches."
+        },
+        {
+          "heading": "How a single neuron works",
+          "text": "A neural network is built from many simple units called neurons. Each artificial neuron takes several numeric inputs, multiplies each by a weight (showing how important that input is), adds them up, and passes the result through a function that decides the neuron's output. A network learns by adjusting these weights so its outputs get closer to the correct answers, over many examples."
+        }
+      ],
+      "links": [
+        {
+          "label": "Fuzzy logic — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fuzzy_logic"
         },
         {
           "label": "Artificial neural network — Wikipedia",
@@ -2182,103 +1697,2231 @@ const COURSES = [
     },
     "questions": [
       {
-        "q": "In a genetic algorithm, the crossover operator:",
+        "q": "What problem does fuzzy logic help solve that classic true/false logic struggles with?",
         "options": [
-          "Randomly flips bits in a chromosome to introduce new genetic material",
-          "Combines parts of two parent chromosomes to create offspring",
-          "Selects the fittest individual to reproduce unchanged",
-          "Evaluates the fitness of a candidate solution"
+          "Storing very large numbers",
+          "Representing statements that are 'partly true', like 'somewhat warm'",
+          "Making programs run faster",
+          "Connecting to the internet"
         ],
         "answer": 1,
-        "explain": "Crossover (recombination) swaps segments between two parent chromosomes at one or more cut points, exploring the search space by mixing existing building blocks. Mutation independently flips bits to introduce novelty.",
+        "explain": "Fuzzy logic allows degrees of truth between 0 and 1, letting a system reason smoothly about statements like 'the room is somewhat warm' instead of forcing a strict true/false answer.",
         "theory": {
           "points": [
-            "Genetic Algorithm: Selection → Crossover → Mutation → Fitness evaluation",
-            "Crossover explores the search space; mutation maintains diversity",
-            "Common crossover: single-point, two-point, uniform"
+            "Classic logic: only true (1) or false (0)",
+            "Fuzzy logic: any value between 0 and 1 (partial truth)",
+            "Used in control systems needing smooth, gradual decisions"
           ],
-          "code": "<span class=\"cm\">parent1: 1 0 1 | 1 0 0 1</span>\n<span class=\"cm\">parent2: 0 1 0 | 0 1 1 0</span>\n<span class=\"cm\">             ↑ crossover point</span>\n<span class=\"cm\">child1:  1 0 1   0 1 1 0   (head of p1 + tail of p2)</span>\n<span class=\"cm\">child2:  0 1 0   1 0 0 1   (head of p2 + tail of p1)</span>"
+          "code": null
         }
       },
       {
-        "q": "What activation function is used here, and what is its main disadvantage?\n\ndef activate(x):\n  return 1 / (1 + math.exp(-x))",
+        "q": "What does a single artificial neuron basically do?",
         "options": [
-          "ReLU — dying ReLU problem for negative inputs",
-          "Sigmoid — vanishing gradient for very large or very small inputs",
-          "Tanh — output range not centred on zero",
-          "Softmax — only valid for output layers with more than two classes"
+          "Stores an entire database",
+          "Combines weighted inputs and produces one output",
+          "Runs the whole operating system",
+          "Only stores images"
         ],
         "answer": 1,
-        "explain": "This is the sigmoid function σ(x) = 1/(1+e⁻ˣ). Its gradient approaches 0 for large |x|, causing vanishing gradients in deep networks — earlier layers receive near-zero updates and learn very slowly.",
+        "explain": "A neuron multiplies each input by a weight, sums the results, and passes the sum through a function to produce its output. A whole network is built from many such neurons connected together.",
         "theory": {
           "points": [
-            "Sigmoid σ(x)=1/(1+e⁻ˣ); output (0,1); gradient ≤ 0.25",
-            "Vanishing gradient: σ'(x)→0 for |x|>4; deep layers starve of gradient",
-            "ReLU avoids vanishing gradient but suffers dying ReLU (neurons stuck at 0)"
+            "Neuron = weighted sum of inputs + activation function",
+            "Weights are adjusted during training to improve accuracy",
+            "Many neurons connected in layers form a neural network"
           ],
-          "code": "<span class=\"kw\">import</span> math\n<span class=\"kw\">def</span> <span class=\"fn\">sigmoid</span>(x): <span class=\"kw\">return</span> <span class=\"nm\">1</span> <span class=\"op\">/</span> (<span class=\"nm\">1</span> + math.<span class=\"fn\">exp</span>(<span class=\"op\">-</span>x))\n<span class=\"kw\">def</span> <span class=\"fn\">sigmoid_grad</span>(x):\n    s = <span class=\"fn\">sigmoid</span>(x)\n    <span class=\"kw\">return</span> s <span class=\"op\">*</span> (<span class=\"nm\">1</span> <span class=\"op\">-</span> s)   <span class=\"cm\"># max 0.25 at x=0</span>\n<span class=\"fn\">print</span>(<span class=\"fn\">sigmoid_grad</span>(<span class=\"nm\">10</span>))  <span class=\"cm\"># ≈ 0.0000454 — vanishing</span>"
-        }
-      },
-      {
-        "q": "Complete the fuzzy rule that controls a heater:\n\nIF temperature IS ___ THEN heating IS high\n\nChoose the linguistically correct antecedent:",
-        "options": [
-          "hot",
-          "warm",
-          "cold",
-          "moderate"
-        ],
-        "answer": 2,
-        "explain": "A heater should output high power when the temperature is cold. Hot → low heating; warm → medium; cold → high. Fuzzy rules mirror linguistic human reasoning about control.",
-        "theory": {
-          "points": [
-            "Fuzzy rules mirror linguistic human reasoning: IF condition THEN action",
-            "Antecedent uses linguistic terms (cold/warm/hot) from membership functions",
-            "Output (heating level) is inferred via Mamdani or Sugeno inference"
-          ],
-          "code": "<span class=\"cm\">Fuzzy rules for heater control:</span>\n<span class=\"kw\">IF</span> temperature <span class=\"kw\">IS</span> cold   <span class=\"kw\">THEN</span> heating <span class=\"kw\">IS</span> high\n<span class=\"kw\">IF</span> temperature <span class=\"kw\">IS</span> warm   <span class=\"kw\">THEN</span> heating <span class=\"kw\">IS</span> medium\n<span class=\"kw\">IF</span> temperature <span class=\"kw\">IS</span> hot    <span class=\"kw\">THEN</span> heating <span class=\"kw\">IS</span> low\n\n<span class=\"cm\"># crisp output via centroid defuzzification</span>"
+          "code": null
         }
       }
     ]
   },
   {
-    "id": 22,
-    "name": "Data Mining and Text Analysis",
-    "competence": "General Competence",
+    "id": 23,
+    "name": "Intelligent Control Systems and Knowledge Bases",
+    "competence": "Bachelor",
     "tags": [
-      "Weka",
-      "NLP",
-      "classification",
-      "clustering"
+      "expert systems",
+      "knowledge base",
+      "inference"
     ],
     "reading": {
       "competences": [
-        "Apply classification and clustering algorithms in Weka",
-        "Preprocess text for NLP: tokenisation, stemming, stop-word removal",
-        "Distinguish supervised classification from unsupervised clustering goals",
-        "Evaluate mining results using precision, recall, and cluster cohesion"
+        "Name the two main parts of an expert system",
+        "Explain the difference between forward and backward chaining",
+        "Understand what a knowledge base stores"
       ],
       "sections": [
         {
-          "heading": "Clustering finds structure; classification confirms a hypothesis",
-          "text": "Clustering groups similar records without knowing beforehand how many groups exist or what they represent — it's exploratory. Classification, by contrast, requires labelled training examples and predicts a known category for new data — it's confirmatory. Choosing between them is fundamentally a question of whether you already know the categories you're looking for."
+          "heading": "The two parts of an expert system",
+          "text": "An expert system has two main parts: a knowledge base, which stores facts and rules written down by human experts (for example, 'IF fever AND cough THEN suspect flu'), and an inference engine, which applies those rules to specific situations to reach conclusions. This structure separates 'what we know' from 'how we reason about it', so experts can update the knowledge without touching how the reasoning works."
         },
         {
-          "heading": "Text has to become numbers before any algorithm can touch it",
-          "text": "Tokenisation splits text into units, stemming or lemmatisation reduces words to a common root, and stop-word removal strips high-frequency, low-information words (the, is, and) — all before a document can be represented as a numeric vector (bag-of-words, TF-IDF, or embeddings). Skipping or misconfiguring any step biases every downstream mining result."
-        },
-        {
-          "heading": "A high accuracy number can still describe a useless model",
-          "text": "On an imbalanced dataset (99% of examples in one class), a model that always predicts the majority class achieves 99% accuracy while catching zero minority cases — which is exactly why precision, recall, and F1 exist as complements to accuracy, especially for classification tasks like fraud or spam detection where the rare class is the one that matters."
+          "heading": "Forward chaining vs backward chaining",
+          "text": "Forward chaining starts from known facts and applies rules step by step to see what new facts follow, useful for monitoring systems that react to incoming data. Backward chaining starts from a goal (a hypothesis to prove) and works backward, checking which facts would be needed to support it — useful for diagnosis, where you start from a suspected conclusion and look for supporting evidence."
         }
       ],
       "links": [
         {
-          "label": "Weka (machine learning) — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Weka_(software)"
+          "label": "Expert system — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Expert_system"
         },
         {
-          "label": "Natural language processing — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Natural_language_processing"
+          "label": "Inference engine — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inference_engine"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What are the two main parts of an expert system?",
+        "options": [
+          "A database and a web server",
+          "A knowledge base and an inference engine",
+          "A compiler and a linker",
+          "A CPU and a GPU"
+        ],
+        "answer": 1,
+        "explain": "The knowledge base stores facts and rules, while the inference engine applies those rules to reach conclusions for specific situations. Separating them lets experts update knowledge without rewriting the reasoning logic.",
+        "theory": {
+          "points": [
+            "Knowledge base = facts and IF-THEN rules",
+            "Inference engine = the reasoning process that applies the rules",
+            "This separation makes expert systems easier to maintain"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "A medical diagnosis system starts from a suspected disease and checks which symptoms would need to be present to support it. Which reasoning method is this?",
+        "options": [
+          "Forward chaining",
+          "Backward chaining",
+          "Random guessing",
+          "Neither"
+        ],
+        "answer": 1,
+        "explain": "Backward chaining starts from a goal or hypothesis (the suspected disease) and works backward to check whether the supporting facts (symptoms) actually hold — a natural fit for diagnosis tasks.",
+        "theory": {
+          "points": [
+            "Forward chaining: facts → new conclusions (data-driven)",
+            "Backward chaining: goal → needed facts (goal-driven)",
+            "Diagnosis problems often use backward chaining"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Data Mining and Intelligent Data Analysis",
+    "competence": "Bachelor",
+    "tags": [
+      "classification",
+      "clustering",
+      "patterns"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the difference between classification and clustering",
+        "Give an example task for each",
+        "Understand what data mining is generally trying to find"
+      ],
+      "sections": [
+        {
+          "heading": "Finding patterns in data",
+          "text": "Data mining is the process of finding useful patterns in large amounts of data — patterns that would be too hard for a person to spot by simply looking at rows in a spreadsheet. It's used to answer questions like 'which customers are likely to stop using our service?' or 'which products tend to be bought together?'."
+        },
+        {
+          "heading": "Classification vs clustering",
+          "text": "Classification predicts a known category for new data, using labelled examples to learn from — for example, predicting whether an email is 'spam' or 'not spam', where past emails were already labelled by humans. Clustering finds natural groups in data without any predefined labels — for example, grouping customers into segments based on similar buying behaviour, without knowing the group names in advance. Classification needs labelled training data; clustering does not."
+        }
+      ],
+      "links": [
+        {
+          "label": "Data mining — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Data_mining"
+        },
+        {
+          "label": "Cluster analysis — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cluster_analysis"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "Predicting whether a customer will churn (leave the service) using past labelled examples is an example of:",
+        "options": [
+          "Clustering",
+          "Classification",
+          "Data cleaning only",
+          "Compilation"
+        ],
+        "answer": 1,
+        "explain": "Because past examples are already labelled ('churned' or 'stayed'), this is a classification task — the model learns from labelled data to predict a category for new customers.",
+        "theory": {
+          "points": [
+            "Classification: predicts a known category, needs labelled training examples",
+            "Clustering: finds groups without predefined labels",
+            "Choosing the right technique depends on whether you have labelled data"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "Grouping customers into segments based on similar purchase behaviour, without knowing the segment names in advance, is an example of:",
+        "options": [
+          "Classification",
+          "Clustering",
+          "Sorting alphabetically",
+          "Compiling"
+        ],
+        "answer": 1,
+        "explain": "Since there are no predefined labels for the groups, this task discovers structure in the data on its own — the definition of clustering.",
+        "theory": {
+          "points": [
+            "Clustering groups similar items together without labels",
+            "The 'meaning' of each cluster is interpreted afterward by a human",
+            "Common uses: customer segmentation, anomaly detection"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Project Management Basics",
+    "competence": "Bachelor",
+    "tags": [
+      "Agile",
+      "Waterfall",
+      "project constraints"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the scope-time-cost trade-off",
+        "Describe a core Agile principle",
+        "Compare Agile and Waterfall approaches"
+      ],
+      "sections": [
+        {
+          "heading": "The project constraints triangle",
+          "text": "Every project balances three constraints: scope (what will be delivered), time (the deadline), and cost (the budget). Changing one usually forces a change in another — adding scope without adding time or budget usually reduces quality, or requires cutting something else. A good project manager makes these trade-offs explicit instead of pretending all three can be fixed at once without consequence."
+        },
+        {
+          "heading": "Agile vs Waterfall",
+          "text": "Waterfall plans a project fully upfront and moves through stages once, in order: requirements, design, build, test, release. It works well when requirements are stable and well understood. Agile instead delivers work in short, repeated cycles (sprints), gathering feedback and adjusting the plan along the way — better suited to projects where requirements are likely to change or aren't fully clear at the start."
+        }
+      ],
+      "links": [
+        {
+          "label": "Project management triangle — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Project_management_triangle"
+        },
+        {
+          "label": "Agile software development — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Agile_software_development"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "A client asks to add new features without extending the deadline or the budget. What is the likely consequence?",
+        "options": [
+          "Nothing changes, it's always possible",
+          "Something must give — usually quality suffers or other features must be dropped",
+          "The team automatically works faster with no trade-off",
+          "The deadline extends itself"
+        ],
+        "answer": 1,
+        "explain": "Scope, time, and cost are connected. Increasing scope without adjusting time or cost usually forces a trade-off elsewhere — commonly a drop in quality or cutting other planned work.",
+        "theory": {
+          "points": [
+            "Scope, time, and cost are the three project constraints",
+            "Changing one usually affects at least one other",
+            "Making trade-offs explicit avoids silent quality loss"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "Which situation is Agile development better suited for, compared to Waterfall?",
+        "options": [
+          "A project with completely fixed, unchanging requirements",
+          "A project where requirements are likely to change as the team learns more",
+          "A project with no deadline at all",
+          "Agile is never better than Waterfall"
+        ],
+        "answer": 1,
+        "explain": "Agile delivers work in short cycles with regular feedback, making it easier to adapt when requirements change. Waterfall, planned fully upfront, struggles when requirements shift after the plan is fixed.",
+        "theory": {
+          "points": [
+            "Waterfall: plan fully upfront, move through stages once",
+            "Agile: short cycles, frequent feedback, adapt as you go",
+            "Neither approach is universally better — it depends on how stable requirements are"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Innovation and Entrepreneurship for IT Startups",
+    "competence": "Master",
+    "tags": [
+      "MVP",
+      "startup",
+      "business model"
+    ],
+    "reading": {
+      "competences": [
+        "Explain what an MVP is and why it's built first",
+        "Name the key blocks of a business model canvas",
+        "Understand the goal of early customer validation"
+      ],
+      "sections": [
+        {
+          "heading": "Minimum Viable Product",
+          "text": "An MVP (Minimum Viable Product) is the simplest version of a product that still lets you test your core idea with real users. The goal is not to build a small, incomplete product for its own sake — it's to learn as fast and cheaply as possible whether people actually want what you're building, before investing months into features nobody needs."
+        },
+        {
+          "heading": "Business model canvas",
+          "text": "A business model canvas is a one-page tool for planning a business, breaking it into blocks: value proposition (what problem you solve), customer segments (who you solve it for), revenue streams (how you make money), and key resources/partners (what you need to deliver). Filling it out forces you to think through the whole business, not just the product itself."
+        }
+      ],
+      "links": [
+        {
+          "label": "Minimum viable product — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Minimum_viable_product"
+        },
+        {
+          "label": "Business Model Canvas — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Business_Model_Canvas"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is the main purpose of building an MVP?",
+        "options": [
+          "To build the final polished product on the first try",
+          "To learn quickly and cheaply whether real users want the core idea",
+          "To make the product look impressive to investors only",
+          "To avoid ever talking to customers"
+        ],
+        "answer": 1,
+        "explain": "An MVP exists to test assumptions with real users as fast and cheaply as possible, so you learn whether to continue, pivot, or stop before investing heavily in a full product.",
+        "theory": {
+          "points": [
+            "MVP = smallest version that still tests the core value proposition",
+            "Goal: fast, cheap learning, not a finished product",
+            "Feedback from an MVP guides what to build next"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "In a business model canvas, what does the 'value proposition' block describe?",
+        "options": [
+          "The office address of the company",
+          "The problem you solve and the value you offer customers",
+          "The programming language used",
+          "The company's tax rate"
+        ],
+        "answer": 1,
+        "explain": "The value proposition block answers: what problem are we solving, and why would a customer choose us over an alternative? It's the core of the whole business model.",
+        "theory": {
+          "points": [
+            "Value proposition: what problem you solve, for whom",
+            "Customer segments: who your customers actually are",
+            "Revenue streams: how the business makes money"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Formal and Computational Intelligence Methods for Systems Research",
+    "competence": "Master",
+    "tags": [
+      "formal methods",
+      "simulation",
+      "modelling"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the benefit of formal verification",
+        "Understand when simulation is preferred over analytical modelling",
+        "Recognise computational intelligence methods (fuzzy, neural, evolutionary) at a research level"
+      ],
+      "sections": [
+        {
+          "heading": "Formal verification vs testing",
+          "text": "Testing checks a system on specific example inputs and can only show the presence of bugs, not their absence — you can never test every possible input. Formal verification instead proves mathematically that a property holds for all possible inputs, which is much stronger, but is usually more expensive and only practical for the parts of a system where being wrong would be very costly, like flight-control software."
+        },
+        {
+          "heading": "Simulation vs analytical models",
+          "text": "An analytical model gives an exact mathematical answer directly from a formula, but many real systems are too complex for such a formula to exist or be solvable. A simulation instead runs a computer model of the system many times, often with randomness, and studies the results statistically. Simulation is preferred when the system is too complex, non-linear, or unpredictable for a clean analytical solution."
+        }
+      ],
+      "links": [
+        {
+          "label": "Formal verification — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Formal_verification"
+        },
+        {
+          "label": "Computer simulation — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Computer_simulation"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "Why is formal verification considered stronger than testing?",
+        "options": [
+          "It is always faster to perform",
+          "It proves a property holds for all possible inputs, not just the tested cases",
+          "It requires no mathematical knowledge",
+          "It replaces the need for a specification"
+        ],
+        "answer": 1,
+        "explain": "Testing can only confirm behaviour on the specific inputs you tried. Formal verification mathematically proves a property is true for every possible input, giving much stronger guarantees — at a higher cost of effort.",
+        "theory": {
+          "points": [
+            "Testing: checks specific examples, can find bugs but not prove their absence",
+            "Formal verification: mathematically proves a property for all cases",
+            "Used where failure is very costly (safety-critical systems)"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "When is simulation usually preferred over an analytical (formula-based) model?",
+        "options": [
+          "When the system is simple enough to solve exactly with a formula",
+          "When the system is too complex or unpredictable for a clean mathematical solution",
+          "Simulation is never useful in research",
+          "Only when no computer is available"
+        ],
+        "answer": 1,
+        "explain": "Simulation runs a model repeatedly, often with randomness, to study behaviour statistically — a practical choice when the system is too complex, non-linear, or uncertain for an exact formula.",
+        "theory": {
+          "points": [
+            "Analytical model: exact formula-based answer",
+            "Simulation: repeated runs, statistical analysis of results",
+            "Complex, uncertain systems favour simulation"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Requirements and Business Analysis for Software Systems",
+    "competence": "Master",
+    "tags": [
+      "stakeholder analysis",
+      "traceability",
+      "prioritization"
+    ],
+    "reading": {
+      "competences": [
+        "Explain why requirements traceability matters",
+        "Describe a technique for prioritizing requirements",
+        "Understand the purpose of stakeholder analysis"
+      ],
+      "sections": [
+        {
+          "heading": "Traceability: connecting requirements to the system",
+          "text": "Requirements traceability means keeping a clear link between each requirement, the design decisions that address it, the code that implements it, and the tests that verify it. Without traceability, when a requirement changes, nobody can quickly find everything affected — leading to missed updates and hidden bugs. Traceability makes changes safer and audits (like regulatory compliance checks) much easier."
+        },
+        {
+          "heading": "Prioritizing requirements: MoSCoW",
+          "text": "Not all requirements are equally important, and time is always limited. MoSCoW is one common prioritization technique that sorts requirements into Must have (essential), Should have (important but not vital), Could have (nice to have), and Won't have this time (explicitly deferred). This forces stakeholders to agree openly on trade-offs instead of silently disagreeing about what 'important' means."
+        }
+      ],
+      "links": [
+        {
+          "label": "Requirements traceability — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Requirements_traceability"
+        },
+        {
+          "label": "MoSCoW method — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/MoSCoW_method"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "Why does requirements traceability matter?",
+        "options": [
+          "It makes the requirements document look longer",
+          "It lets you quickly find everything affected when a requirement changes",
+          "It is only useful for marketing purposes",
+          "It replaces the need for testing"
+        ],
+        "answer": 1,
+        "explain": "Traceability links a requirement to its design, code, and tests. When the requirement changes, you can find and update everything connected to it instead of missing something and introducing hidden bugs.",
+        "theory": {
+          "points": [
+            "Traceability links requirement → design → code → test",
+            "Missing traceability makes change impact hard to assess",
+            "Important for audits and regulated industries"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "In the MoSCoW prioritization technique, what does 'Must have' mean?",
+        "options": [
+          "A feature that is nice but optional",
+          "An essential requirement, without which the project fails",
+          "A requirement explicitly excluded from this release",
+          "A requirement no one has discussed yet"
+        ],
+        "answer": 1,
+        "explain": "'Must have' marks requirements that are essential — the project is considered unsuccessful without them. 'Should have', 'Could have', and 'Won't have this time' represent decreasing priority.",
+        "theory": {
+          "points": [
+            "Must have: essential, non-negotiable",
+            "Should have: important, but project can succeed without it",
+            "Could have / Won't have: lower priority, explicitly deferred"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Advanced Software and Intelligent Systems Architecture",
+    "competence": "Master",
+    "tags": [
+      "quality attributes",
+      "ADR",
+      "scalability"
+    ],
+    "reading": {
+      "competences": [
+        "Define architecture quality attributes like scalability and maintainability",
+        "Explain the purpose of an Architecture Decision Record (ADR)",
+        "Understand that architecture decisions are trade-offs, not universal 'best' answers"
+      ],
+      "sections": [
+        {
+          "heading": "Quality attributes shape architecture",
+          "text": "Architecture decisions are driven by quality attributes — non-functional needs like scalability (can it handle growth?), maintainability (can it be changed safely later?), and performance (is it fast enough?). Different systems prioritise these differently: a banking system prioritises security and reliability, while a prototype app might prioritise speed of development instead. There is no universally 'correct' architecture — only one that fits the priorities of a specific system."
+        },
+        {
+          "heading": "Recording why, not just what",
+          "text": "An Architecture Decision Record (ADR) is a short document that captures one important architecture decision: what was decided, what alternatives were considered, and why this option was chosen over the others. Months later, when someone asks 'why did we choose this database?', an ADR gives the answer instead of relying on memory or guesswork, and helps avoid repeating debates that were already settled."
+        }
+      ],
+      "links": [
+        {
+          "label": "Software quality — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Software_quality"
+        },
+        {
+          "label": "Architectural decision — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Architectural_pattern"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "Why might two well-designed systems have very different architectures?",
+        "options": [
+          "One of them must be badly designed",
+          "Different systems prioritise different quality attributes based on their needs",
+          "Architecture is always identical for every system",
+          "Only the programming language matters"
+        ],
+        "answer": 1,
+        "explain": "A system optimised for security and reliability (like banking software) looks very different from one optimised for fast iteration (like an early-stage prototype), because their priorities among quality attributes differ.",
+        "theory": {
+          "points": [
+            "Quality attributes: scalability, maintainability, performance, security, etc.",
+            "Priorities differ by system context and goals",
+            "There is no single 'best' architecture — only trade-offs suited to a purpose"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "What is the main purpose of an Architecture Decision Record (ADR)?",
+        "options": [
+          "To record what was decided, the alternatives considered, and why the choice was made",
+          "To replace the need for code comments entirely",
+          "To describe the company's holiday policy",
+          "To store user passwords"
+        ],
+        "answer": 0,
+        "explain": "An ADR preserves the reasoning behind an important architectural choice, so future team members understand not just what was built, but why — avoiding wasted time re-debating settled decisions.",
+        "theory": {
+          "points": [
+            "ADR captures decision + alternatives + reasoning",
+            "Prevents 'why did we do this?' confusion later",
+            "Usually short — one decision per document"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Advanced Project Management in Software Engineering",
+    "competence": "Master",
+    "tags": [
+      "risk management",
+      "critical path",
+      "resource planning"
+    ],
+    "reading": {
+      "competences": [
+        "Describe the first step in risk management",
+        "Explain what the critical path of a project represents",
+        "Understand why resource allocation affects the schedule"
+      ],
+      "sections": [
+        {
+          "heading": "Managing risk before it happens",
+          "text": "Risk management starts with identification — listing what could go wrong (a key developer leaving, a vendor delay, an unclear requirement). Only after risks are identified can you assess how likely and how damaging each one is, and decide how to respond: avoid it, reduce it, transfer it (like insurance), or accept it. Skipping identification means you can only react to problems, never prepare for them."
+        },
+        {
+          "heading": "The critical path",
+          "text": "In a project made of many tasks with dependencies, the critical path is the longest sequence of dependent tasks from start to finish — it determines the minimum possible project duration. Delaying any task on the critical path delays the whole project; delaying a task NOT on the critical path (if there's spare time, called slack) might not affect the deadline at all. Knowing the critical path tells a manager exactly where delays are dangerous."
+        }
+      ],
+      "links": [
+        {
+          "label": "Risk management — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Risk_management"
+        },
+        {
+          "label": "Critical path method — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Critical_path_method"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is the first step in a typical risk management process?",
+        "options": [
+          "Immediately buy insurance for everything",
+          "Identify what could go wrong",
+          "Ignore risks until they happen",
+          "Fire the project team"
+        ],
+        "answer": 1,
+        "explain": "You cannot assess or respond to a risk you haven't identified. Risk management always starts by systematically listing potential risks, before assessing their likelihood and impact.",
+        "theory": {
+          "points": [
+            "Step 1: Identify risks",
+            "Step 2: Assess likelihood and impact",
+            "Step 3: Decide a response (avoid, reduce, transfer, accept)"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "A task is NOT on the critical path and has 3 days of slack. What happens if it's delayed by 2 days?",
+        "options": [
+          "The whole project is automatically delayed by 2 days",
+          "The project deadline is likely unaffected, since the task has slack",
+          "The task must be cancelled",
+          "The critical path changes to include this task automatically"
+        ],
+        "answer": 1,
+        "explain": "Slack means a task can be delayed by that amount without affecting the project's overall deadline. A 2-day delay on a task with 3 days of slack still leaves 1 day of slack — the deadline is unaffected.",
+        "theory": {
+          "points": [
+            "Critical path = longest chain of dependent tasks, determines minimum project duration",
+            "Delays on the critical path delay the whole project",
+            "Slack = how much a non-critical task can slip without affecting the deadline"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Software and Intelligent Systems Lifecycle Methodology",
+    "competence": "Master",
+    "tags": [
+      "waterfall",
+      "spiral",
+      "agile",
+      "methodology selection"
+    ],
+    "reading": {
+      "competences": [
+        "Explain what the spiral model emphasises",
+        "Identify when Waterfall is still an appropriate choice",
+        "Compare lifecycle methodologies by risk and flexibility"
+      ],
+      "sections": [
+        {
+          "heading": "The spiral model: risk-driven iteration",
+          "text": "The spiral model combines iterative development with a strong focus on risk analysis: each cycle (loop of the spiral) plans, identifies and analyses risks, builds a piece of the system, and gets it reviewed before starting the next cycle. It's especially suited to large, high-risk projects, where discovering a fundamental problem early — through repeated risk analysis — is far cheaper than discovering it after full development."
+        },
+        {
+          "heading": "When Waterfall still makes sense",
+          "text": "Despite being less flexible than Agile, Waterfall remains appropriate when requirements are genuinely stable and well understood, when regulatory or contractual reasons require a full upfront plan, or for projects with a fixed, well-defined scope where an iterative approach would add overhead without benefit — for example, replacing a legacy system with an already fully specified equivalent."
+        }
+      ],
+      "links": [
+        {
+          "label": "Spiral model — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Spiral_model"
+        },
+        {
+          "label": "Waterfall model — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Waterfall_model"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What does the spiral model emphasise more than a simple iterative model?",
+        "options": [
+          "Ignoring risks to move faster",
+          "Repeated, explicit risk analysis at each cycle",
+          "Never allowing any changes after the first cycle",
+          "Skipping planning entirely"
+        ],
+        "answer": 1,
+        "explain": "The spiral model's defining feature is that each cycle includes deliberate risk analysis before building further — making it well suited to large or uncertain projects where catching a fundamental problem early is critical.",
+        "theory": {
+          "points": [
+            "Each loop: plan → analyse risk → build → review",
+            "Well suited to large, high-risk, or poorly understood projects",
+            "More overhead than simple iterative or Agile approaches"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "In which situation is the Waterfall model still a reasonable choice?",
+        "options": [
+          "When requirements are expected to change constantly",
+          "When requirements are stable, well understood, and a regulatory process requires a full upfront plan",
+          "Waterfall is never a reasonable choice anymore",
+          "Only for very small hobby projects"
+        ],
+        "answer": 1,
+        "explain": "Waterfall works well when the scope is genuinely fixed and understood in advance — for example, projects bound by regulatory documentation requirements, where a full upfront plan is expected and requirements are unlikely to shift.",
+        "theory": {
+          "points": [
+            "Waterfall fits stable, well-understood requirements",
+            "Agile/spiral fit uncertain or evolving requirements",
+            "Methodology choice should match the nature of the project, not fashion"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Quality Management for Software and Intelligent Systems",
+    "competence": "Master",
+    "tags": [
+      "ISO 25010",
+      "metrics",
+      "quality standards"
+    ],
+    "reading": {
+      "competences": [
+        "Name what a quality standard like ISO/IEC 25010 covers",
+        "Give an example of a software quality metric",
+        "Understand why quality is measured, not just assumed"
+      ],
+      "sections": [
+        {
+          "heading": "Standardising what 'quality' means",
+          "text": "'Quality' is vague unless it's broken down into concrete characteristics. ISO/IEC 25010 defines a standard set of software quality characteristics, including functional suitability, performance efficiency, reliability, security, maintainability, and portability. Using a shared standard lets teams communicate precisely about which kind of quality they mean, instead of arguing past each other with a single fuzzy word."
+        },
+        {
+          "heading": "Measuring quality with metrics",
+          "text": "A quality metric turns an abstract characteristic into a measurable number. Defect density (number of bugs found per thousand lines of code) is a common reliability metric. Cyclomatic complexity (roughly, how many independent paths through a function exist) is a common maintainability metric — higher complexity usually means the code is harder to understand and test. Metrics let teams track quality over time and compare objectively, instead of relying only on opinions."
+        }
+      ],
+      "links": [
+        {
+          "label": "ISO/IEC 25010 — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/ISO/IEC_25010"
+        },
+        {
+          "label": "Software metric — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Software_metric"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What does a standard like ISO/IEC 25010 mainly provide?",
+        "options": [
+          "A single programming language for all software",
+          "A shared, defined set of software quality characteristics",
+          "A list of banned software libraries",
+          "A pricing model for software"
+        ],
+        "answer": 1,
+        "explain": "ISO/IEC 25010 breaks the vague word 'quality' into specific, agreed characteristics like reliability, security, and maintainability, so teams can discuss and evaluate quality precisely rather than subjectively.",
+        "theory": {
+          "points": [
+            "Quality characteristics include: functionality, performance, reliability, security, maintainability, portability",
+            "A shared standard prevents miscommunication about 'quality'",
+            "Each characteristic can be assessed with specific metrics"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "What does defect density measure?",
+        "options": [
+          "How fast the software runs",
+          "The number of bugs found per amount of code (e.g. per 1,000 lines)",
+          "The number of developers on the team",
+          "How many users the software has"
+        ],
+        "answer": 1,
+        "explain": "Defect density is a reliability metric that normalises bug counts by code size, letting teams compare quality across modules or releases of different sizes fairly.",
+        "theory": {
+          "points": [
+            "Defect density = defects found / size of code (often per KLOC)",
+            "Cyclomatic complexity measures how many independent paths a function has",
+            "Metrics enable objective tracking of quality over time"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Intelligent Decision Support Systems",
+    "competence": "Master",
+    "tags": [
+      "DSS",
+      "multi-criteria decisions",
+      "WSM"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the main purpose of a Decision Support System",
+        "Describe the basic idea of the Weighted Sum Model (WSM)",
+        "Understand why multi-criteria decisions need structured methods"
+      ],
+      "sections": [
+        {
+          "heading": "What a Decision Support System does",
+          "text": "A Decision Support System (DSS) does not make decisions on its own — it helps a human decision-maker by organising data, running models, and presenting options clearly, especially when a decision involves many factors that are hard to weigh mentally at once. A good DSS makes the trade-offs behind a decision visible, rather than hiding them inside a single opaque recommendation."
+        },
+        {
+          "heading": "Weighted Sum Model — combining several criteria",
+          "text": "When choosing between options that differ on several criteria (cost, quality, delivery time), the Weighted Sum Model gives each criterion a weight reflecting its importance, scores each option on each criterion, multiplies score by weight, and adds these up to get one overall score per option. This turns a complicated, multi-dimensional comparison into a single ranked list, while keeping the reasoning behind it fully transparent."
+        }
+      ],
+      "links": [
+        {
+          "label": "Decision support system — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Decision_support_system"
+        },
+        {
+          "label": "Weighted sum model — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Weighted_sum_model"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is the main role of a Decision Support System?",
+        "options": [
+          "To replace the human decision-maker entirely",
+          "To organise data and models to help a human make a better-informed decision",
+          "To only store historical data with no analysis",
+          "To automatically execute every decision without review"
+        ],
+        "answer": 1,
+        "explain": "A DSS supports, rather than replaces, human judgment. It organises relevant data and models so the decision-maker can see options and trade-offs clearly, especially when many factors are involved.",
+        "theory": {
+          "points": [
+            "DSS = tool that supports, not replaces, human decisions",
+            "Especially useful for decisions with many competing factors",
+            "Makes trade-offs visible rather than hidden"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "In the Weighted Sum Model, what happens to each option's scores on different criteria?",
+        "options": [
+          "They are ignored except for the highest one",
+          "Each score is multiplied by the criterion's weight, then summed to get one overall score",
+          "Only the cheapest option is automatically chosen",
+          "Scores are averaged without weights"
+        ],
+        "answer": 1,
+        "explain": "WSM combines multiple criteria into a single comparable number by weighting each criterion by its importance, multiplying by the option's score on that criterion, and summing across all criteria.",
+        "theory": {
+          "points": [
+            "Each criterion gets a weight reflecting importance",
+            "Overall score = sum of (weight × score) for each criterion",
+            "Options can then be ranked by their overall score"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Software and Technologies for Intelligent Systems",
+    "competence": "Master",
+    "tags": [
+      "ontology",
+      "knowledge representation",
+      "tools"
+    ],
+    "reading": {
+      "competences": [
+        "Explain what an ontology represents",
+        "Describe the purpose of a knowledge-modelling tool",
+        "Understand why representing knowledge formally helps intelligent systems"
+      ],
+      "sections": [
+        {
+          "heading": "Ontologies: modelling what things mean",
+          "text": "An ontology is a formal description of the concepts in a domain and the relationships between them — for example, in medicine, an ontology might define that 'flu' is a type of 'disease', which 'has symptom' 'fever'. Representing knowledge this way lets software reason about meaning, not just match text — for example, recognising that a search for 'illness' should also return results about 'flu', because the ontology defines that relationship."
+        },
+        {
+          "heading": "Tools for building intelligent systems",
+          "text": "Specialised tools exist to build and manage knowledge-based systems without writing everything from scratch. Tools like Protégé let researchers build and edit ontologies visually, and rule-engine tools let developers define and test inference rules. Using these tools speeds up development and reduces errors compared to writing knowledge representation code by hand."
+        }
+      ],
+      "links": [
+        {
+          "label": "Ontology (information science) — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ontology_(information_science)"
+        },
+        {
+          "label": "Protégé (software) — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Prot%C3%A9g%C3%A9_(software)"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What does an ontology represent in an intelligent system?",
+        "options": [
+          "Only the visual design of an application",
+          "The concepts of a domain and the relationships between them",
+          "A list of random test data",
+          "The server's network configuration"
+        ],
+        "answer": 1,
+        "explain": "An ontology formally defines concepts and how they relate ('flu is a type of disease', 'flu has symptom fever'), letting software reason about meaning rather than just matching keywords.",
+        "theory": {
+          "points": [
+            "Ontology = concepts + relationships in a domain",
+            "Enables reasoning about meaning, not just text matching",
+            "Widely used in medical, legal, and scientific knowledge systems"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "What is the benefit of using a tool like Protégé to build an ontology?",
+        "options": [
+          "It removes the need to think about the domain at all",
+          "It lets researchers build and edit ontologies visually, speeding up development",
+          "It only works for spreadsheets",
+          "It replaces the need for any knowledge modelling"
+        ],
+        "answer": 1,
+        "explain": "Specialised tools provide a visual, structured way to define concepts and relationships, reducing errors and effort compared to hand-writing knowledge representation code.",
+        "theory": {
+          "points": [
+            "Protégé: visual ontology-building tool",
+            "Rule engines: define and test inference rules",
+            "Tools reduce manual effort and errors in knowledge modelling"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Mathematics for Scientific Research",
+    "competence": "Master",
+    "tags": [
+      "hypothesis testing",
+      "p-value",
+      "statistics"
+    ],
+    "reading": {
+      "competences": [
+        "Explain what a null hypothesis represents",
+        "Interpret a p-value correctly",
+        "Understand why statistical significance is not the same as practical importance"
+      ],
+      "sections": [
+        {
+          "heading": "The null hypothesis",
+          "text": "In hypothesis testing, the null hypothesis is a default statement of 'no effect' or 'no difference' — for example, 'this new algorithm is no faster than the old one'. The researcher collects data and checks whether it's unlikely enough under this default assumption to reject it in favour of the alternative (the new algorithm IS faster). This structure protects against seeing a pattern in data that's really just random chance."
+        },
+        {
+          "heading": "What a p-value actually tells you",
+          "text": "The p-value is the probability of seeing data at least as extreme as what you observed, IF the null hypothesis were true. A small p-value (commonly below 0.05) suggests the observed result would be unlikely under 'no effect', giving evidence against the null hypothesis. A p-value does NOT tell you the probability that your hypothesis is true, and a statistically significant result is not automatically a practically important one — a tiny, meaningless difference can still be 'statistically significant' with enough data."
+        }
+      ],
+      "links": [
+        {
+          "label": "Statistical hypothesis testing — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Statistical_hypothesis_testing"
+        },
+        {
+          "label": "P-value — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/P-value"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What does the null hypothesis typically represent?",
+        "options": [
+          "The result the researcher hopes to prove",
+          "A default assumption of no effect or no difference",
+          "A guaranteed true statement",
+          "The final conclusion of the study"
+        ],
+        "answer": 1,
+        "explain": "The null hypothesis is the cautious default ('no difference', 'no effect'). The researcher looks for enough evidence in the data to reject this default in favour of an alternative hypothesis.",
+        "theory": {
+          "points": [
+            "Null hypothesis: default 'no effect' assumption",
+            "Alternative hypothesis: what the researcher suspects instead",
+            "Data must provide enough evidence to reject the null hypothesis"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "A study reports p = 0.03. What is the correct interpretation?",
+        "options": [
+          "There is a 97% chance the hypothesis is true",
+          "If the null hypothesis were true, data this extreme would occur about 3% of the time",
+          "The effect is definitely large and important",
+          "The study is automatically wrong"
+        ],
+        "answer": 1,
+        "explain": "A p-value is a conditional probability: assuming the null hypothesis is true, it's the chance of seeing data this extreme or more. It says nothing directly about the probability the hypothesis itself is true, and nothing about practical importance.",
+        "theory": {
+          "points": [
+            "p-value ≠ probability the hypothesis is true",
+            "Small p-value = data unlikely under 'no effect'",
+            "Statistical significance ≠ practical importance"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Big Data Analysis Methods",
+    "competence": "Master",
+    "tags": [
+      "big data",
+      "distributed processing",
+      "3 Vs"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the '3 Vs' of Big Data",
+        "Understand why distributed processing frameworks are needed",
+        "Recognise when a dataset genuinely requires 'Big Data' tools"
+      ],
+      "sections": [
+        {
+          "heading": "The 3 Vs of Big Data",
+          "text": "Big Data is often described using three characteristics: Volume (very large amount of data), Velocity (data arriving fast, sometimes continuously), and Variety (many different data formats — text, images, logs, sensor readings). A dataset that is simply large but fits comfortably on one computer and doesn't need to be processed constantly may not really need 'Big Data' tools at all — the term describes a specific set of challenges, not just 'a lot of data'."
+        },
+        {
+          "heading": "Why distributed processing is needed",
+          "text": "When data is too large to fit in one machine's memory, or arrives too fast to process on one machine, frameworks like Hadoop and Spark split the work across many machines, each processing a portion of the data in parallel, then combine the results. This lets organisations process datasets far larger than any single computer could handle, but it introduces coordination challenges — like making sure partial failures don't corrupt the final result."
+        }
+      ],
+      "links": [
+        {
+          "label": "Big data — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Big_data"
+        },
+        {
+          "label": "Apache Spark — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Apache_Spark"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What do the '3 Vs' of Big Data stand for?",
+        "options": [
+          "Value, Version, Vendor",
+          "Volume, Velocity, Variety",
+          "Visual, Verbal, Verified",
+          "Virtual, Vertical, Vector"
+        ],
+        "answer": 1,
+        "explain": "Volume (amount), Velocity (speed of arrival), and Variety (different formats) are the classic three characteristics used to describe what makes data 'Big Data' rather than just 'a lot of rows in a spreadsheet'.",
+        "theory": {
+          "points": [
+            "Volume: how much data",
+            "Velocity: how fast it arrives / must be processed",
+            "Variety: how many different formats or sources"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "Why do frameworks like Hadoop and Spark split work across many machines?",
+        "options": [
+          "Because a single machine can't hold or process the data fast enough alone",
+          "To make the code harder to write, for fun",
+          "Because a single machine is always cheaper",
+          "It's purely a marketing choice with no technical reason"
+        ],
+        "answer": 0,
+        "explain": "When data exceeds one machine's memory or processing speed, splitting the work across many machines (running in parallel) is the practical way to process it in reasonable time.",
+        "theory": {
+          "points": [
+            "Distributed processing splits data and work across many machines",
+            "Enables handling datasets larger than any single machine",
+            "Adds coordination challenges (failures, combining partial results)"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Fundamentals of Research Methodology",
+    "competence": "Master",
+    "tags": [
+      "research question",
+      "citations",
+      "methodology"
+    ],
+    "reading": {
+      "competences": [
+        "Describe a trait of a good research question",
+        "Explain why citing sources properly matters",
+        "Understand the general structure of a research paper"
+      ],
+      "sections": [
+        {
+          "heading": "What makes a research question good",
+          "text": "A good research question is specific, answerable with evidence, and not already obviously settled. 'Does adding more RAM always make software faster?' is too broad and vague. 'Does increasing available RAM from 8GB to 16GB reduce response time for this specific web application under moderate load?' is specific enough to design a real experiment around, and gives a clear way to know when you have an answer."
+        },
+        {
+          "heading": "Why citations matter",
+          "text": "Citing sources gives credit for ideas that are not your own, lets readers verify your claims by checking the original source, and shows that your work builds on — rather than ignores — existing research. Failing to cite properly, even by accident, can be seen as academic misconduct, and undermines the trust readers place in your work."
+        }
+      ],
+      "links": [
+        {
+          "label": "Research question — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Research_question"
+        },
+        {
+          "label": "Citation — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Citation"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "Which trait makes a research question good?",
+        "options": [
+          "It is broad enough to mean almost anything",
+          "It is specific and answerable through evidence",
+          "It already has an obvious, universally known answer",
+          "It cannot be tested at all"
+        ],
+        "answer": 1,
+        "explain": "A specific, answerable question tells you exactly what to measure and how you'll know if you've found an answer. Vague or already-settled questions don't lead to meaningful research.",
+        "theory": {
+          "points": [
+            "Specific questions guide a clear method",
+            "Answerable means evidence can actually resolve it",
+            "Avoid questions that are too broad or already well established"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "Why is proper citation important in research writing?",
+        "options": [
+          "It has no real importance",
+          "It gives credit for others' ideas and lets readers verify claims",
+          "It is only required for very long papers",
+          "It replaces the need for your own analysis"
+        ],
+        "answer": 1,
+        "explain": "Citations acknowledge where ideas or data came from, allow readers to check the original source, and show how your work relates to and builds on existing research — skipping this can be considered academic misconduct.",
+        "theory": {
+          "points": [
+            "Citations credit original authors",
+            "They let readers verify and follow up on claims",
+            "Missing citations can be treated as plagiarism, even if unintentional"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Current Research Directions in Software Engineering",
+    "competence": "Master",
+    "tags": [
+      "trends",
+      "AI-assisted engineering",
+      "low-code"
+    ],
+    "reading": {
+      "competences": [
+        "Give an example of an AI-assisted software engineering trend",
+        "Name a reliable way to track current research trends",
+        "Understand why staying current matters in a fast-moving field"
+      ],
+      "sections": [
+        {
+          "heading": "AI is changing how software gets built",
+          "text": "AI-assisted software engineering is a fast-growing area: tools now help generate code, suggest fixes for bugs, and even help design test cases, based on patterns learned from large amounts of existing code. This doesn't remove the need for engineers to understand what they're building — it changes the kind of work engineers spend their time on, shifting more attention toward reviewing, verifying, and directing AI-generated work rather than typing every line by hand."
+        },
+        {
+          "heading": "Tracking trends reliably",
+          "text": "The most reliable way to follow research trends is through peer-reviewed journals and conferences in your field, where new ideas are checked by other experts before publication. Following well-known conferences (in software engineering: ICSE, FSE) and staying alert to reproducible, well-cited papers is much more reliable than following social media hype, which often overstates early or unverified results."
+        }
+      ],
+      "links": [
+        {
+          "label": "AI-assisted software development — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_in_software_development"
+        },
+        {
+          "label": "Peer review — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Peer_review"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "How is AI changing the day-to-day work of software engineers?",
+        "options": [
+          "It has completely removed the need for engineers",
+          "It shifts more time toward reviewing and directing AI-assisted work, alongside writing code",
+          "It has no effect on software engineering",
+          "It only affects graphic design"
+        ],
+        "answer": 1,
+        "explain": "AI tools help with code generation, bug fixing, and testing, but engineers still need to understand, review, and verify what's produced — the balance of work shifts rather than disappearing.",
+        "theory": {
+          "points": [
+            "AI tools assist with code, bug fixing, and test generation",
+            "Human review and verification remain essential",
+            "The skill mix engineers need is evolving, not vanishing"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "What is a more reliable way to track current research trends than following social media hype?",
+        "options": [
+          "Peer-reviewed journals and established conferences in the field",
+          "Random unverified blog posts",
+          "Guessing based on personal opinion",
+          "Ignoring new research entirely"
+        ],
+        "answer": 0,
+        "explain": "Peer-reviewed venues involve expert review before publication, making them far more reliable than informal or unverified sources, which often exaggerate early or unproven results.",
+        "theory": {
+          "points": [
+            "Peer review adds a layer of expert scrutiny before publication",
+            "Established conferences (e.g. ICSE, FSE) are trusted venues in software engineering",
+            "Social media can spread unverified or exaggerated claims quickly"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Python for Data Science and Artificial Intelligence",
+    "competence": "Elective",
+    "tags": [
+      "Python",
+      "Pandas",
+      "TensorFlow"
+    ],
+    "reading": {
+      "competences": [
+        "Explain what a Pandas DataFrame is used for",
+        "Understand why data is split into training and test sets",
+        "Recognise Python's role across data analysis, text, vision, and chatbot tasks"
+      ],
+      "sections": [
+        {
+          "heading": "Python's data toolkit",
+          "text": "Python became the leading language for data work largely because of a few key libraries: NumPy handles fast numeric arrays, Pandas organises data into labelled tables (DataFrames) similar to spreadsheets, and Matplotlib draws charts. Together they let you load messy real-world data, clean it, and explore it with just a few lines of code, instead of writing everything from scratch."
+        },
+        {
+          "heading": "From data to a trained model",
+          "text": "Building a machine-learning model with libraries like Scikit-learn, TensorFlow, or Keras usually follows the same pattern: split your data into a training set (used to teach the model) and a test set (used to check how well it performs on data it has never seen). This same core workflow extends to more specialised tasks — analysing text (Text Mining), recognising images (computer vision), and building chatbots — all built on the same foundation of Python plus data."
+        }
+      ],
+      "links": [
+        {
+          "label": "pandas documentation",
+          "url": "https://pandas.pydata.org/docs/"
+        },
+        {
+          "label": "Scikit-learn — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Scikit-learn"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is a Pandas DataFrame mainly used for?",
+        "options": [
+          "Drawing 3D games",
+          "Organising and analysing tabular data, like a spreadsheet in code",
+          "Compiling C++ code",
+          "Sending emails"
+        ],
+        "answer": 1,
+        "explain": "A DataFrame is Pandas' core structure: a labelled table of rows and columns, which makes loading, filtering, and analysing real-world data much easier than working with plain lists.",
+        "theory": {
+          "points": [
+            "DataFrame = table with labelled rows and columns",
+            "NumPy handles fast numeric array operations underneath",
+            "Matplotlib is commonly used to visualise the data afterward"
+          ],
+          "code": "<span class=\"kw\">import</span> pandas <span class=\"kw\">as</span> pd\ndf = pd.<span class=\"fn\">read_csv</span>(<span class=\"st\">\"data.csv\"</span>)\nprint(df.head())"
+        }
+      },
+      {
+        "q": "Why do you split data into a training set and a test set before building a model?",
+        "options": [
+          "To make the file smaller",
+          "To check how well the model performs on data it has never seen before",
+          "It is not necessary, it's just a tradition",
+          "To make training faster only"
+        ],
+        "answer": 1,
+        "explain": "If you test a model only on data it was trained on, it can look artificially accurate because it may have simply memorised the answers. Testing on unseen data gives an honest estimate of how the model will perform in the real world.",
+        "theory": {
+          "points": [
+            "Training set: used to teach the model",
+            "Test set: used to honestly evaluate the model afterward",
+            "A model that does well only on training data is called 'overfit'"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Startup and Business Development for IT",
+    "competence": "Elective",
+    "tags": [
+      "startup",
+      "marketing",
+      "no-code"
+    ],
+    "reading": {
+      "competences": [
+        "Explain a method for validating a startup idea",
+        "Describe the benefit of low-code/no-code prototyping",
+        "Understand the basics of business analytics for a young company"
+      ],
+      "sections": [
+        {
+          "heading": "Validating an idea before building it",
+          "text": "Before writing production code, a smart founder tests whether an idea solves a real problem people will pay for. Customer interviews — talking directly to potential users about their current problems and habits — are one of the cheapest and fastest ways to validate or kill an idea, long before spending months building something nobody wants."
+        },
+        {
+          "heading": "Prototyping without full development",
+          "text": "Low-code and no-code tools let you build a working prototype by connecting pre-built visual blocks instead of writing all the code by hand. This is much faster for testing an idea early, though it usually trades away flexibility — as a product grows and needs custom features, teams often move from no-code tools to traditional development."
+        }
+      ],
+      "links": [
+        {
+          "label": "Customer development — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Customer_development"
+        },
+        {
+          "label": "Low-code development platform — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Low-code_development_platform"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is a cheap, fast way to validate whether a startup idea solves a real problem?",
+        "options": [
+          "Build the full product first, then ask users",
+          "Talk directly to potential customers about their current problems and habits",
+          "Guess based on personal opinion only",
+          "Wait for competitors to prove it first"
+        ],
+        "answer": 1,
+        "explain": "Customer interviews reveal whether a problem is real and painful enough that people would actually change behaviour or pay for a solution — without the cost of building anything yet.",
+        "theory": {
+          "points": [
+            "Idea validation happens before heavy investment, not after",
+            "Customer interviews are cheap and fast compared to building a product",
+            "The goal is to learn, even if the answer is 'this idea doesn't work'"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "What is a key benefit of low-code/no-code tools for an early-stage startup?",
+        "options": [
+          "They guarantee the final product will need no further changes",
+          "They let you build and test a working prototype faster, without writing all the code by hand",
+          "They are always cheaper than traditional development at every stage",
+          "They remove the need to think about the business model"
+        ],
+        "answer": 1,
+        "explain": "No-code tools speed up early testing by letting you assemble a working prototype from visual blocks. As the product matures and needs custom functionality, teams often transition to traditional coding.",
+        "theory": {
+          "points": [
+            "Low-code/no-code trades some flexibility for speed",
+            "Good for early validation, less suited to complex, custom products",
+            "Many startups migrate to custom code as they scale"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Databases, Data Warehouses and Web Development",
+    "competence": "Elective",
+    "tags": [
+      "OLTP",
+      "OLAP",
+      "fullstack"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the difference between OLTP and OLAP databases",
+        "Identify the three layers of a fullstack web application",
+        "Understand why a data warehouse is separate from a regular operational database"
+      ],
+      "sections": [
+        {
+          "heading": "OLTP vs OLAP",
+          "text": "An OLTP (Online Transaction Processing) database is optimised for many small, fast operations — like recording one order at a time in a shop. An OLAP (Online Analytical Processing) database, often called a data warehouse, is optimised for large, complex queries that summarise huge amounts of historical data — like 'total sales by region for the last 3 years'. Using the operational OLTP database for heavy analytics would slow down the live system, which is why data is usually copied into a separate OLAP warehouse for reporting."
+        },
+        {
+          "heading": "Fullstack: frontend, backend, database",
+          "text": "A fullstack web application has three connected layers: the frontend (what the user sees and interacts with in the browser), the backend (server logic that processes requests and enforces rules), and the database (where data is stored persistently). A fullstack developer works across all three layers, understanding how a user's click travels from the browser, through the server, to the database, and back."
+        }
+      ],
+      "links": [
+        {
+          "label": "Online transaction processing — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Online_transaction_processing"
+        },
+        {
+          "label": "Data warehouse — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Data_warehouse"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "Why is a separate data warehouse (OLAP) typically used instead of running heavy reports directly on the live operational (OLTP) database?",
+        "options": [
+          "Because OLTP databases cannot store numbers",
+          "Because heavy analytical queries would slow down the live system handling daily transactions",
+          "There is no real reason, it's just tradition",
+          "Because data warehouses are always free"
+        ],
+        "answer": 1,
+        "explain": "OLTP databases are tuned for fast, small, frequent operations. Running large analytical queries against them directly competes for the same resources and can slow down or lock the live system — so historical data is copied into a separate warehouse built for that purpose.",
+        "theory": {
+          "points": [
+            "OLTP: many small, fast transactions (day-to-day operations)",
+            "OLAP/warehouse: large analytical queries over historical data",
+            "Keeping them separate protects live system performance"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "In a fullstack web application, which layer stores data persistently?",
+        "options": [
+          "The frontend",
+          "The backend logic only",
+          "The database",
+          "The web browser cache only"
+        ],
+        "answer": 2,
+        "explain": "The database layer is responsible for persistently storing data. The frontend displays it, and the backend processes requests and applies business rules before reading or writing to the database.",
+        "theory": {
+          "points": [
+            "Frontend: what the user sees and interacts with",
+            "Backend: server-side logic and rules",
+            "Database: persistent data storage"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "name": "IT Team Leadership and Project Practicum",
+    "competence": "Elective",
+    "tags": [
+      "leadership",
+      "Scrum roles",
+      "teamwork"
+    ],
+    "reading": {
+      "competences": [
+        "Describe a leadership style example (servant leadership)",
+        "Explain the role of a Scrum Master",
+        "Understand why team dynamics affect project outcomes"
+      ],
+      "sections": [
+        {
+          "heading": "Servant leadership in IT teams",
+          "text": "Servant leadership flips the usual hierarchy: instead of directing every action, the leader focuses on removing obstacles and supporting the team so they can do their best work. In software teams, this often looks like a lead developer clearing blockers, protecting the team's focus time, and making decisions that serve the team's ability to deliver, rather than simply issuing top-down orders."
+        },
+        {
+          "heading": "Roles in a real project team",
+          "text": "In a Scrum-based project, a Scrum Master's role is to facilitate the process — running short daily meetings, removing obstacles, and protecting the team from disruptions — rather than assigning tasks directly. This is different from a traditional project manager role. Working in a real practicum project makes these roles concrete: you experience how communication gaps, unclear ownership, or missing facilitation can slow a team down even when everyone is technically skilled."
+        }
+      ],
+      "links": [
+        {
+          "label": "Servant leadership — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Servant_leadership"
+        },
+        {
+          "label": "Scrum (software development) — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Scrum_(software_development)"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is the core idea of servant leadership?",
+        "options": [
+          "The leader gives orders and expects obedience without discussion",
+          "The leader focuses on removing obstacles and supporting the team",
+          "There is no leader at all",
+          "The leader only writes code, never manages anyone"
+        ],
+        "answer": 1,
+        "explain": "Servant leadership reverses the typical top-down model: the leader's main job is enabling the team's success by clearing blockers and supporting their work, rather than micromanaging every task.",
+        "theory": {
+          "points": [
+            "Traditional leadership: directs tasks top-down",
+            "Servant leadership: removes obstacles, supports the team",
+            "Both styles exist in real organisations; context determines which fits better"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "What does a Scrum Master primarily do?",
+        "options": [
+          "Assigns every task to every team member directly",
+          "Facilitates the process, runs meetings, and removes obstacles for the team",
+          "Writes all the code for the project",
+          "Sets the company's overall budget"
+        ],
+        "answer": 1,
+        "explain": "The Scrum Master is a facilitator, not a traditional boss — their job is to keep the Scrum process running smoothly (meetings, obstacle removal) so the development team can focus on delivering work.",
+        "theory": {
+          "points": [
+            "Scrum Master: facilitates process, removes obstacles",
+            "Product Owner: decides priorities and what gets built",
+            "Development team: builds the product"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Cybersecurity and Artificial Intelligence",
+    "competence": "Elective",
+    "tags": [
+      "ethical hacking",
+      "AI security",
+      "threat detection"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the legal boundary that separates ethical hacking from illegal hacking",
+        "Describe how AI can help detect security threats",
+        "Understand a basic security risk introduced by AI systems"
+      ],
+      "sections": [
+        {
+          "heading": "Ethical hacking: same skills, explicit permission",
+          "text": "Ethical hacking uses the same techniques as malicious attackers — probing systems for weaknesses — but with one crucial difference: explicit, documented permission from the system's owner. An ethical hacker (penetration tester) reports vulnerabilities so they can be fixed, instead of exploiting them. Doing the exact same actions without permission is illegal, regardless of good intentions."
+        },
+        {
+          "heading": "AI as a security tool — and a security risk",
+          "text": "AI models can help security teams by learning what 'normal' network activity looks like and flagging unusual patterns that might indicate an attack, often faster than a human watching logs manually. But AI systems introduce new risks too: an attacker can sometimes craft specially designed inputs (adversarial examples) to fool an AI model into making a wrong decision, which is a growing area of security research."
+        }
+      ],
+      "links": [
+        {
+          "label": "Penetration test — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Penetration_test"
+        },
+        {
+          "label": "Adversarial machine learning — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Adversarial_machine_learning"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What legally separates ethical hacking from illegal hacking, when the techniques used are the same?",
+        "options": [
+          "Nothing — they are the same thing",
+          "Explicit, documented permission from the system owner",
+          "Ethical hackers use different tools entirely",
+          "Ethical hacking is always done for free"
+        ],
+        "answer": 1,
+        "explain": "The techniques can be identical, but ethical hacking requires clear, documented authorisation from the system's owner beforehand. Without that permission, the exact same actions are illegal.",
+        "theory": {
+          "points": [
+            "Ethical hacking = authorised testing, reported responsibly",
+            "Same actions without permission are illegal, regardless of intent",
+            "Always requires a signed agreement (scope of engagement) beforehand"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "How can AI help a security team detect threats?",
+        "options": [
+          "By learning normal activity patterns and flagging unusual deviations",
+          "By making all systems automatically unhackable",
+          "AI has no role in security",
+          "By replacing the need for any human oversight"
+        ],
+        "answer": 0,
+        "explain": "AI models trained on normal system behaviour can flag anomalies that might indicate an attack — often faster than manual log review — though results still need human judgment, and AI models themselves can be targeted by attackers.",
+        "theory": {
+          "points": [
+            "AI can detect anomalies faster than manual review",
+            "AI models can be fooled by specially crafted adversarial inputs",
+            "AI supports, but doesn't replace, human security judgment"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Programming Languages and Data Collection Basics",
+    "competence": "Elective",
+    "tags": [
+      "Python",
+      "Java",
+      "data collection"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the difference between statically and dynamically typed languages",
+        "Understand why data cleaning is necessary before analysis",
+        "Compare choosing Python vs Java for a beginner project"
+      ],
+      "sections": [
+        {
+          "heading": "Static vs dynamic typing",
+          "text": "In a statically typed language like Java, you must declare a variable's type (int, String) and the compiler checks types before the program runs, catching many mistakes early. In a dynamically typed language like Python, a variable's type is decided while the program runs, and can even change — this is more flexible and often faster to write, but some type errors only show up when that specific line of code actually runs."
+        },
+        {
+          "heading": "Why raw data needs cleaning",
+          "text": "Real-world data collected from surveys, logs, or sensors is rarely ready to analyse directly — it usually contains missing values, duplicate entries, inconsistent formats (like '2024-01-01' vs '01/01/2024'), and outright errors. Data cleaning fixes or removes these problems before analysis, because even a good analysis method will produce wrong or misleading results if it's run on dirty data."
+        }
+      ],
+      "links": [
+        {
+          "label": "Type system — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Type_system"
+        },
+        {
+          "label": "Data cleansing — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Data_cleansing"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is a key difference between Java (statically typed) and Python (dynamically typed)?",
+        "options": [
+          "Java checks variable types before running the program; Python decides types while it runs",
+          "Python cannot use variables at all",
+          "Java is always dynamically typed too",
+          "There is no meaningful difference"
+        ],
+        "answer": 0,
+        "explain": "Static typing (Java) catches many type mistakes at compile time, before the program runs. Dynamic typing (Python) is more flexible but some type errors only appear when that line actually executes.",
+        "theory": {
+          "points": [
+            "Static typing: type checked before running (compile time)",
+            "Dynamic typing: type checked while running (run time)",
+            "Static typing catches more errors early; dynamic typing is faster to write"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "Why is data cleaning usually necessary before analysis?",
+        "options": [
+          "Raw data is always perfect and ready to use",
+          "Real-world data often has missing values, duplicates, and inconsistent formats that would distort results",
+          "Cleaning data makes the file smaller only",
+          "It is an optional step with no real effect"
+        ],
+        "answer": 1,
+        "explain": "Even the best analysis method produces misleading results if applied to dirty data. Cleaning removes or fixes missing values, duplicates, and inconsistent formats so the analysis reflects reality accurately.",
+        "theory": {
+          "points": [
+            "Common issues: missing values, duplicates, inconsistent formats",
+            "'Garbage in, garbage out' — bad data gives bad results, regardless of method",
+            "Cleaning is usually the most time-consuming step in a data project"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Advanced Programming and Probabilistic Models",
+    "competence": "Elective",
+    "tags": [
+      "generics",
+      "collections",
+      "Bayesian models"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the benefit of generic collections",
+        "Describe the basic idea of a Bayesian probabilistic model",
+        "Understand how advanced language features reduce bugs"
+      ],
+      "sections": [
+        {
+          "heading": "Generics: type-safe reusable code",
+          "text": "A generic collection, like List<String> in Java, lets you write one reusable structure that works with any type, while still catching type mistakes at compile time — trying to put a number into a List<String> is caught before the program even runs. Without generics, you'd either duplicate code for each type, or lose that safety check and risk runtime errors."
+        },
+        {
+          "heading": "Bayesian models: updating beliefs with evidence",
+          "text": "A Bayesian model starts with a prior belief (an initial probability estimate) and updates it as new evidence arrives, producing a posterior belief. For example, a spam filter might start assuming an email has a 10% chance of being spam, then update that estimate sharply upward after seeing the word 'lottery' in the subject line — this ability to formally combine prior knowledge with new evidence is the core idea behind Bayesian reasoning."
+        }
+      ],
+      "links": [
+        {
+          "label": "Generic programming — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Generic_programming"
+        },
+        {
+          "label": "Bayesian inference — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bayesian_inference"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is the main benefit of a generic collection like List<String>?",
+        "options": [
+          "It works with any type while still catching type mistakes at compile time",
+          "It removes the need for any type checking ever",
+          "It only works with numbers",
+          "It makes the program run in a different language"
+        ],
+        "answer": 0,
+        "explain": "Generics let you write reusable, type-safe code: the compiler enforces that only the declared type (like String) goes into the collection, catching mistakes early instead of at runtime.",
+        "theory": {
+          "points": [
+            "Generics avoid duplicating code for each type",
+            "Type safety is checked at compile time, before running",
+            "Common in modern statically typed languages like Java, C#"
+          ],
+          "code": "List&lt;String&gt; names = <span class=\"kw\">new</span> ArrayList&lt;&gt;();\nnames.add(<span class=\"st\">\"Anna\"</span>);\nnames.add(<span class=\"nm\">5</span>);  <span class=\"cm\">// compile-time error</span>"
+        }
+      },
+      {
+        "q": "In a Bayesian model, what happens to a prior belief when new evidence arrives?",
+        "options": [
+          "It is thrown away and ignored",
+          "It is updated, combining the prior belief with the new evidence to form a posterior belief",
+          "It stays exactly the same no matter what",
+          "It becomes irrelevant to probability calculations"
+        ],
+        "answer": 1,
+        "explain": "Bayesian reasoning formally combines an initial estimate (prior) with new evidence to produce an updated estimate (posterior) — this is what lets a spam filter, for example, sharply revise its estimate after seeing a suspicious word.",
+        "theory": {
+          "points": [
+            "Prior: initial probability estimate before evidence",
+            "Posterior: updated estimate after combining prior with evidence",
+            "Used in spam filters, medical diagnosis, and many AI systems"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Web Frameworks and Fuzzy Logic Systems",
+    "competence": "Elective",
+    "tags": [
+      "frameworks",
+      "fuzzy logic",
+      "web apps"
+    ],
+    "reading": {
+      "competences": [
+        "Explain what a web framework provides that raw code doesn't",
+        "Describe the idea of a membership function in fuzzy logic",
+        "Understand when fuzzy logic is preferred over precise rules"
+      ],
+      "sections": [
+        {
+          "heading": "What a web framework saves you from writing",
+          "text": "A web framework (like Django for Python or Spring for Java) provides ready-made solutions for common needs — routing URLs to code, handling forms, connecting to databases, and structuring your project — so developers don't rebuild these basics for every new project. This lets teams focus on what's unique to their application, instead of reinventing standard web plumbing every time."
+        },
+        {
+          "heading": "Fuzzy logic and membership functions",
+          "text": "In fuzzy logic, a membership function describes how strongly something belongs to a fuzzy category — for example, a temperature of 22°C might belong to 'warm' with strength 0.7 and to 'hot' with strength 0.2 at the same time, instead of being forced into exactly one category. This lets control systems (like an air conditioner) make smooth, gradual adjustments instead of abrupt on/off switching."
+        }
+      ],
+      "links": [
+        {
+          "label": "Web framework — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Web_framework"
+        },
+        {
+          "label": "Fuzzy logic — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fuzzy_logic"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What does a web framework mainly save a developer from doing?",
+        "options": [
+          "Rebuilding common web plumbing (routing, forms, database access) from scratch each project",
+          "Writing any code at all",
+          "Learning a programming language",
+          "Designing the visual look of the site"
+        ],
+        "answer": 0,
+        "explain": "Frameworks provide ready, tested solutions to problems almost every web app faces — like URL routing and database connections — so developers spend their time on what's unique to their application instead.",
+        "theory": {
+          "points": [
+            "Frameworks provide reusable structure for common tasks",
+            "Examples: Django (Python), Spring (Java), Express (Node.js)",
+            "Using a framework speeds up development and reduces bugs in common plumbing"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "In fuzzy logic, what does a membership function describe?",
+        "options": [
+          "Whether a user is logged in or not",
+          "How strongly a value belongs to a fuzzy category, as a matter of degree",
+          "The speed of a database query",
+          "The exact price of a product"
+        ],
+        "answer": 1,
+        "explain": "A membership function assigns a degree (between 0 and 1) of how much a value belongs to a category, allowing something to be 'partly warm and partly hot' instead of forcing a single, rigid label.",
+        "theory": {
+          "points": [
+            "Membership function assigns a degree of belonging (0 to 1)",
+            "A value can partially belong to more than one fuzzy category",
+            "Used for smooth, gradual control decisions instead of rigid rules"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Modern Web Development Frameworks",
+    "competence": "Elective",
+    "tags": [
+      "SPA",
+      "Node.js",
+      "JavaScript"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the benefit of a Single Page Application (SPA)",
+        "Describe what Node.js allows JavaScript to do",
+        "Understand the trade-off of building a SPA"
+      ],
+      "sections": [
+        {
+          "heading": "Single Page Applications",
+          "text": "A traditional website reloads the whole page from the server every time you click a link. A Single Page Application (SPA) loads once, then uses JavaScript to update only the parts of the page that change, without a full reload — making the app feel faster and smoother, similar to using a desktop app. The trade-off is more complex JavaScript code and, without care, a slower initial page load."
+        },
+        {
+          "heading": "JavaScript on the server: Node.js",
+          "text": "JavaScript was originally built to run only inside a browser. Node.js changed that by letting JavaScript run on a server, handling requests, talking to databases, and serving data — just like Java or Python could. This means a developer can use one language (JavaScript) for both the frontend and the backend of a web application, which many teams find simplifies development and hiring."
+        }
+      ],
+      "links": [
+        {
+          "label": "Single-page application — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Single-page_application"
+        },
+        {
+          "label": "Node.js — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Node.js"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is the main benefit of a Single Page Application (SPA)?",
+        "options": [
+          "It never needs JavaScript",
+          "It updates only the changed parts of the page, feeling faster and smoother than full page reloads",
+          "It always loads faster than any traditional website",
+          "It works only offline"
+        ],
+        "answer": 1,
+        "explain": "By updating only the parts of the page that actually change, a SPA avoids the delay of reloading the entire page for every action, giving a smoother, app-like feel — though this adds JavaScript complexity.",
+        "theory": {
+          "points": [
+            "Traditional site: full page reload on every navigation",
+            "SPA: loads once, updates dynamically with JavaScript",
+            "Trade-off: smoother experience, more complex frontend code"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "What does Node.js allow JavaScript to do that it couldn't do originally?",
+        "options": [
+          "Run inside a spreadsheet",
+          "Run on a server, handling requests and databases like a backend language",
+          "Draw 3D graphics only",
+          "Replace HTML entirely"
+        ],
+        "answer": 1,
+        "explain": "JavaScript was built for browsers only. Node.js provides a runtime that lets JavaScript run outside the browser — on a server — handling backend tasks like an API or database connection, previously the job of languages like Java or Python.",
+        "theory": {
+          "points": [
+            "Before Node.js, JavaScript ran only in browsers",
+            "Node.js lets JavaScript run as backend/server code",
+            "Enables using one language across frontend and backend"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Data Warehousing, Business Intelligence and Big Data",
+    "competence": "Elective",
+    "tags": [
+      "ETL",
+      "BI dashboards",
+      "KPI"
+    ],
+    "reading": {
+      "competences": [
+        "Name the three steps of an ETL process",
+        "Explain the purpose of a KPI on a BI dashboard",
+        "Understand how Big Data technologies connect to BI"
+      ],
+      "sections": [
+        {
+          "heading": "ETL: getting data ready for analysis",
+          "text": "ETL stands for Extract, Transform, Load: Extract pulls data from source systems (like a sales database), Transform cleans and reshapes it into a consistent format, and Load puts the final result into a data warehouse ready for analysis. This process runs regularly (often nightly) to keep the warehouse up to date without disturbing the live operational systems."
+        },
+        {
+          "heading": "KPIs and dashboards",
+          "text": "A KPI (Key Performance Indicator) is a specific, measurable number chosen to track progress toward a goal — like 'monthly active users' or 'average delivery time'. A BI dashboard displays KPIs visually, often with colour-coded thresholds (green/yellow/red), so managers can spot problems at a glance instead of digging through raw data tables. Choosing the right KPIs — not too many, and genuinely tied to real goals — is what makes a dashboard useful rather than just decorative."
+        }
+      ],
+      "links": [
+        {
+          "label": "Extract, transform, load — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Extract,_transform,_load"
+        },
+        {
+          "label": "Performance indicator — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Performance_indicator"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What does the 'T' in ETL stand for, and what does it do?",
+        "options": [
+          "Transfer — moving files between folders",
+          "Transform — cleaning and reshaping data into a consistent format",
+          "Test — checking software for bugs",
+          "Track — monitoring server uptime"
+        ],
+        "answer": 1,
+        "explain": "In ETL, Transform is the step where raw extracted data is cleaned, reformatted, and made consistent before being loaded into the warehouse — without this step, inconsistent or messy data would corrupt analysis.",
+        "theory": {
+          "points": [
+            "Extract: pull data from source systems",
+            "Transform: clean and reshape into a consistent format",
+            "Load: place the ready data into the warehouse"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "Why does a BI dashboard use KPIs with colour-coded thresholds instead of showing raw data tables?",
+        "options": [
+          "To make the dashboard prettier with no functional purpose",
+          "So managers can spot problems and progress at a glance, without digging through raw data",
+          "Colour has no real function on a dashboard",
+          "To hide the actual numbers from managers"
+        ],
+        "answer": 1,
+        "explain": "KPIs with visual thresholds turn large amounts of raw data into a quick, at-a-glance signal — a manager can instantly see whether a metric is on track (green) or needs attention (red), without manually analysing tables.",
+        "theory": {
+          "points": [
+            "KPI: a specific, measurable indicator tied to a goal",
+            "Dashboards visualise KPIs for fast interpretation",
+            "Too many KPIs, or poorly chosen ones, reduce a dashboard's usefulness"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Machine Learning and Neural Networks Basics",
+    "competence": "Elective",
+    "tags": [
+      "supervised learning",
+      "unsupervised learning",
+      "hidden layers"
+    ],
+    "reading": {
+      "competences": [
+        "Give an example each of supervised and unsupervised learning",
+        "Explain what a hidden layer does in a neural network",
+        "Understand the general idea of training a model"
+      ],
+      "sections": [
+        {
+          "heading": "Supervised vs unsupervised learning",
+          "text": "Supervised learning trains a model using labelled examples — inputs paired with known correct answers, like emails already marked 'spam' or 'not spam'. The model learns to predict the label for new, unseen inputs. Unsupervised learning works with unlabelled data, looking for structure or patterns on its own — like grouping customers into segments without anyone telling the model what the segments should be."
+        },
+        {
+          "heading": "What a hidden layer does",
+          "text": "A neural network has an input layer (raw data goes in), one or more hidden layers (where the network processes and combines information), and an output layer (the final prediction). Hidden layers let the network learn increasingly abstract features — for example, in image recognition, early hidden layers might detect edges, while later ones combine edges into shapes, and eventually into recognisable objects."
+        }
+      ],
+      "links": [
+        {
+          "label": "Supervised learning — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Supervised_learning"
+        },
+        {
+          "label": "Neural network (machine learning) — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "Which is an example of unsupervised learning?",
+        "options": [
+          "Predicting spam vs not-spam using emails already labelled by humans",
+          "Grouping customers into segments without any predefined labels",
+          "Comparing two numbers with an if statement",
+          "Compiling a Java program"
+        ],
+        "answer": 1,
+        "explain": "Unsupervised learning finds structure in data without predefined labels. Grouping customers by similarity, with no one telling the model what the groups should be, is a classic unsupervised (clustering) task.",
+        "theory": {
+          "points": [
+            "Supervised learning: needs labelled examples (input + correct answer)",
+            "Unsupervised learning: finds patterns without labels",
+            "Choosing which to use depends on whether labelled data is available"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "What is the general role of hidden layers in a neural network?",
+        "options": [
+          "They store the final answer only",
+          "They process and combine information, learning increasingly abstract features",
+          "They connect the computer to the internet",
+          "They have no real function"
+        ],
+        "answer": 1,
+        "explain": "Hidden layers sit between input and output, transforming raw data step by step into more abstract, useful representations — like detecting edges first, then shapes, then whole objects in an image.",
+        "theory": {
+          "points": [
+            "Input layer: raw data enters",
+            "Hidden layer(s): process and combine features",
+            "Output layer: produces the final prediction"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Databases and Web-Oriented Systems",
+    "competence": "Elective",
+    "tags": [
+      "normalization",
+      "REST API",
+      "web systems"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the purpose of database normalization",
+        "Describe what 'stateless' means for a REST API",
+        "Understand how web-oriented systems connect databases to users"
+      ],
+      "sections": [
+        {
+          "heading": "Why normalize a database",
+          "text": "Normalization organises data to avoid storing the same information in multiple places. Without it, updating a customer's address might require changing it in ten different rows — and missing even one creates inconsistent data. Normalization splits data into related tables (like Customers and Orders, linked by a customer ID) so each fact is stored exactly once, making updates safe and consistent."
+        },
+        {
+          "heading": "REST APIs: stateless communication",
+          "text": "A REST API lets applications communicate over the web using standard HTTP methods (GET to read, POST to create, and so on). A key REST principle is 'stateless': each request must contain all the information needed to process it — the server doesn't remember anything about previous requests from that client. This makes REST APIs easier to scale, because any server in a group can handle any request, without needing to share memory of past interactions."
+        }
+      ],
+      "links": [
+        {
+          "label": "Database normalization — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Database_normalization"
+        },
+        {
+          "label": "Representational state transfer — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/REST"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What problem does database normalization mainly prevent?",
+        "options": [
+          "Slow internet connections",
+          "The same fact being stored in multiple places, causing inconsistent updates",
+          "Programs running out of memory",
+          "Users forgetting their passwords"
+        ],
+        "answer": 1,
+        "explain": "Without normalization, the same piece of data (like a customer's address) can be duplicated across many rows. If you update it in one place but not another, the data becomes inconsistent — normalization prevents this by storing each fact once.",
+        "theory": {
+          "points": [
+            "Normalization splits data into related tables to avoid duplication",
+            "Each fact should ideally be stored in exactly one place",
+            "Trade-off: normalized data sometimes needs more joins to read"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "What does it mean for a REST API to be 'stateless'?",
+        "options": [
+          "The server remembers everything about every past request",
+          "Each request contains all information needed; the server doesn't rely on memory of previous requests",
+          "The API never returns any data",
+          "It only works over a local network"
+        ],
+        "answer": 1,
+        "explain": "Statelessness means every request is self-contained — the server doesn't need to recall anything from earlier requests. This makes it easy to distribute requests across many servers, since any server can handle any request.",
+        "theory": {
+          "points": [
+            "Stateless: each request is independent and self-contained",
+            "Makes horizontal scaling (adding more servers) easier",
+            "Common HTTP methods: GET, POST, PUT, DELETE"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Data Mining and Machine Learning Methods",
+    "competence": "Elective",
+    "tags": [
+      "association rules",
+      "precision",
+      "recall"
+    ],
+    "reading": {
+      "competences": [
+        "Explain association rule mining with a market-basket example",
+        "Distinguish precision from recall",
+        "Understand why a single accuracy number can be misleading"
+      ],
+      "sections": [
+        {
+          "heading": "Market-basket analysis",
+          "text": "Association rule mining looks for items that frequently appear together in transactions — the classic example is discovering that customers who buy bread often also buy butter. A store can use this to decide product placement or recommendations. The strength of a rule is usually measured by how often it holds true (confidence) and how common the pattern is overall (support)."
+        },
+        {
+          "heading": "Precision and recall — two different kinds of 'correct'",
+          "text": "Precision asks: of everything the model flagged as positive (like 'spam'), how many were actually correct? Recall asks: of everything that was actually positive, how many did the model successfully catch? A spam filter with high precision but low recall rarely makes false accusations but misses a lot of real spam. A model with high recall but low precision catches almost all spam but also wrongly flags many normal emails. Which one matters more depends on the cost of each type of mistake."
+        }
+      ],
+      "links": [
+        {
+          "label": "Association rule learning — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Association_rule_learning"
         },
         {
           "label": "Precision and recall — Wikipedia",
@@ -2288,903 +3931,579 @@ const COURSES = [
     },
     "questions": [
       {
-        "q": "The k-means algorithm is sensitive to:",
+        "q": "A grocery store finds that customers who buy diapers frequently also buy baby wipes. What kind of analysis discovered this?",
         "options": [
-          "The number of features (adding more always improves clustering)",
-          "The initial centroid positions — poor initialisation can lead to suboptimal local minima",
-          "The order in which data points are presented during the E-step",
-          "The data type: it cannot handle numerical features"
+          "Classification",
+          "Association rule mining",
+          "Formal verification",
+          "Load testing"
         ],
         "answer": 1,
-        "explain": "k-means minimises within-cluster variance but is not convex — different random initialisations can converge to different local optima. k-means++ mitigates this by spreading initial centroids probabilistically.",
+        "explain": "Finding items that frequently occur together in transactions is the core task of association rule mining, often used for product placement and recommendation systems.",
         "theory": {
           "points": [
-            "k-means converges to a local minimum — initialization matters",
-            "k-means++ spreads initial centroids: first random, each next proportional to distance²",
-            "WCSS (within-cluster sum of squares) is the objective function minimised"
+            "Association rules find 'if A then often B' patterns in transaction data",
+            "Support: how common the pattern is overall",
+            "Confidence: how reliably the rule holds when A occurs"
           ],
-          "code": "<span class=\"kw\">from</span> sklearn.cluster <span class=\"kw\">import</span> KMeans\nkm = <span class=\"fn\">KMeans</span>(n_clusters=<span class=\"nm\">3</span>, init=<span class=\"st\">'k-means++'</span>, n_init=<span class=\"nm\">10</span>)\n<span class=\"cm\"># n_init=10: run 10 times with different seeds,</span>\n<span class=\"cm\"># keep the result with lowest WCSS</span>\nkm.<span class=\"fn\">fit</span>(X)\nlabels = km.labels_"
+          "code": null
         }
       },
       {
-        "q": "What does this Python code compute?\n\nfrom collections import Counter\ntokens = ['cat','dog','cat','fish','dog','cat']\ntf = {w: c/len(tokens) for w,c in Counter(tokens).items()}\nprint(tf['cat'])",
+        "q": "A spam filter catches only 40% of real spam, but every email it flags as spam really is spam. What describes this filter?",
         "options": [
-          "3",
-          "0.5",
-          "2",
-          "0.33"
+          "High precision, low recall",
+          "High recall, low precision",
+          "Both precision and recall are low",
+          "Both precision and recall are high"
         ],
-        "answer": 1,
-        "explain": "Counter({'cat':3,...}). tf['cat'] = 3/6 = 0.5. Term Frequency normalises raw count by document length to make documents of different sizes comparable.",
+        "answer": 0,
+        "explain": "The filter is never wrong when it flags something (high precision), but it misses most real spam (low recall, since it only catches 40% of actual spam cases).",
         "theory": {
           "points": [
-            "TF = (count of term in doc) / (total tokens in doc)",
-            "TF normalises for document length, allowing fair comparison",
-            "Counter() counts occurrences; dividing by len(tokens) gives the relative frequency"
+            "Precision: of flagged positives, how many were correct",
+            "Recall: of actual positives, how many were caught",
+            "The right balance depends on which type of mistake is more costly"
           ],
-          "code": "<span class=\"kw\">from</span> collections <span class=\"kw\">import</span> Counter\ntokens = [<span class=\"st\">'cat'</span>,<span class=\"st\">'dog'</span>,<span class=\"st\">'cat'</span>,<span class=\"st\">'fish'</span>,<span class=\"st\">'dog'</span>,<span class=\"st\">'cat'</span>]\ncounts = <span class=\"fn\">Counter</span>(tokens)  <span class=\"cm\"># {'cat':3,'dog':2,'fish':1}</span>\ntf = {w: c<span class=\"op\">/</span><span class=\"fn\">len</span>(tokens) <span class=\"kw\">for</span> w,c <span class=\"kw\">in</span> counts.<span class=\"fn\">items</span>()}\n<span class=\"cm\"># tf['cat'] = 3/6 = 0.5</span>"
-        }
-      },
-      {
-        "q": "Complete the cosine similarity formula between two vectors A and B:\n\ncos(θ) = (A · B) / (||A|| × ___)",
-        "options": [
-          "||A||",
-          "||B||",
-          "||A+B||",
-          "len(A)"
-        ],
-        "answer": 1,
-        "explain": "Cosine similarity = dot product divided by the product of the two L2 norms. It measures the angle between vectors, ignoring magnitude — useful for comparing text documents of different lengths.",
-        "theory": {
-          "points": [
-            "Cosine similarity measures angle between vectors, not magnitude",
-            "Range [0,1] for non-negative vectors (text); range [-1,1] in general",
-            "Useful for text: a long document and a short one on the same topic score high"
-          ],
-          "code": "<span class=\"kw\">import</span> numpy <span class=\"kw\">as</span> np\n<span class=\"kw\">def</span> <span class=\"fn\">cosine_sim</span>(a, b):\n    <span class=\"kw\">return</span> np.<span class=\"fn\">dot</span>(a, b) <span class=\"op\">/</span> (np.<span class=\"fn\">linalg</span>.<span class=\"fn\">norm</span>(a) <span class=\"op\">*</span> np.<span class=\"fn\">linalg</span>.<span class=\"fn\">norm</span>(b))\n\na, b = np.<span class=\"fn\">array</span>([<span class=\"nm\">1</span>,<span class=\"nm\">2</span>,<span class=\"nm\">3</span>]), np.<span class=\"fn\">array</span>([<span class=\"nm\">4</span>,<span class=\"nm\">5</span>,<span class=\"nm\">6</span>])\n<span class=\"fn\">print</span>(<span class=\"fn\">cosine_sim</span>(a,b))  <span class=\"cm\"># 0.9746</span>"
+          "code": null
         }
       }
     ]
   },
   {
-    "id": 23,
-    "name": "Big Data Technologies",
-    "competence": "General Competence",
+    "id": 52,
+    "name": "Designing and Securing Intelligent Systems",
+    "competence": "Elective",
     "tags": [
-      "Apache Spark",
-      "Hadoop",
-      "streaming"
+      "system design",
+      "AI security",
+      "adversarial attacks"
     ],
     "reading": {
       "competences": [
-        "Explain the distributed processing model behind Apache Spark and Hadoop",
-        "Distinguish batch processing from stream processing use cases",
-        "Reason about data partitioning and shuffle costs in distributed jobs",
-        "Describe HDFS's replication strategy for fault tolerance"
+        "Name the first step in designing an intelligent system",
+        "Explain what an adversarial attack is",
+        "Understand why intelligent systems need security considered from the start"
       ],
       "sections": [
         {
-          "heading": "Big data problems are distributed-systems problems first",
-          "text": "Hadoop's MapReduce and Spark's RDD/DataFrame model both exist to solve the same underlying constraint: a dataset too large for one machine's memory or disk must be split across many machines, processed in parallel, and recombined — while tolerating individual machine failures without losing the whole job. Every architectural choice in these frameworks traces back to that constraint."
+          "heading": "Starting an intelligent system design",
+          "text": "Before choosing an algorithm or a model type, designing an intelligent system starts with clearly defining the problem: what decision or prediction is needed, what data is available, and how the system's output will actually be used. Jumping straight to picking a fancy model without this groundwork often produces something technically impressive but practically useless."
         },
         {
-          "heading": "Spark's speed advantage comes from staying in memory",
-          "text": "Where classical MapReduce writes intermediate results to disk between every stage, Spark keeps data in memory across operations via its RDD abstraction, which is why iterative workloads (machine learning, graph algorithms) run dramatically faster on Spark. The trade-off is that in-memory data is more fragile — Spark tracks lineage precisely so it can recompute lost partitions after a node failure."
-        },
-        {
-          "heading": "Batch and stream processing answer 'when do you need the answer'",
-          "text": "Batch processing (classic Hadoop/Spark jobs) processes a complete, bounded dataset and is appropriate when latency of hours is acceptable; stream processing (Spark Streaming, Kafka-based pipelines) processes unbounded data as it arrives, trading some accuracy and complexity for near-real-time results. Choosing the wrong paradigm for the latency requirement is a common and expensive big-data architecture mistake."
+          "heading": "Adversarial attacks on AI models",
+          "text": "An adversarial attack crafts input specifically designed to fool an AI model into a wrong output — for example, adding carefully calculated, nearly invisible noise to an image so a human still sees a 'cat' but the model confidently predicts 'dog'. This shows that AI models don't 'understand' images the way humans do; they respond to statistical patterns, which can be deliberately exploited. Designing secure intelligent systems means considering this risk from the start, not adding it as an afterthought."
         }
       ],
       "links": [
         {
-          "label": "Apache Spark — official documentation",
-          "url": "https://spark.apache.org/docs/latest/"
+          "label": "Systems design — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Systems_design"
         },
         {
-          "label": "Apache Hadoop — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Apache_Hadoop"
-        },
-        {
-          "label": "MapReduce — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/MapReduce"
+          "label": "Adversarial machine learning — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Adversarial_machine_learning"
         }
       ]
     },
     "questions": [
       {
-        "q": "What is the purpose of the Parquet file format in a big data pipeline?",
+        "q": "What should come first when designing an intelligent system?",
         "options": [
-          "It stores data in XML for maximum interoperability",
-          "It is a columnar storage format that enables efficient compression and predicate pushdown for analytical queries",
-          "It replaces HDFS by providing its own distributed file storage",
-          "It is a streaming format that appends records in real time"
+          "Choosing the most advanced model available",
+          "Clearly defining the problem, available data, and how the output will be used",
+          "Writing the final report",
+          "Deploying to production immediately"
         ],
         "answer": 1,
-        "explain": "Parquet stores data column-by-column, so queries reading only a few columns skip irrelevant data entirely. Combined with statistics per row group (min/max), engines push filters down to skip entire blocks — dramatically reducing I/O.",
+        "explain": "Without a clear understanding of the actual problem and how results will be used, even a technically advanced model can end up solving the wrong problem or producing outputs nobody can act on.",
         "theory": {
           "points": [
-            "Parquet is columnar: all values of column A are stored together",
-            "Column compression is very effective (same type, high locality)",
-            "Predicate pushdown: read only row groups that could satisfy WHERE"
+            "Design starts with the problem, not the algorithm",
+            "Understanding available data shapes what's realistically possible",
+            "How output will be used affects what 'good enough' means"
           ],
-          "code": "<span class=\"cm\"># Write and read Parquet in Python</span>\nimport pandas <span class=\"kw\">as</span> pd\ndf = pd.<span class=\"fn\">read_parquet</span>(<span class=\"st\">'sales.parquet'</span>,\n    columns=[<span class=\"st\">'date'</span>, <span class=\"st\">'amount'</span>],   <span class=\"cm\"># column pruning</span>\n    filters=[(<span class=\"st\">'amount'</span>, <span class=\"st\">'&gt;'</span>, <span class=\"nm\">1000</span>)]) <span class=\"cm\"># pushdown</span>"
+          "code": null
         }
       },
       {
-        "q": "What does this PySpark code compute?\n\nrdd = sc.parallelize([1,2,3,4,5])\nresult = rdd.filter(lambda x: x%2==0).map(lambda x: x**2).collect()\nprint(result)",
+        "q": "What is an adversarial attack on an AI model?",
         "options": [
-          "[1,4,9,16,25]",
-          "[4,16]",
-          "[2,4]",
-          "[1,9,25]"
+          "A normal software bug found during testing",
+          "Input specifically crafted to fool the model into a wrong output",
+          "A slow network connection",
+          "A missing software update"
         ],
         "answer": 1,
-        "explain": "filter(x%2==0) keeps [2,4]; map(x**2) transforms to [4,16]; collect() brings results to the driver. Spark evaluates lazily — the pipeline runs only at collect().",
+        "explain": "Adversarial attacks deliberately exploit how a model responds to statistical patterns rather than true understanding — small, carefully designed changes to input can cause confidently wrong predictions.",
         "theory": {
           "points": [
-            "Spark is lazy: transformations build a DAG; actions trigger execution",
-            "filter() and map() are narrow transformations (no shuffle)",
-            "collect() brings all data to the driver — avoid on large RDDs"
+            "Adversarial examples: crafted inputs designed to fool a model",
+            "Shows models rely on statistical patterns, not human-like understanding",
+            "Security for AI systems should be considered during design, not only after deployment"
           ],
-          "code": "rdd = sc.<span class=\"fn\">parallelize</span>([<span class=\"nm\">1</span>,<span class=\"nm\">2</span>,<span class=\"nm\">3</span>,<span class=\"nm\">4</span>,<span class=\"nm\">5</span>])\n<span class=\"cm\"># lazy: no work done yet</span>\nstep1 = rdd.<span class=\"fn\">filter</span>(<span class=\"kw\">lambda</span> x: x<span class=\"op\">%</span><span class=\"nm\">2</span>==<span class=\"nm\">0</span>) <span class=\"cm\"># [2, 4]</span>\nstep2 = step1.<span class=\"fn\">map</span>(<span class=\"kw\">lambda</span> x: x<span class=\"op\">**</span><span class=\"nm\">2</span>)    <span class=\"cm\"># [4, 16]</span>\nresult = step2.<span class=\"fn\">collect</span>()             <span class=\"cm\"># ACTION — runs DAG</span>"
-        }
-      },
-      {
-        "q": "Complete the Spark structured streaming query that writes a real-time word count to the console:\n\nquery = wordCounts\\\n  .writeStream\\\n  .outputMode(___)\\\n  .format('console')\\\n  .start()",
-        "options": [
-          "\"append\"",
-          "\"complete\"",
-          "\"update\"",
-          "\"batch\""
-        ],
-        "answer": 1,
-        "explain": "\"complete\" re-outputs the full aggregated result table each trigger — necessary for a running word count where every batch changes all totals. \"append\" only works when rows are never updated; \"update\" emits only changed rows.",
-        "theory": {
-          "points": [
-            "'complete' mode: full result table re-sent each trigger (needed for aggregates)",
-            "'append' mode: only new rows (for sources that never update old rows)",
-            "'update' mode: only rows changed since last trigger"
-          ],
-          "code": "<span class=\"cm\"># Streaming word count — needs 'complete'</span>\nquery = wordCounts \\\n    .<span class=\"fn\">writeStream</span> \\\n    .<span class=\"fn\">outputMode</span>(<span class=\"st\">\"complete\"</span>) <span class=\"cm\"># entire count table each batch</span>\n    .<span class=\"fn\">format</span>(<span class=\"st\">\"console\"</span>) \\\n    .<span class=\"fn\">start</span>()"
+          "code": null
         }
       }
     ]
   },
   {
-    "id": 24,
-    "name": "Business Intelligence",
-    "competence": "General Competence",
+    "id": 53,
+    "name": "Business Intelligence Technologies",
+    "competence": "Elective",
     "tags": [
-      "Power BI",
-      "OLAP",
+      "BI architecture",
+      "KPI thresholds",
       "data warehouse"
     ],
     "reading": {
       "competences": [
-        "Design star-schema data warehouses for analytical queries",
-        "Build OLAP cubes and interpret drill-down/roll-up operations",
-        "Create effective BI dashboards using threshold-based visual design",
-        "Write DAX measures that avoid double-counting aggregation errors"
+        "Name the main components of a BI architecture",
+        "Explain the purpose of threshold-based KPI monitoring",
+        "Understand how BI turns raw data into decisions"
       ],
       "sections": [
         {
-          "heading": "A data warehouse is optimised for reading, not writing",
-          "text": "Unlike a transactional (OLTP) database normalised to avoid update anomalies, a data warehouse's star schema deliberately denormalises around a central fact table surrounded by dimension tables, because analytical queries need to scan and aggregate large volumes fast, not process single-row transactions safely. Applying OLTP normalisation habits to a warehouse schema is a common and costly design mistake."
+          "heading": "The components of a BI system",
+          "text": "A Business Intelligence system typically has three connected parts: an ETL process that collects and prepares data, a data warehouse that stores the prepared data in a structure built for analysis, and dashboards or reports that present the results visually to decision-makers. Each piece depends on the one before it — poor data preparation leads to unreliable dashboards, no matter how good the visuals look."
         },
         {
-          "heading": "A dashboard's job is to trigger a decision, not display data",
-          "text": "Threshold-based dashboard design — colour-coding a KPI red, amber, or green against a defined target — works because it answers 'does this need my attention' at a glance, before the viewer has processed a single number. A dashboard full of accurate charts that doesn't make the answer to that question obvious has failed its actual purpose, however precise the underlying data is."
-        },
-        {
-          "heading": "Aggregation over related tables can silently double-count",
-          "text": "Summing a measure across a join without first deduplicating at the right grain — the classic SUMX(SUMMARIZE(...)) pattern in DAX exists specifically to fix this — produces numbers that are wrong by a multiple of how many related rows each record joined against. This class of bug is dangerous precisely because the dashboard still renders a plausible-looking, confidently wrong number."
+          "heading": "Threshold-based KPI monitoring",
+          "text": "Instead of asking managers to interpret raw numbers every time, a threshold-based dashboard defines clear boundaries in advance — for example, 'green if delivery time under 2 days, yellow if 2-4 days, red if over 4 days'. This turns a number into an immediate, unambiguous signal, and can also trigger alerts automatically when a KPI crosses into a concerning range, without anyone needing to actively check the dashboard."
         }
       ],
       "links": [
         {
-          "label": "Star schema — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Star_schema"
+          "label": "Business intelligence — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Business_intelligence"
         },
         {
-          "label": "OLAP — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Online_analytical_processing"
-        },
-        {
-          "label": "DAX overview — Microsoft Learn",
-          "url": "https://learn.microsoft.com/en-us/dax/dax-overview"
+          "label": "Dashboard (business) — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Dashboard_(business)"
         }
       ]
     },
     "questions": [
       {
-        "q": "In a star schema, fact tables contain:",
+        "q": "What are the three main connected components of a typical BI system?",
         "options": [
-          "Descriptive attributes such as product name and customer address",
-          "Numeric measures and foreign keys to dimension tables",
-          "The date dimension hierarchy only",
-          "Pre-aggregated summary rows to speed up queries"
+          "Frontend, backend, database",
+          "ETL process, data warehouse, dashboards/reports",
+          "CPU, memory, storage",
+          "Client, server, network"
         ],
         "answer": 1,
-        "explain": "Fact tables store measurable business events (sales amount, quantity, duration) as numeric measures, plus foreign keys linking to dimension tables that hold descriptive context. This separation enables efficient aggregation.",
+        "explain": "A BI system prepares data (ETL), stores it in an analysis-ready structure (data warehouse), and presents insights visually (dashboards/reports). Weakness at any stage — especially data preparation — undermines the whole system.",
         "theory": {
           "points": [
-            "Star schema: one central fact table surrounded by dimension tables",
-            "Fact table: numeric measures + foreign keys (thin rows, many rows)",
-            "Dimension table: descriptive attributes (wide rows, fewer rows)"
+            "ETL: extract, transform, load data",
+            "Data warehouse: stores analysis-ready data",
+            "Dashboards/reports: present insights to decision-makers"
           ],
-          "code": "<span class=\"cm\">Star schema example</span>\nFact_Sales: sale_id, date_key, product_key, customer_key,\n            amount, quantity       <span class=\"cm\">← measures</span>\nDim_Date:   date_key, year, quarter, month, day\nDim_Product: product_key, name, category, price"
+          "code": null
         }
       },
       {
-        "q": "What does this DAX measure return in Power BI?\n\nRunning Total = CALCULATE(SUM(Sales[Amount]),\n  FILTER(ALL(Calendar[Date]),\n    Calendar[Date] <= MAX(Calendar[Date])))",
+        "q": "What is the main benefit of a threshold-based KPI dashboard?",
         "options": [
-          "Total sales for the current month only",
-          "A cumulative sum of sales up to and including the currently selected date",
-          "Average sales across all dates",
-          "Sales filtered to exclude the current date"
+          "It hides numbers from managers",
+          "It turns raw numbers into a clear, immediate signal (e.g. green/yellow/red) and can trigger automatic alerts",
+          "It removes the need to collect data at all",
+          "It only works for financial data"
         ],
         "answer": 1,
-        "explain": "FILTER(ALL(Calendar[Date]), ...<= MAX(Date)) removes the report filter on Date and replaces it with 'all dates up to the max visible date', producing a running total that grows as time progresses.",
+        "explain": "By defining acceptable ranges in advance, a threshold-based dashboard turns interpretation into an instant visual signal, and can proactively alert people when a metric crosses into a concerning range.",
         "theory": {
           "points": [
-            "CALCULATE modifies the filter context of a DAX expression",
-            "ALL() removes existing filters on the column",
-            "MAX(Calendar[Date]) returns the latest date visible in the current filter"
+            "Thresholds define what counts as good, acceptable, or bad",
+            "Colour-coding gives an instant visual read",
+            "Automatic alerts reduce the need for constant manual monitoring"
           ],
-          "code": "Running Total =\n<span class=\"fn\">CALCULATE</span>(\n    <span class=\"fn\">SUM</span>(Sales[Amount]),\n    <span class=\"fn\">FILTER</span>(\n        <span class=\"fn\">ALL</span>(Calendar[Date]),      <span class=\"cm\">// remove date filter</span>\n        Calendar[Date] &lt;= <span class=\"fn\">MAX</span>(Calendar[Date])  <span class=\"cm\">// up to current</span>\n    )\n)"
-        }
-      },
-      {
-        "q": "Complete the ETL step that loads only new or changed rows from a source table (incremental load):\n\nINSERT INTO warehouse.sales\nSELECT * FROM source.sales\nWHERE updated_at ___ (SELECT MAX(updated_at) FROM warehouse.sales);",
-        "options": [
-          "<",
-          "=",
-          ">",
-          "!="
-        ],
-        "answer": 2,
-        "explain": "updated_at > MAX(warehouse updated_at) selects only rows modified after the last load, implementing a high-watermark incremental strategy. This avoids reloading the full table on every ETL run.",
-        "theory": {
-          "points": [
-            "High-watermark: track last loaded timestamp, load only newer rows",
-            "Requires an updated_at column indexed for performance",
-            "Full load alternatives: truncate-and-reload (simple but expensive)"
-          ],
-          "code": "<span class=\"cm\">-- Incremental load (high-watermark)</span>\nINSERT INTO warehouse.sales\nSELECT <span class=\"op\">*</span> FROM source.sales\nWHERE updated_at <span class=\"op\">&gt;</span> (<span class=\"kw\">SELECT</span> <span class=\"fn\">MAX</span>(updated_at)\n                     FROM warehouse.sales);"
+          "code": null
         }
       }
     ]
   },
   {
-    "id": 25,
-    "name": "Cloud Computing",
-    "competence": "General Competence",
+    "id": 54,
+    "name": "Team Communication and Innovation Management",
+    "competence": "Elective",
     "tags": [
-      "Azure",
-      "AWS",
-      "IaaS",
-      "PaaS",
-      "SaaS"
+      "team communication",
+      "innovation funnel"
     ],
     "reading": {
       "competences": [
-        "Distinguish IaaS, PaaS, and SaaS by responsibility boundary",
-        "Compare core Azure and AWS service categories",
-        "Explain elastic scaling and its cost implications",
-        "Reason about cloud availability, redundancy, and shared responsibility"
+        "Name a common barrier to team communication",
+        "Describe the general idea of an innovation funnel",
+        "Understand why not every idea should reach implementation"
       ],
       "sections": [
         {
-          "heading": "IaaS, PaaS, and SaaS differ by what you stop managing",
-          "text": "IaaS hands you raw virtual machines and networking — you manage the OS upward; PaaS manages the OS and runtime — you manage only your application and data; SaaS manages everything — you just use the software. Moving up this stack trades control for reduced operational burden, which is a genuine trade-off, not a strictly better option in every case."
+          "heading": "Barriers to team communication",
+          "text": "A common barrier in technical teams is assumed shared context — one person explains a problem assuming everyone already understands the background, leaving others confused but hesitant to ask. This is especially common in remote or cross-functional teams where people have different backgrounds. Explicitly stating assumptions and encouraging questions early reduces costly misunderstandings discovered much later."
         },
         {
-          "heading": "Elastic scaling only saves money if it actually scales down",
-          "text": "The core economic promise of the cloud is paying for capacity you use rather than capacity you provisioned for peak load — but this only pays off if autoscaling policies actually shrink resources during low demand, not just grow them during spikes. Misconfigured autoscaling that only scales up is a common way cloud costs quietly exceed on-premises alternatives."
-        },
-        {
-          "heading": "The shared responsibility model is a contract, not a technical detail",
-          "text": "Cloud providers secure the infrastructure 'of' the cloud (physical data centres, hypervisor); customers remain responsible for security 'in' the cloud — access controls, data encryption, patched application code. A remarkable share of real-world cloud security incidents trace back to customers assuming the provider covered something that was, contractually, always their responsibility."
+          "heading": "The innovation funnel",
+          "text": "An innovation funnel describes how many raw ideas gradually narrow down to a few that actually get built: idea generation produces many rough ideas, screening filters out weak ones early and cheaply, development refines the surviving ideas, and only a small number reach full implementation. Most ideas are meant to be filtered out — the funnel's purpose isn't to protect every idea, but to avoid wasting resources on the ones unlikely to succeed."
         }
       ],
       "links": [
+        {
+          "label": "Team communication — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Team"
+        },
+        {
+          "label": "Innovation management — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Innovation_management"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is a common communication barrier in technical teams?",
+        "options": [
+          "Too much documentation",
+          "Assuming everyone shares the same background context, leaving others confused but hesitant to ask",
+          "Speaking too clearly",
+          "Meeting too rarely is never a problem"
+        ],
+        "answer": 1,
+        "explain": "When someone explains something assuming shared background knowledge, listeners without that context often stay confused rather than admit it, leading to misunderstandings that surface much later, at higher cost.",
+        "theory": {
+          "points": [
+            "Assumed shared context is a frequent, often invisible barrier",
+            "Explicit assumptions reduce misunderstanding",
+            "Especially important in remote or cross-functional teams"
+          ],
+          "code": null
+        }
+      },
+      {
+        "q": "What is the purpose of an innovation funnel narrowing many ideas down to a few?",
+        "options": [
+          "To make sure every single idea gets built eventually",
+          "To filter out weak ideas early and cheaply, focusing resources on the strongest ones",
+          "To slow down all innovation on purpose",
+          "It has no real purpose"
+        ],
+        "answer": 1,
+        "explain": "Most raw ideas won't succeed. The funnel is designed to screen out weaker ideas as early and cheaply as possible, so resources concentrate on developing the ideas most likely to succeed.",
+        "theory": {
+          "points": [
+            "Idea generation → screening → development → implementation",
+            "Filtering out weak ideas early saves resources",
+            "Not every idea is meant to survive the funnel"
+          ],
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Cloud, Distributed and Parallel Computing",
+    "competence": "Elective",
+    "tags": [
+      "parallel computing",
+      "elasticity",
+      "distributed"
+    ],
+    "reading": {
+      "competences": [
+        "Explain the difference between parallel and distributed computing",
+        "Describe what elasticity means in cloud computing",
+        "Understand why splitting work across cores or machines speeds things up"
+      ],
+      "sections": [
+        {
+          "heading": "Parallel vs distributed computing",
+          "text": "Parallel computing splits one task into pieces that run at the same time, usually on multiple cores of the same computer, sharing the same memory. Distributed computing splits work across separate computers connected by a network, each with its own memory, coordinating by sending messages. Parallel computing focuses on speeding up one machine's work; distributed computing focuses on combining the resources of many machines, often to handle scale a single machine could never reach."
+        },
+        {
+          "heading": "Elasticity in the cloud",
+          "text": "Elasticity means a cloud system can automatically add more resources (like servers) when demand increases, and remove them when demand drops — so you pay roughly for what you actually use, rather than owning enough hardware for your absolute peak load all year round. This is a major reason cloud computing is attractive for services with unpredictable or seasonal traffic, like online shops during a big sale."
+        }
+      ],
+      "links": [
+        {
+          "label": "Parallel computing — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Parallel_computing"
+        },
         {
           "label": "Cloud computing — Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Cloud_computing"
-        },
-        {
-          "label": "AWS shared responsibility model",
-          "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
-        },
-        {
-          "label": "Azure fundamentals — service models",
-          "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/"
         }
       ]
     },
     "questions": [
       {
-        "q": "What is the purpose of an Auto Scaling Group in cloud infrastructure?",
+        "q": "What is the key difference between parallel and distributed computing?",
         "options": [
-          "To automatically apply OS patches to virtual machines",
-          "To dynamically add or remove compute instances based on load, maintaining availability and controlling cost",
-          "To replicate data across geographic regions for disaster recovery",
-          "To load-balance requests at the DNS level"
+          "There is no difference",
+          "Parallel computing shares memory on one machine; distributed computing coordinates separate machines over a network",
+          "Distributed computing only works on one CPU core",
+          "Parallel computing requires the internet"
         ],
         "answer": 1,
-        "explain": "An Auto Scaling Group monitors metrics (CPU, request queue depth, custom) and launches or terminates instances to match demand. Scale-out handles traffic spikes; scale-in avoids paying for idle capacity.",
+        "explain": "Parallel computing typically runs tasks on multiple cores of a single machine sharing memory directly. Distributed computing coordinates entirely separate machines, each with their own memory, communicating via network messages.",
         "theory": {
           "points": [
-            "Auto Scaling Group: desired capacity, min, max — scales between min and max",
-            "Scale-out: add instances when CloudWatch metric breaches upper threshold",
-            "Scale-in: remove instances when load drops, reducing cost"
+            "Parallel: multiple cores, shared memory, one machine",
+            "Distributed: multiple machines, separate memory, network communication",
+            "Both aim to do more work by splitting it up, but at different scales"
           ],
-          "code": "<span class=\"cm\"># AWS Auto Scaling Group (CDK/Terraform concept)</span>\nasg:\n  min_size:         <span class=\"nm\">2</span>   <span class=\"cm\"># always at least 2</span>\n  max_size:         <span class=\"nm\">20</span>  <span class=\"cm\"># burst capacity</span>\n  desired_capacity: <span class=\"nm\">4</span>   <span class=\"cm\"># normal baseline</span>\n  scale_out_on: CPUUtilization &gt; <span class=\"nm\">70</span>%\n  scale_in_on:  CPUUtilization &lt; <span class=\"nm\">30</span>%"
+          "code": null
         }
       },
       {
-        "q": "What does this Terraform snippet create?\n\nresource \"aws_s3_bucket\" \"logs\" {\n  bucket = \"my-app-logs\"\n  acl    = \"private\"\n  versioning { enabled = true }\n}",
+        "q": "What does 'elasticity' mean in cloud computing?",
         "options": [
-          "An EC2 instance with an attached log volume",
-          "A private S3 bucket named 'my-app-logs' with versioning enabled",
-          "An IAM policy granting read access to S3",
-          "A CloudWatch log group"
+          "The cloud provider guarantees zero downtime forever",
+          "Resources automatically scale up or down based on demand",
+          "Data is stored on physical tape only",
+          "Servers never need updates"
         ],
         "answer": 1,
-        "explain": "The aws_s3_bucket resource creates an S3 bucket. acl='private' blocks public access; versioning.enabled=true keeps all object versions, enabling recovery from accidental deletes or overwrites.",
+        "explain": "Elasticity lets a cloud system add resources when demand rises and remove them when it falls, so organisations pay roughly for what they use instead of over-provisioning hardware for rare peak loads.",
         "theory": {
           "points": [
-            "Terraform: infrastructure as code — declare desired state, provider reconciles",
-            "S3 bucket: globally unique name, region-specific, fine-grained IAM access control",
-            "versioning=true retains every object version — enables recovery from deletes"
+            "Elasticity: automatic scaling up and down with demand",
+            "Avoids paying for unused capacity most of the time",
+            "Especially valuable for unpredictable or seasonal traffic"
           ],
-          "code": "resource <span class=\"st\">\"aws_s3_bucket\"</span> <span class=\"st\">\"logs\"</span> {\n  bucket = <span class=\"st\">\"my-app-logs\"</span>        <span class=\"cm\"># globally unique</span>\n  acl    = <span class=\"st\">\"private\"</span>           <span class=\"cm\"># no public access</span>\n  versioning { enabled = <span class=\"nm\">true</span> }  <span class=\"cm\"># keep all versions</span>\n}"
-        }
-      },
-      {
-        "q": "Complete the Azure CLI command that deploys a container image to Azure Container Instances:\n\naz container create \\\n  --resource-group myRG \\\n  --name myapp \\\n  --image myregistry.azurecr.io/app:latest \\\n  --dns-name-label myapp-dns \\\n  --ports ___",
-        "options": [
-          "22",
-          "3306",
-          "80",
-          "443"
-        ],
-        "answer": 2,
-        "explain": "Port 80 is the standard HTTP port for a web application container. The --ports flag exposes that port publicly. HTTPS (443) would also be common but requires a TLS certificate; 22 is SSH; 3306 is MySQL.",
-        "theory": {
-          "points": [
-            "ACI (Azure Container Instances): serverless containers, pay per second",
-            "--dns-name-label creates a public FQDN: <label>.<region>.azurecontainer.io",
-            "Port 80 is HTTP; 443 HTTPS (requires TLS cert); 22 SSH; 3306 MySQL"
-          ],
-          "code": "az container create \\\n  <span class=\"op\">--</span>resource-group myRG \\\n  <span class=\"op\">--</span>name myapp \\\n  <span class=\"op\">--</span>image myregistry.azurecr.io<span class=\"op\">/</span>app:latest \\\n  <span class=\"op\">--</span>dns-name-label myapp-dns \\\n  <span class=\"op\">--</span>ports <span class=\"nm\">80</span>    <span class=\"cm\"># expose HTTP</span>"
+          "code": null
         }
       }
     ]
   },
   {
-    "id": 26,
-    "name": "Distributed and Parallel Computing",
-    "competence": "General Competence",
+    "id": 56,
+    "name": "Blockchain and AI-Based Solution Design",
+    "competence": "Elective",
     "tags": [
-      "MPI",
-      "OpenMP",
-      "CAP theorem"
+      "blockchain",
+      "ledger",
+      "AI frameworks"
     ],
     "reading": {
       "competences": [
-        "Explain the CAP theorem's trade-offs for distributed data stores",
-        "Distinguish shared-memory (OpenMP) from message-passing (MPI) parallelism",
-        "Reason about speedup limits using Amdahl's law",
-        "Identify race conditions and synchronisation needs in parallel code"
+        "Explain what 'immutability' means for a blockchain",
+        "Name criteria for choosing an AI framework for a project",
+        "Understand the basic idea of a decentralized ledger"
       ],
       "sections": [
         {
-          "heading": "CAP forces a choice, not a wish list",
-          "text": "During a network partition, a distributed system must choose between Consistency (every read sees the latest write) and Availability (every request gets a response) — it cannot guarantee both simultaneously alongside Partition tolerance, which is itself non-optional in any real distributed system. Systems don't 'solve' CAP; they make an explicit, documented choice about which guarantee to sacrifice under partition."
+          "heading": "Blockchain: an append-only, shared ledger",
+          "text": "A blockchain is a chain of blocks, each containing data and a cryptographic link to the previous block, distributed across many participants instead of stored on one central server. Immutability means that once a block is added and confirmed, changing it would require also changing every block after it, across a majority of copies held by different participants — making tampering with old records extremely difficult, though not mathematically impossible in every design."
         },
         {
-          "heading": "MPI and OpenMP parallelise at different scales for a reason",
-          "text": "OpenMP parallelises within a single machine's shared memory using threads — cheap communication, limited by one machine's core count; MPI parallelises across many machines with no shared memory, communicating explicitly via message passing — scales further but pays a real communication cost per message. Choosing between them is a decision about whether your problem fits on one machine or needs a cluster."
-        },
-        {
-          "heading": "Amdahl's law puts a hard ceiling on parallel speedup",
-          "text": "If a fraction of your program is inherently sequential, no amount of additional processors can speed up that portion — the maximum possible speedup is bounded by 1 divided by that sequential fraction, no matter how many cores you throw at the rest. This is why profiling to find and reduce the sequential bottleneck is usually more valuable than simply adding more parallel workers."
+          "heading": "Choosing an AI framework",
+          "text": "Picking a framework (like TensorFlow, PyTorch, or Scikit-learn) for an AI project depends on several practical factors: the type of task (deep learning vs classical machine learning), team familiarity (a team's existing skills matter more than a framework's theoretical benchmarks), community support and documentation, and how the model will eventually be deployed. There's no single 'best' framework — the right choice matches the specific project's needs and constraints."
         }
       ],
       "links": [
         {
-          "label": "CAP theorem — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/CAP_theorem"
+          "label": "Blockchain — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Blockchain"
         },
         {
-          "label": "Message Passing Interface — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Message_Passing_Interface"
-        },
-        {
-          "label": "Amdahl's law — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Amdahl%27s_law"
+          "label": "TensorFlow — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/TensorFlow"
         }
       ]
     },
     "questions": [
       {
-        "q": "What is a race condition in concurrent programming?",
+        "q": "What does 'immutability' mean for a blockchain?",
         "options": [
-          "A deadlock where two threads wait on each other's locks indefinitely",
-          "A situation where the program outcome depends on the non-deterministic timing of thread execution",
-          "A thread starved of CPU time because higher-priority threads run continuously",
-          "An exception thrown when two threads attempt to allocate memory simultaneously"
+          "Data can be freely edited by anyone at any time",
+          "Once a block is confirmed, changing it would require changing every block after it across many copies, making tampering very difficult",
+          "The blockchain has no data at all",
+          "Only one person can ever access the blockchain"
         ],
         "answer": 1,
-        "explain": "A race condition occurs when multiple threads access shared state without synchronisation and the result depends on scheduling order. It is non-deterministic and often intermittent, making it hard to reproduce and debug.",
+        "explain": "Because each block links cryptographically to the one before it, and copies are distributed across many participants, altering old data would require redoing that work across a majority of the network — a very high barrier to tampering.",
         "theory": {
           "points": [
-            "Race condition: outcome depends on thread scheduling order",
-            "Root cause: unsynchronised access to shared mutable state",
-            "Prevention: mutex/lock, atomic operations, immutable data, message passing"
+            "Each block links to the previous one cryptographically",
+            "Copies are distributed across many participants (decentralized)",
+            "Immutability makes tampering with historical records very difficult"
           ],
-          "code": "<span class=\"cm\">// Race condition example (C++)</span>\n<span class=\"tp\">int</span> counter = <span class=\"nm\">0</span>; <span class=\"cm\">// shared</span>\n<span class=\"kw\">void</span> <span class=\"fn\">increment</span>() { counter++; } <span class=\"cm\">// not atomic!</span>\n<span class=\"cm\">// Fix: use std::atomic or std::mutex</span>\nstd::atomic&lt;<span class=\"tp\">int</span>&gt; counter{<span class=\"nm\">0</span>};\n<span class=\"kw\">void</span> <span class=\"fn\">increment</span>() { counter.<span class=\"fn\">fetch_add</span>(<span class=\"nm\">1</span>); }"
+          "code": null
         }
       },
       {
-        "q": "What does this OpenMP code compute?\n\n#pragma omp parallel for reduction(+:sum)\nfor (int i = 0; i < N; i++)\n    sum += a[i];",
+        "q": "What is a reasonable factor to consider when choosing an AI framework for a project?",
         "options": [
-          "Computes partial sums in parallel but does not combine them",
-          "Computes the total sum of array a[] correctly using a parallel reduction",
-          "Causes a race condition because sum is shared",
-          "Runs only on a single thread because reduction is not supported"
+          "Only the framework's name popularity on social media",
+          "The type of task, team familiarity, community support, and deployment needs",
+          "The framework must always be the newest one released",
+          "Framework choice never actually matters"
         ],
         "answer": 1,
-        "explain": "The reduction(+:sum) clause creates a private copy of sum for each thread, accumulates locally, then combines all private copies with + at the end — producing the correct global sum without a race condition.",
+        "explain": "Practical factors — what kind of task you're solving, how comfortable your team already is with a tool, available documentation and community help, and how you'll deploy the result — matter far more than chasing the newest or most hyped option.",
         "theory": {
           "points": [
-            "reduction(+:sum): private copy per thread, combined at end with +",
-            "Without reduction: sum is shared → race condition",
-            "Other reduction operators: -, *, &&, ||, max, min"
+            "Match framework to task type (deep learning vs classical ML)",
+            "Team familiarity often outweighs marginal performance differences",
+            "Deployment requirements can rule out certain frameworks"
           ],
-          "code": "<span class=\"tp\">int</span> sum = <span class=\"nm\">0</span>;\n#pragma omp parallel <span class=\"kw\">for</span> reduction(+:sum)\n<span class=\"kw\">for</span> (<span class=\"tp\">int</span> i = <span class=\"nm\">0</span>; i &lt; N; i++)\n    sum += a[i];   <span class=\"cm\">// each thread has private sum</span>\n                   <span class=\"cm\">// totals combined at join</span>"
-        }
-      },
-      {
-        "q": "Complete the MPI send/receive pair:\n\nif (rank == 0) {\n    MPI_Send(&data, 1, MPI_INT, 1, 0, MPI_COMM_WORLD);\n} else if (rank == 1) {\n    MPI_Recv(&data, 1, MPI_INT, ___, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);\n}",
-        "options": [
-          "1",
-          "MPI_ANY_SOURCE",
-          "0",
-          "rank-1"
-        ],
-        "answer": 2,
-        "explain": "MPI_Recv specifies the source rank. Process 1 receives from process 0, so source = 0. Using MPI_ANY_SOURCE would work too, but matching the explicit sender (0) is clearer and safer in this paired pattern.",
-        "theory": {
-          "points": [
-            "MPI_Send(buf, count, type, dest, tag, comm) — blocking send",
-            "MPI_Recv(buf, count, type, source, tag, comm, status) — blocking receive",
-            "source must match the sender's rank; MPI_ANY_SOURCE accepts from any rank"
-          ],
-          "code": "<span class=\"cm\">// MPI ping-pong between rank 0 and rank 1</span>\n<span class=\"kw\">if</span> (rank == <span class=\"nm\">0</span>)\n    <span class=\"fn\">MPI_Send</span>(<span class=\"op\">&amp;</span>data, <span class=\"nm\">1</span>, MPI_INT, <span class=\"nm\">1</span>, <span class=\"nm\">0</span>, MPI_COMM_WORLD);\n<span class=\"kw\">else if</span> (rank == <span class=\"nm\">1</span>)\n    <span class=\"fn\">MPI_Recv</span>(<span class=\"op\">&amp;</span>data, <span class=\"nm\">1</span>, MPI_INT, <span class=\"nm\">0</span>, <span class=\"nm\">0</span>,  <span class=\"cm\">// source = 0</span>\n             MPI_COMM_WORLD, MPI_STATUS_IGNORE);"
+          "code": null
         }
       }
     ]
   },
   {
-    "id": 27,
-    "name": "Python for Data Science",
-    "competence": "General Competence",
+    "id": 57,
+    "name": "DevOps and CI/CD Technologies",
+    "competence": "Elective",
     "tags": [
-      "NumPy",
-      "Pandas",
-      "Matplotlib",
-      "scikit-learn"
+      "DevOps culture",
+      "automation",
+      "pipelines"
     ],
     "reading": {
       "competences": [
-        "Perform vectorised array operations efficiently with NumPy",
-        "Clean, filter, and reshape tabular data using Pandas",
-        "Build clear exploratory visualisations with Matplotlib",
-        "Apply scikit-learn's fit/predict API to a basic ML workflow"
+        "Explain the main goal of DevOps culture",
+        "Describe a benefit of an automated deployment pipeline",
+        "Understand why collaboration between development and operations matters"
       ],
       "sections": [
         {
-          "heading": "Vectorisation is why NumPy is fast, and looping defeats it",
-          "text": "NumPy operations run compiled C loops under the hood across an entire array at once; writing a Python for-loop over array elements reintroduces the interpreter overhead NumPy exists to avoid, often making code 10–100x slower for no readability benefit. Learning to express computation as whole-array operations, rather than element-by-element loops, is the single highest-leverage Python data-science skill."
+          "heading": "DevOps: breaking down the wall",
+          "text": "Traditionally, development teams built software and operations teams ran it — often with limited communication, leading to blame when things went wrong ('it worked on my machine' vs 'ops broke it in production'). DevOps is a culture and set of practices that brings these teams closer together, sharing responsibility for both building and running software reliably, often supported by automation that makes releases faster and less risky."
         },
         {
-          "heading": "A DataFrame operation either copies or mutates — knowing which matters",
-          "text": "Pandas methods sometimes return a new DataFrame and sometimes modify one in place depending on the 'inplace' parameter and method used, and chained indexing (df[df.x>0]['y'] = ...) can silently fail to modify the original data at all — the infamous SettingWithCopyWarning. Understanding when you're working with a view versus a copy prevents a whole category of 'my changes didn't save' bugs."
-        },
-        {
-          "heading": "scikit-learn's fit/predict split encodes the train/test discipline structurally",
-          "text": "Every estimator exposes .fit() to learn parameters from training data and .predict() to apply them to new data — a design that makes it structurally awkward to accidentally let test data leak into training, since the two steps are separate calls, often on separate splits of data. This API consistency is also what lets you swap one model for another with a one-line change."
+          "heading": "Why automate the pipeline",
+          "text": "An automated deployment pipeline runs the same tested steps every time code is released — build, test, package, deploy — removing manual, error-prone steps that a tired human might skip or get wrong under pressure. This consistency means releases become routine and low-risk events instead of stressful, rare occasions, which in turn lets teams release smaller changes more often, catching problems earlier."
         }
       ],
       "links": [
         {
-          "label": "NumPy: the absolute basics",
-          "url": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+          "label": "DevOps — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/DevOps"
         },
         {
-          "label": "10 minutes to pandas",
-          "url": "https://pandas.pydata.org/docs/user_guide/10min.html"
-        },
-        {
-          "label": "scikit-learn: getting started",
-          "url": "https://scikit-learn.org/stable/getting_started.html"
+          "label": "Continuous integration — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Continuous_integration"
         }
       ]
     },
     "questions": [
       {
-        "q": "What is broadcasting in NumPy?",
+        "q": "What is the main goal of DevOps culture?",
         "options": [
-          "Sending array data to multiple processes simultaneously",
-          "A rule that allows arithmetic operations between arrays of different shapes by virtually expanding the smaller array",
-          "A method for distributing GPU memory across multiple cores",
-          "Converting an array to a Python list for iteration"
+          "To keep development and operations teams completely separate",
+          "To bring development and operations closer together, sharing responsibility for reliable software delivery",
+          "To remove the need for testing",
+          "To eliminate the operations team entirely"
         ],
         "answer": 1,
-        "explain": "NumPy broadcasting stretches dimensions of size 1 to match the other array, enabling element-wise operations without copying data. E.g., a (3,4) array + a (1,4) array works because the (1,4) is broadcast to (3,4).",
+        "explain": "DevOps addresses the traditional gap between building software (dev) and running it (ops) by encouraging shared responsibility, better communication, and automation — reducing blame and improving reliability.",
         "theory": {
           "points": [
-            "Broadcasting: dimensions of size 1 are stretched to match the other array",
-            "No data is copied — it is a virtual expansion at computation time",
-            "Rule: align shapes from the right; 1 is compatible with any size"
+            "Traditional split: dev builds, ops runs, limited communication",
+            "DevOps: shared responsibility across both",
+            "Automation supports faster, more reliable releases"
           ],
-          "code": "import numpy <span class=\"kw\">as</span> np\nA = np.<span class=\"fn\">array</span>([[<span class=\"nm\">1</span>,<span class=\"nm\">2</span>,<span class=\"nm\">3</span>],[<span class=\"nm\">4</span>,<span class=\"nm\">5</span>,<span class=\"nm\">6</span>]])  <span class=\"cm\"># shape (2,3)</span>\nb = np.<span class=\"fn\">array</span>([<span class=\"nm\">10</span>,<span class=\"nm\">20</span>,<span class=\"nm\">30</span>])             <span class=\"cm\"># shape (3,)</span>\n<span class=\"fn\">print</span>(A + b)  <span class=\"cm\"># broadcast b to (2,3)</span>\n<span class=\"cm\"># [[11,22,33],[14,25,36]]</span>"
+          "code": null
         }
       },
       {
-        "q": "What does this Pandas code output?\n\nimport pandas as pd\ndf = pd.DataFrame({'A':[1,2,None,4],'B':[5,None,7,8]})\nprint(df.dropna().shape)",
+        "q": "What is a key benefit of automating a deployment pipeline?",
         "options": [
-          "(4, 2)",
-          "(3, 2)",
-          "(2, 2)",
-          "(4, 1)"
-        ],
-        "answer": 2,
-        "explain": "dropna() by default removes any row containing at least one NaN. Row 1 (index 2) has None in A; row 2 (index 1) has None in B — both are dropped, leaving 2 rows: shape (2, 2).",
-        "theory": {
-          "points": [
-            "dropna() removes rows (or cols) that contain any NaN by default",
-            "Rows with NaN in ANY column are dropped; use subset= to restrict",
-            "shape returns (nrows, ncols) as a tuple"
-          ],
-          "code": "import pandas <span class=\"kw\">as</span> pd\ndf = pd.<span class=\"fn\">DataFrame</span>({<span class=\"st\">'A'</span>:[<span class=\"nm\">1</span>,<span class=\"nm\">2</span>,<span class=\"kw\">None</span>,<span class=\"nm\">4</span>],<span class=\"st\">'B'</span>:[<span class=\"nm\">5</span>,<span class=\"kw\">None</span>,<span class=\"nm\">7</span>,<span class=\"nm\">8</span>]})\n<span class=\"cm\">#   A     B</span>\n<span class=\"cm\"># 0  1.0   5.0  ✓</span>\n<span class=\"cm\"># 1  2.0   NaN  ✗ dropped</span>\n<span class=\"cm\"># 2  NaN   7.0  ✗ dropped</span>\n<span class=\"cm\"># 3  4.0   8.0  ✓</span>\n<span class=\"fn\">print</span>(df.<span class=\"fn\">dropna</span>().<span class=\"fn\">shape</span>)  <span class=\"cm\"># (2, 2)</span>"
-        }
-      },
-      {
-        "q": "Complete the scikit-learn code that trains a model and evaluates accuracy on the test set:\n\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\nmodel = RandomForestClassifier(n_estimators=100)\nmodel.___(X_train, y_train)\ny_pred = model.___(X_test)\nprint(accuracy_score(y_test, y_pred))",
-        "options": [
-          "transform / predict_proba",
-          "fit / predict",
-          "fit_transform / transform",
-          "train / score"
+          "It removes the need for any code at all",
+          "It runs the same tested steps consistently every time, reducing manual, error-prone work",
+          "It guarantees the software will never have bugs",
+          "It makes releases happen less often on purpose"
         ],
         "answer": 1,
-        "explain": "Scikit-learn estimators follow the fit/predict API: fit(X,y) trains the model; predict(X) returns class labels. fit_transform() is for transformers (preprocessing); score() computes accuracy but doesn't return predictions.",
+        "explain": "Automation ensures every release follows the same reliable steps, removing the risk of a manual step being skipped or done incorrectly under time pressure — making frequent, smaller releases practical and less risky.",
         "theory": {
           "points": [
-            "fit() learns from training data; predict() applies learned model to new data",
-            "Pipeline.fit() calls fit_transform() on each transformer then fit() on the estimator",
-            "score() computes accuracy but returns a scalar, not predictions"
+            "Automated pipelines run build, test, package, deploy consistently",
+            "Reduces human error in repetitive release steps",
+            "Enables smaller, more frequent, lower-risk releases"
           ],
-          "code": "model = <span class=\"fn\">RandomForestClassifier</span>(n_estimators=<span class=\"nm\">100</span>)\nmodel.<span class=\"fn\">fit</span>(X_train, y_train)   <span class=\"cm\"># learn from training data</span>\ny_pred = model.<span class=\"fn\">predict</span>(X_test) <span class=\"cm\"># apply to new data</span>\nacc = <span class=\"fn\">accuracy_score</span>(y_test, y_pred)\n<span class=\"fn\">print</span>(<span class=\"fn\">f</span><span class=\"st\">\"Accuracy: {acc:.3f}\"</span>)"
+          "code": null
         }
       }
     ]
   },
   {
-    "id": 28,
-    "name": "Cybersecurity and AI",
-    "competence": "General Competence",
+    "id": 58,
+    "name": "Data Visualization, Simulation and Decision Analysis",
+    "competence": "Elective",
     "tags": [
-      "adversarial ML",
-      "IDS",
-      "threat detection"
+      "visualization",
+      "simulation",
+      "decision analysis"
     ],
     "reading": {
       "competences": [
-        "Explain how adversarial examples exploit ML model weaknesses",
-        "Distinguish signature-based from anomaly-based intrusion detection",
-        "Apply statistical outlier detection (z-score) to security telemetry",
-        "Reason about the dual use of AI for both attack and defence"
+        "Choose an appropriate chart type for showing a trend over time",
+        "Explain a benefit of simulation compared to a real-world experiment",
+        "Understand the purpose of decision analysis under uncertainty"
       ],
       "sections": [
         {
-          "heading": "Adversarial examples exploit geometry, not obvious flaws",
-          "text": "A small, often visually imperceptible perturbation to an input can flip a model's classification with high confidence, because high-dimensional decision boundaries can sit surprisingly close to normal-looking inputs — this isn't a 'bug' in the traditional sense but a structural property of how these models generalise. It means a model can be highly accurate on clean test data and still be trivially fooled by an adversary who knows its weaknesses."
+          "heading": "Choosing the right chart",
+          "text": "A line chart is best for showing how a value changes over time, since it clearly reveals trends and direction. A bar chart is better for comparing distinct categories at a single point in time, like sales by region this month. Using the wrong chart type — like a pie chart for 20 categories — can hide the actual pattern in the data or actively mislead the viewer, even if the underlying numbers are correct."
         },
         {
-          "heading": "Signature-based and anomaly-based detection trade false negatives for false positives",
-          "text": "Signature-based intrusion detection matches known attack patterns precisely — low false positives, but blind to anything novel; anomaly-based detection flags deviation from a learned baseline of normal behaviour — catches novel attacks, but at the cost of more false alarms on legitimate but unusual activity. Most production systems combine both to cover each other's blind spots."
-        },
-        {
-          "heading": "Z-scores give outlier detection a principled threshold",
-          "text": "Flagging values more than three standard deviations from the mean (|z| > 3) captures roughly 0.3% of data under a normal distribution — a conventional, defensible threshold for security analytics precisely because it's grounded in a known statistical property rather than an arbitrary cutoff someone picked by feel."
+          "heading": "Why simulate instead of experiment",
+          "text": "Testing a new factory layout, a new traffic light pattern, or a new hospital scheduling system in the real world can be slow, expensive, and risky if it fails. A simulation lets you model the system in software and test many scenarios quickly and safely — including extreme or rare situations that would be dangerous or impractical to create in reality — before committing resources to build the real thing."
         }
       ],
       "links": [
         {
-          "label": "Adversarial machine learning — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Adversarial_machine_learning"
+          "label": "Data visualization — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Data_visualization"
         },
         {
-          "label": "Intrusion detection system — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Intrusion_detection_system"
-        },
-        {
-          "label": "Standard score (z-score) — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Standard_score"
+          "label": "Computer simulation — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Computer_simulation"
         }
       ]
     },
     "questions": [
       {
-        "q": "What is model inversion attack?",
+        "q": "You want to show how monthly website visitors changed over the past two years. Which chart type fits best?",
         "options": [
-          "Manipulating training data to embed a hidden backdoor triggered by a specific pattern",
-          "Using a model's outputs to reconstruct private training data it was trained on",
-          "Injecting adversarial examples into the inference pipeline",
-          "Extracting the model weights by querying the API repeatedly"
+          "Pie chart",
+          "Line chart",
+          "A single number with no chart",
+          "Word cloud"
         ],
         "answer": 1,
-        "explain": "Model inversion reconstructs training inputs from model outputs. An attacker queries the model and optimises inputs to maximise the confidence of a target class, revealing sensitive training data (e.g. faces from a facial recognition model).",
+        "explain": "A line chart clearly shows how a value changes over time, making trends and direction easy to see — exactly what's needed for tracking visitors across many months.",
         "theory": {
           "points": [
-            "Model inversion: optimise input to maximise target class confidence",
-            "Membership inference: determine if a sample was in the training set",
-            "Both are privacy attacks against ML models — not integrity attacks"
+            "Line chart: trends over time",
+            "Bar chart: comparing distinct categories",
+            "Pie chart: only works well for a few parts of a whole"
           ],
-          "code": "<span class=\"cm\"># Model inversion concept</span>\n<span class=\"kw\">def</span> <span class=\"fn\">invert</span>(model, target_class, steps=<span class=\"nm\">1000</span>):\n    x = torch.<span class=\"fn\">randn</span>(<span class=\"nm\">1</span>, *input_shape, requires_grad=<span class=\"nm\">True</span>)\n    opt = <span class=\"fn\">Adam</span>([x], lr=<span class=\"nm\">0.01</span>)\n    <span class=\"kw\">for</span> _ <span class=\"kw\">in</span> <span class=\"fn\">range</span>(steps):\n        loss = <span class=\"op\">-</span>model(x)[target_class]  <span class=\"cm\"># maximise confidence</span>\n        loss.<span class=\"fn\">backward</span>(); opt.<span class=\"fn\">step</span>()\n    <span class=\"kw\">return</span> x"
+          "code": null
         }
       },
       {
-        "q": "What does FGSM (Fast Gradient Sign Method) compute?\n\nx_adv = x + ε × sign(∇ₓ L(θ, x, y))",
+        "q": "Why might an engineer simulate a new hospital scheduling system instead of testing it directly in a real hospital?",
         "options": [
-          "A random perturbation bounded by ε",
-          "The steepest-ascent perturbation in input space that maximally increases the loss, bounded by ε in L∞ norm",
-          "The gradient of the loss with respect to model weights θ",
-          "A smoothed version of the input that reduces model uncertainty"
+          "Simulation is always less accurate and pointless",
+          "Simulation is faster, cheaper, and safer, and can test rare or extreme scenarios without real-world risk",
+          "Real-world testing is always cheaper",
+          "Hospitals never need scheduling systems"
         ],
         "answer": 1,
-        "explain": "FGSM moves each input pixel in the direction that increases loss — sign of the gradient w.r.t. input x. Scaling by ε keeps the perturbation imperceptible. It is a one-step attack; PGD iterates this step multiple times.",
+        "explain": "A software simulation can run many scenarios — including rare or extreme cases — quickly and without risking patient care, letting the design be refined before any real-world rollout.",
         "theory": {
           "points": [
-            "FGSM: one-step attack; PGD: multi-step iterative version",
-            "sign(∇ₓL) gives the direction of maximum loss increase per unit L∞ change",
-            "ε controls the perturbation budget — imperceptible for small values"
+            "Simulation avoids the cost and risk of real-world testing",
+            "Can explore extreme or rare scenarios safely",
+            "Results still need validation against reality before full trust"
           ],
-          "code": "<span class=\"cm\"># FGSM in PyTorch</span>\nx.requires_grad = <span class=\"nm\">True</span>\nloss = <span class=\"fn\">criterion</span>(model(x), y)\nloss.<span class=\"fn\">backward</span>()\n\nperturbation = epsilon <span class=\"op\">*</span> x.grad.<span class=\"fn\">data</span>.<span class=\"fn\">sign</span>()  <span class=\"cm\"># sign of ∇ₓL</span>\nx_adv = x + perturbation                      <span class=\"cm\"># adversarial example</span>"
-        }
-      },
-      {
-        "q": "Complete the anomaly detection rule using z-score that flags values more than 3 standard deviations from the mean:\n\nimport numpy as np\nz = (x - np.mean(x)) / np.std(x)\nanomalies = x[np.abs(z) ___ 3]",
-        "options": [
-          "==",
-          ">",
-          "<",
-          ">="
-        ],
-        "answer": 1,
-        "explain": "|z| > 3 selects values more than 3σ from the mean. Under a normal distribution this captures ~0.3% of data — the conventional threshold for outlier detection in network traffic and security analytics.",
-        "theory": {
-          "points": [
-            "Z-score: z = (x - μ) / σ measures how many std deviations from the mean",
-            "|z| > 3 flags statistical outliers (~0.3% of normal data)",
-            "Common in network traffic, financial fraud, sensor anomaly detection"
-          ],
-          "code": "import numpy <span class=\"kw\">as</span> np\nx = np.<span class=\"fn\">array</span>([<span class=\"nm\">10</span>,<span class=\"nm\">12</span>,<span class=\"nm\">11</span>,<span class=\"nm\">9</span>,<span class=\"nm\">150</span>,<span class=\"nm\">10</span>])  <span class=\"cm\"># 150 is anomaly</span>\nz = (x <span class=\"op\">-</span> np.<span class=\"fn\">mean</span>(x)) <span class=\"op\">/</span> np.<span class=\"fn\">std</span>(x)\nanom = x[np.<span class=\"fn\">abs</span>(z) <span class=\"op\">&gt;</span> <span class=\"nm\">3</span>]   <span class=\"cm\"># flags 150</span>\n<span class=\"fn\">print</span>(anom)  <span class=\"cm\"># [150]</span>"
-        }
-      }
-    ]
-  },
-  {
-    "id": 29,
-    "name": "Innovation and Entrepreneurship",
-    "competence": "General Competence",
-    "tags": [
-      "Lean Startup",
-      "Canvas",
-      "pitching"
-    ],
-    "reading": {
-      "competences": [
-        "Apply the Lean Startup build-measure-learn loop to validate ideas",
-        "Construct a Business Model Canvas and a Value Proposition Canvas",
-        "Distinguish a strategic pivot from simple failure",
-        "Structure and deliver a compelling investor pitch"
-      ],
-      "sections": [
-        {
-          "heading": "A pivot is a decision made from evidence, not a euphemism for giving up",
-          "text": "In the Lean Startup framework, a pivot is a structured change to one specific element of the business model (customer segment, channel, revenue model) made in response to validated learning from real customer data — it deliberately preserves what's working while changing what isn't. The discipline is in the word 'structured': a pivot without a clear hypothesis about what will change is just improvisation."
-        },
-        {
-          "heading": "The Value Proposition Canvas connects pain to relief explicitly",
-          "text": "Rather than starting with a product feature list, the canvas starts from documented customer jobs, pains, and gains, then maps specific pain relievers and gain creators back to them — forcing founders to justify every feature in terms of a customer problem it demonstrably addresses, rather than one they assumed existed."
-        },
-        {
-          "heading": "Build-measure-learn only works if you're measuring the right thing",
-          "text": "The loop's value depends entirely on choosing a metric that actually reflects validated learning about customer behaviour (retention, repeat usage) rather than a vanity metric that looks good but doesn't predict whether the business model works (signups, page views). Optimising the build-measure-learn loop around the wrong metric accelerates learning the wrong lesson."
-        }
-      ],
-      "links": [
-        {
-          "label": "Lean startup — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Lean_startup"
-        },
-        {
-          "label": "Business Model Canvas — Strategyzer",
-          "url": "https://www.strategyzer.com/library/the-business-model-canvas"
-        },
-        {
-          "label": "Value proposition canvas — Strategyzer",
-          "url": "https://www.strategyzer.com/library/the-value-proposition-canvas"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "q": "What is a 'pivot' in the Lean Startup methodology?",
-        "options": [
-          "A scheduled quarterly product release",
-          "A structured course correction that tests a new hypothesis about the product, strategy, or growth engine",
-          "Hiring a new CEO to change company direction",
-          "A marketing campaign to reposition the brand"
-        ],
-        "answer": 1,
-        "explain": "A pivot is a deliberate strategy change made in response to validated learning — not a failure. Types include customer segment pivot, platform pivot, and business model pivot. It preserves what is working while changing what is not.",
-        "theory": {
-          "points": [
-            "Pivot types: customer segment, platform, channel, technology, business model",
-            "A pivot is NOT failure — it is validated learning applied strategically",
-            "Key question: what must remain true for our vision to be achievable?"
-          ],
-          "code": "<span class=\"cm\">Lean Startup Build-Measure-Learn loop:</span>\n\n        ┌──────────────────┐\n        │      IDEAS       │\n        └────────┬─────────┘\n                 ↓ BUILD (MVP)\n        ┌──────────────────┐\n        │     PRODUCT      │\n        └────────┬─────────┘\n                 ↓ MEASURE\n        ┌──────────────────┐\n        │      DATA        │\n        └────────┬─────────┘\n                 ↓ LEARN → PIVOT or PERSEVERE"
-        }
-      },
-      {
-        "q": "A startup's unit economics show CAC = $200 and LTV = $180. What does this indicate?",
-        "options": [
-          "The business is profitable — LTV covers CAC",
-          "The business loses money on each customer acquired and is not sustainable at scale",
-          "The churn rate is too high to calculate LTV accurately",
-          "The pricing model needs to shift from subscription to one-time"
-        ],
-        "answer": 1,
-        "explain": "LTV < CAC means the company spends more acquiring a customer ($200) than it earns from them ($180). At scale, this destroys capital. Healthy SaaS businesses target LTV:CAC ≥ 3:1.",
-        "theory": {
-          "points": [
-            "LTV (Lifetime Value) = avg revenue per user × avg customer lifetime",
-            "CAC (Customer Acquisition Cost) = total sales & marketing spend / new customers",
-            "Healthy SaaS: LTV:CAC ≥ 3:1; payback period < 12 months"
-          ],
-          "code": "<span class=\"cm\">Unit economics calculation</span>\nCAC = $<span class=\"nm\">200</span>          <span class=\"cm\">cost to acquire 1 customer</span>\nARPU = $<span class=\"nm\">30</span>/month    <span class=\"cm\">avg revenue per user</span>\nChurn = <span class=\"nm\">5</span>%/month     <span class=\"cm\">monthly churn rate</span>\nLTV = ARPU <span class=\"op\">/</span> Churn = <span class=\"nm\">30</span><span class=\"op\">/</span><span class=\"nm\">0.05</span> = $<span class=\"nm\">600</span>\nLTV:CAC = <span class=\"nm\">3</span>:1  ← healthy threshold"
-        }
-      },
-      {
-        "q": "Complete the Business Model Canvas element: the 'Value Proposition' answers the question:\n\n'What ___ do we solve, or what ___ do we create for customers?'",
-        "options": [
-          "technology / feature",
-          "pain / gain",
-          "product / revenue",
-          "channel / segment"
-        ],
-        "answer": 1,
-        "explain": "The Value Proposition Canvas frames value as pain relievers (reducing customer problems) and gain creators (delivering desired outcomes). It directly connects to customer jobs-to-be-done.",
-        "theory": {
-          "points": [
-            "Value Proposition Canvas: pains, gains, and jobs-to-be-done of the customer",
-            "Pain relievers and gain creators should map directly to customer jobs",
-            "The VP fits inside the Business Model Canvas (Customer Segments + VP block)"
-          ],
-          "code": "<span class=\"cm\">Value Proposition Canvas</span>\n\n  Customer Profile        Value Map\n  ┌─────────────┐    ┌─────────────┐\n  │ Jobs-to-do  │    │ Products/   │\n  │  gains  ◄───┼────┼─ gain       │\n  │  pains  ◄───┼────┼─ pain       │\n  └─────────────┘    │  relievers  │\n                     └─────────────┘"
-        }
-      }
-    ]
-  },
-  {
-    "id": 30,
-    "name": "Research Methods in Computing",
-    "competence": "General Competence",
-    "tags": [
-      "scientific writing",
-      "statistics",
-      "literature review"
-    ],
-    "reading": {
-      "competences": [
-        "Structure a scientific paper's argument from hypothesis to conclusion",
-        "Apply appropriate statistical tests and report them correctly",
-        "Conduct a systematic literature review without bias",
-        "Recognise common threats to internal and external validity"
-      ],
-      "sections": [
-        {
-          "heading": "A literature review is systematic when its exclusions are explicit",
-          "text": "A rigorous review states, in advance, the search terms, databases, and inclusion/exclusion criteria used to select studies — this is what separates a systematic review from an author simply citing papers that support a pre-existing conclusion (confirmation bias dressed up as scholarship). The value of the method is entirely in making the selection process reproducible and auditable by someone else."
-        },
-        {
-          "heading": "The Hawthorne effect threatens conclusions, not just data collection",
-          "text": "When participants know they're being observed, their behaviour can change specifically because of that awareness — making it genuinely unclear whether an observed effect came from the intervention being tested or simply from being watched. Designing studies that minimise or account for this (blinding, unobtrusive measurement) is necessary for the conclusion to be about the intervention at all."
-        },
-        {
-          "heading": "The h-index rewards a specific combination, not raw output",
-          "text": "A researcher has h-index = h when h of their papers have each been cited at least h times — deliberately balancing productivity against impact in one number, since a huge volume of uncited papers doesn't raise it, and neither does one wildly-cited paper. Understanding what a metric actually optimises for is what stops you from misusing it as a universal quality signal."
-        }
-      ],
-      "links": [
-        {
-          "label": "Systematic review — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Systematic_review"
-        },
-        {
-          "label": "Hawthorne effect — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Hawthorne_effect"
-        },
-        {
-          "label": "H-index — Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/H-index"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "q": "What does a p-value of 0.03 mean in hypothesis testing?",
-        "options": [
-          "There is a 3% chance the null hypothesis is true",
-          "If the null hypothesis were true, there is a 3% probability of observing data at least as extreme as what was obtained",
-          "The effect size is 0.03 standard deviations",
-          "The experiment should be repeated 97 more times to confirm the result"
-        ],
-        "answer": 1,
-        "explain": "The p-value is the probability of obtaining the observed data (or more extreme) under H₀. It does NOT give the probability that H₀ is true — a common misinterpretation. p < 0.05 is the conventional threshold to reject H₀.",
-        "theory": {
-          "points": [
-            "p-value ≠ P(H₀ is true) — a very common misinterpretation",
-            "p < 0.05: if H₀ were true, chance of this data is < 5% — reject H₀",
-            "Effect size (Cohen's d) and confidence intervals give more practical information"
-          ],
-          "code": "<span class=\"kw\">from</span> scipy.stats <span class=\"kw\">import</span> ttest_ind\ngroup_a = [<span class=\"nm\">72</span>, <span class=\"nm\">68</span>, <span class=\"nm\">74</span>, <span class=\"nm\">70</span>, <span class=\"nm\">69</span>]\ngroup_b = [<span class=\"nm\">78</span>, <span class=\"nm\">82</span>, <span class=\"nm\">80</span>, <span class=\"nm\">75</span>, <span class=\"nm\">81</span>]\nt, p = <span class=\"fn\">ttest_ind</span>(group_a, group_b)\n<span class=\"fn\">print</span>(<span class=\"fn\">f</span><span class=\"st\">\"p = {p:.4f}\"</span>)  <span class=\"cm\"># reject H₀ if p &lt; 0.05</span>"
-        }
-      },
-      {
-        "q": "Which of the following best describes the purpose of a research threat to validity?\n\n'Participants knew they were being observed and changed their behaviour.'",
-        "options": [
-          "Selection bias — participants were not chosen randomly",
-          "Hawthorne effect — observation itself alters the behaviour being studied, threatening internal validity",
-          "Attrition — too many participants dropped out",
-          "Publication bias — negative results were not reported"
-        ],
-        "answer": 1,
-        "explain": "The Hawthorne effect is a specific threat to internal validity: participants' awareness of being studied changes their natural behaviour, making it unclear whether observed effects are due to the intervention or the observation itself.",
-        "theory": {
-          "points": [
-            "Internal validity: did the treatment cause the effect (not confounders)?",
-            "External validity: do findings generalise beyond this study?",
-            "Hawthorne effect is one of many threats to internal validity"
-          ],
-          "code": "<span class=\"cm\">Common threats to internal validity:</span>\n• Hawthorne effect    — observation changes behaviour\n• Selection bias      — non-random group assignment\n• Maturation          — participants change over time\n• History             — external events affect results\n• Instrumentation     — measurement tool changes\n\n<span class=\"cm\">Mitigation: randomisation, control group, blinding</span>"
-        }
-      },
-      {
-        "q": "Complete the citation count formula for the h-index:\n\nA researcher has h-index = h if at least ___ papers have each been cited at least ___ times.",
-        "options": [
-          "2h / h/2",
-          "h / h",
-          "h² / 1",
-          "h / h²"
-        ],
-        "answer": 1,
-        "explain": "h-index = h means exactly h papers each have ≥ h citations, and the remaining papers each have ≤ h citations. It balances productivity (number of papers) and impact (citation count) in a single number.",
-        "theory": {
-          "points": [
-            "h-index = h: exactly h papers each cited ≥ h times",
-            "Adding more papers with 0 citations does not raise the h-index",
-            "Alternatives: i10-index (papers with ≥10 cites), g-index (top g papers ≥ g² citations)"
-          ],
-          "code": "<span class=\"cm\">h-index calculation example</span>\nPapers sorted by citations DESC:\n  <span class=\"nm\">52</span>, <span class=\"nm\">26</span>, <span class=\"nm\">18</span>, <span class=\"nm\">10</span>, <span class=\"nm\">7</span>, <span class=\"nm\">5</span>, <span class=\"nm\">4</span>, <span class=\"nm\">2</span>\n       ↑    ↑    ↑    ↑ ← 4th paper has 10 ≥ 4\n                         5th paper has  7 &lt; 5  STOP\n<span class=\"cm\">h-index = 4</span>"
+          "code": null
         }
       }
     ]
