@@ -369,7 +369,7 @@ function drawCert() {
   ctx.fillStyle = 'rgba(255,220,220,0.85)';
   ctx.font = '500 13px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('SE&MIT Badges  ·  Knowledge Quiz & Digital Badge System', W/2, 44);
+  ctx.fillText('SE&MIT Badges  ·  Knowledge Quiz & Digital Badges', W/2, 44);
 
   // Badge title
   ctx.fillStyle = WHITE;
@@ -404,11 +404,11 @@ function drawCert() {
   ctx.lineTo(W/2 + nw/2 + 16, 228);
   ctx.stroke();
 
-  // ── "has demonstrated knowledge in" ──────────────────────
+  // ── "has demonstrated competence in" ──────────────────────
   ctx.fillStyle = MID;
   ctx.font = '400 17px Georgia, serif';
   ctx.textAlign = 'center';
-  ctx.fillText('has demonstrated knowledge in', W/2, 266);
+  ctx.fillText('has demonstrated competence in', W/2, 266);
 
   // ── Course name — large, red ──────────────────────────────
   ctx.fillStyle = RED;
